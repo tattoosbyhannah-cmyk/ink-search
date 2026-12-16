@@ -1,0 +1,303 @@
+{
+ "meta": {
+  "title": "Verified corrections to the ink database",
+  "checked": "2026-12-16",
+  "policy": "Sheets stay as printed. A verified number is added beside the printed one, with evidence. Where a sheet contradicts itself and nothing settles it, it stays unresolved."
+ },
+ "cas_numbers": [
+  {
+   "ingredient": "Pigment Violet 37",
+   "printed_cas": "57971-98-5",
+   "status": "misprint",
+   "verified_cas": "17741-63-8",
+   "likely_intended": "57971-98-9",
+   "evidence": "Last digit fails the CAS check. 57971-98-9 is valid and PubChem lists it as C.I. Pigment Violet 37; the sheet also prints the pigment name. 17741-63-8 is the number this database uses for the same pigment.",
+   "sources": [
+    "https://pubchem.ncbi.nlm.nih.gov/rest/pug/substance/name/57971-98-9/synonyms/JSON"
+   ]
+  },
+  {
+   "ingredient": "Pigment Green 7",
+   "printed_cas": "1238-53-6",
+   "status": "misprint",
+   "verified_cas": "1328-53-6",
+   "likely_intended": "1328-53-6",
+   "evidence": "Two digits swapped. The sheet prints CI 74260, which is Pigment Green 7.",
+   "sources": [
+    "https://pubchem.ncbi.nlm.nih.gov/rest/pug/substance/name/1328-53-6/synonyms/JSON"
+   ]
+  },
+  {
+   "ingredient": "Pigment Yellow 74",
+   "printed_cas": "635b-91-32",
+   "status": "misprint",
+   "verified_cas": "6358-31-2",
+   "evidence": "Garbled number. The sheet prints the name Pigment Yellow 74, so the identity comes from the name.",
+   "sources": [
+    "https://pubchem.ncbi.nlm.nih.gov/rest/pug/substance/name/6358-31-2/synonyms/JSON"
+   ]
+  },
+  {
+   "ingredient": "Pigment Yellow 74",
+   "printed_cas": "635B-91-32",
+   "status": "misprint",
+   "verified_cas": "6358-31-2",
+   "evidence": "Garbled number. The sheet prints the name Pigment Yellow 74, so the identity comes from the name.",
+   "sources": [
+    "https://pubchem.ncbi.nlm.nih.gov/rest/pug/substance/name/6358-31-2/synonyms/JSON"
+   ]
+  },
+  {
+   "ingredient": "Pigment Yellow 3",
+   "printed_cas": "648668-23-3",
+   "status": "misprint",
+   "verified_cas": "6486-23-3",
+   "evidence": "Garbled number. The sheet prints the name C.I. Pigment Yellow 3, so the identity comes from the name.",
+   "sources": [
+    "https://pubchem.ncbi.nlm.nih.gov/rest/pug/substance/name/6486-23-3/synonyms/JSON"
+   ]
+  },
+  {
+   "ingredient": "Pigment Red 210",
+   "printed_cas": "2787-76-7",
+   "status": "misprint",
+   "verified_cas": "61932-63-6",
+   "likely_intended": "2786-76-7",
+   "evidence": "The sheet prints the name Pigment Red 210, so the identity comes from the name. The printed number is one digit from 2786-76-7 (Pigment Red 170), a component of Pigment Red 210.",
+   "sources": [
+    "https://www.sypigment.com/pigment-red-210.html/",
+    "https://pubchem.ncbi.nlm.nih.gov/rest/pug/substance/name/2786-76-7/synonyms/JSON"
+   ]
+  },
+  {
+   "ingredient": "Pigment Red 210",
+   "printed_cas": "mixture",
+   "status": "identified_by_ci",
+   "verified_cas": "61932-63-6",
+   "evidence": "The sheet prints CI 12477, which is Pigment Red 210. That pigment is a mixed crystal, which fits the word 'mixture'.",
+   "sources": [
+    "https://artiscreation.com/red.html"
+   ]
+  },
+  {
+   "ingredient": "Witch hazel (Hamamelis virginiana extract)",
+   "printed_cas": "977002-98-4",
+   "status": "not_a_cas_number",
+   "verified_cas": "84696-19-5",
+   "evidence": "Numbers in the 977nnn-nn-n series are codes the FDA gives food substances that have no CAS number. This one is not in the FDA's current list, so the identity comes from the printed name, Witch Hazel Extract.",
+   "sources": [
+    "https://hfpappexternal.fda.gov/scripts/fdcc/index.cfm?set=FoodSubstances"
+   ]
+  },
+  {
+   "ingredient": "Pigment Violet 23",
+   "printed_cas": "215247-95-3",
+   "status": "alternate_number",
+   "verified_cas": "6358-30-1",
+   "evidence": "Both numbers are registered for C.I. Pigment Violet 23.",
+   "sources": [
+    "https://pubchem.ncbi.nlm.nih.gov/rest/pug/substance/name/215247-95-3/synonyms/JSON",
+    "https://en.wikipedia.org/wiki/Pigment_violet_23"
+   ]
+  },
+  {
+   "ingredient": "Pigment Yellow 155",
+   "printed_cas": "77465-46-4",
+   "status": "alternate_number",
+   "verified_cas": "68516-73-4",
+   "evidence": "PubChem gives both numbers the same compound, CID 109448.",
+   "sources": [
+    "https://pubchem.ncbi.nlm.nih.gov/rest/pug/substance/name/77465-46-4/synonyms/JSON"
+   ]
+  },
+  {
+   "ingredient": "Pigment Yellow 42",
+   "printed_cas": "20344-49-4",
+   "status": "alternate_number",
+   "verified_cas": "51274-00-1",
+   "evidence": "20344-49-4 is iron hydroxide oxide, FeO(OH), which PubChem also lists as CI 77492. The sheets print that CI number and the pigment name.",
+   "sources": [
+    "https://pubchem.ncbi.nlm.nih.gov/rest/pug/substance/name/20344-49-4/synonyms/JSON"
+   ]
+  },
+  {
+   "ingredient": "Witch hazel (Hamamelis virginiana extract)",
+   "printed_cas": "68916-39-2",
+   "status": "alternate_number",
+   "verified_cas": "84696-19-5",
+   "evidence": "PubChem lists both numbers as witch hazel or Hamamelis extract.",
+   "sources": [
+    "https://pubchem.ncbi.nlm.nih.gov/rest/pug/substance/name/68916-39-2/synonyms/JSON"
+   ]
+  },
+  {
+   "ingredient": "Pigment Blue 15",
+   "printed_cas": "1328-53-6",
+   "status": "wrong_number",
+   "verified_cas": "147-14-8",
+   "evidence": "The printed number is Pigment Green 7, but the sheet says Phthalocyanine Blue with CI 74160, and StarBrite's 2015 Deep Blue sheet names Blue 15.",
+   "sources": [
+    "https://www.painfulpleasures.com/pages/material-safety-data-sheets",
+    "https://pubchem.ncbi.nlm.nih.gov/rest/pug/substance/name/1328-53-6/synonyms/JSON"
+   ]
+  },
+  {
+   "ingredient": "Pigment Green 7",
+   "printed_cas": "14302-13-7",
+   "status": "wrong_number",
+   "verified_cas": "1328-53-6",
+   "evidence": "The printed number is Pigment Green 36, but the sheet prints CI 74260 (Green 7), and StarBrite's 2015 True Green sheet names Green 7.",
+   "sources": [
+    "https://www.painfulpleasures.com/pages/material-safety-data-sheets",
+    "https://pubchem.ncbi.nlm.nih.gov/rest/pug/substance/name/1328-53-6/synonyms/JSON"
+   ]
+  },
+  {
+   "ingredient": "Pigment Red 2",
+   "printed_cas": "6655-84-1",
+   "status": "unresolved",
+   "verified_cas": null,
+   "evidence": "The sheet contradicts itself: CI 12310 is Pigment Red 2, but the number belongs to Pigment Red 17 (CI 12390). StarBrite's 2015 sheet for this shade lists Red 210, so it doesn't settle it. Ask the maker.",
+   "sources": [
+    "https://artiscreation.com/red.html",
+    "https://www.painfulpleasures.com/pages/material-safety-data-sheets"
+   ]
+  },
+  {
+   "ingredient": "Pigment Red 101",
+   "printed_cas": "1317-61-9",
+   "status": "unresolved",
+   "verified_cas": null,
+   "evidence": "The sheet contradicts itself: CI 77491 is red iron oxide, but the number is black iron oxide. Re-read from Fusion's PDF; the sheet covers every color, so it doesn't settle it. Ask the maker.",
+   "sources": [
+    "https://cdn.shopify.com/s/files/1/2557/4808/files/Fusion-SDS.pdf"
+   ]
+  },
+  {
+   "ingredient": "*",
+   "printed_cas": "proprietary",
+   "status": "withheld",
+   "verified_cas": null,
+   "evidence": "The maker withheld the number. It cannot be looked up.",
+   "sources": []
+  }
+ ],
+ "multi_component": [
+  {
+   "ingredient": "Iron oxides",
+   "table": "fda_color_additives",
+   "components": [
+    {
+     "cas": "1309-37-1",
+     "name": "Iron oxide red (CI 77491)"
+    },
+    {
+     "cas": "51274-00-1",
+     "name": "Iron oxide yellow (CI 77492)"
+    },
+    {
+     "cas": "1317-61-9",
+     "name": "Iron oxide black (CI 77499)"
+    }
+   ]
+  },
+  {
+   "ingredient": "Bronze powder",
+   "table": "fda_color_additives",
+   "components": [
+    {
+     "cas": "7440-50-8",
+     "name": "Copper"
+    },
+    {
+     "cas": "7440-66-6",
+     "name": "Zinc"
+    }
+   ]
+  },
+  {
+   "ingredient": "Henna",
+   "table": "fda_color_additives",
+   "components": [
+    {
+     "cas": "83-72-7",
+     "name": "Lawsone"
+    }
+   ]
+  },
+  {
+   "ingredient": "Aroma (fragrance blend)",
+   "table": "carriers_additives",
+   "components": [
+    {
+     "cas": "8001-25-0",
+     "name": "Olive oil"
+    },
+    {
+     "cas": "504-63-2",
+     "name": "1,3-Propanediol"
+    },
+    {
+     "cas": "8001-31-8",
+     "name": "Coconut oil"
+    },
+    {
+     "cas": "5343-92-0",
+     "name": "1,2-Pentanediol"
+    },
+    {
+     "cas": "84012-35-1",
+     "name": "Scots pine (Pinus sylvestris) extract"
+    }
+   ],
+   "sources": [
+    "https://pubchem.ncbi.nlm.nih.gov/rest/pug/substance/name/8001-25-0/synonyms/JSON",
+    "https://pubchem.ncbi.nlm.nih.gov/rest/pug/substance/name/504-63-2/synonyms/JSON",
+    "https://pubchem.ncbi.nlm.nih.gov/rest/pug/substance/name/5343-92-0/synonyms/JSON",
+    "https://pubchem.ncbi.nlm.nih.gov/rest/pug/substance/name/84012-35-1/synonyms/JSON"
+   ]
+  }
+ ],
+ "records": [
+  {
+   "table": "tattoo_pigments",
+   "name": "Pigment Red 210",
+   "set": {
+    "formula": "C26H22N4O4 / C25H20N4O4 (mixed crystal)",
+    "notes": "Azo; a mixed crystal of Pigment Red 170 and Pigment Red 266, according to two pigment suppliers. It has no single formula, so the formulas of the two components are given"
+   },
+   "reason": "The old first formula, C24H18N4O4, is Pigment Red 22. Two suppliers describe Red 210 as a mixed crystal of Red 170 and Red 266, and a pigment reference lists it under both of their CI numbers. ChemicalBook's C20H10Cl2N2O2 belongs to Pigment Red 202; some PubChem depositors mix the two up as well.",
+   "sources": [
+    "https://www.sypigment.com/pigment-red-210.html/",
+    "https://www.shanhucolor.com/products/pigment-red-210-cas-61932-63-6.html",
+    "https://artiscreation.com/red.html",
+    "https://pubchem.ncbi.nlm.nih.gov/rest/pug/substance/name/61932-63-6/synonyms/JSON"
+   ]
+  }
+ ],
+ "hazards": [
+  {
+   "cas": "1333-86-4",
+   "name": "Carbon black",
+   "hazards": [
+    "H351: Suspected of causing cancer",
+    "H372: Causes damage to organs (lung) through prolonged or repeated exposure",
+    "H251: Self-heating; may catch fire (only carbon black of animal or vegetable origin)"
+   ],
+   "not_classified": [
+    "Skin irritation",
+    "Eye irritation",
+    "Acute toxicity (oral)"
+   ],
+   "no_data": [
+    "Skin sensitization",
+    "Respiratory sensitization",
+    "Reproductive toxicity"
+   ],
+   "note": "The cancer rating rests on IARC Group 2B and rat inhalation studies, and the lung rating on workers who breathed in the dust. Neither assesses carbon black injected into skin.",
+   "source_name": "Japan GHS classification (NITE), FY2009",
+   "source_url": "https://www.chem-info.nite.go.jp/chem/english/ghs/09-mhlw-2022e.html",
+   "retrieved_at": "2026-12-16"
+  }
+ ]
+}

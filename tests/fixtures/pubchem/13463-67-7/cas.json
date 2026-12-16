@@ -1,0 +1,581 @@
+{
+ "Record": {
+  "RecordType": "CID",
+  "RecordNumber": 26042,
+  "RecordTitle": "Titanium dioxide",
+  "Section": [
+   {
+    "TOCHeading": "Names and Identifiers",
+    "Description": "Chemical names, synonyms, identifiers, and descriptors.",
+    "Section": [
+     {
+      "TOCHeading": "Other Identifiers",
+      "Description": "Other identifiers assigned to this chemical.",
+      "Section": [
+       {
+        "TOCHeading": "CAS",
+        "Description": "A CAS Registry Number (also called CAS RN or CAS Number) is a proprietary registry number assigned by the Chemical Abstracts Service (CAS) division of the American Chemical Society (ACS).  It is a numeric identifier that can contain up to 10 digits, divided by hyphens into three parts.",
+        "URL": "https://www.cas.org/cas-data/cas-registry",
+        "DisplayControls": {
+         "ShowAtMost": 2
+        },
+        "Information": [
+         {
+          "ReferenceNumber": 4,
+          "Value": {
+           "StringWithMarkup": [
+            {
+             "String": "13463-67-7"
+            }
+           ]
+          }
+         },
+         {
+          "ReferenceNumber": 5,
+          "Value": {
+           "StringWithMarkup": [
+            {
+             "String": "1317-80-2"
+            }
+           ]
+          }
+         },
+         {
+          "ReferenceNumber": 12,
+          "Value": {
+           "StringWithMarkup": [
+            {
+             "String": "13463-67-7"
+            }
+           ]
+          }
+         },
+         {
+          "ReferenceNumber": 13,
+          "URL": "https://commonchemistry.cas.org/detail?cas_rn=864179-42-0",
+          "Value": {
+           "StringWithMarkup": [
+            {
+             "String": "864179-42-0"
+            }
+           ]
+          }
+         },
+         {
+          "ReferenceNumber": 14,
+          "URL": "https://commonchemistry.cas.org/detail?cas_rn=200075-84-9",
+          "Value": {
+           "StringWithMarkup": [
+            {
+             "String": "200075-84-9"
+            }
+           ]
+          }
+         },
+         {
+          "ReferenceNumber": 15,
+          "URL": "https://commonchemistry.cas.org/detail?cas_rn=1317-80-2",
+          "Value": {
+           "StringWithMarkup": [
+            {
+             "String": "1317-80-2"
+            }
+           ]
+          }
+         },
+         {
+          "ReferenceNumber": 16,
+          "URL": "https://commonchemistry.cas.org/detail?cas_rn=13463-67-7",
+          "Value": {
+           "StringWithMarkup": [
+            {
+             "String": "13463-67-7"
+            }
+           ]
+          }
+         },
+         {
+          "ReferenceNumber": 17,
+          "URL": "https://commonchemistry.cas.org/detail?cas_rn=1317-70-0",
+          "Value": {
+           "StringWithMarkup": [
+            {
+             "String": "1317-70-0"
+            }
+           ]
+          }
+         },
+         {
+          "ReferenceNumber": 19,
+          "Value": {
+           "StringWithMarkup": [
+            {
+             "String": "1317-70-0"
+            }
+           ]
+          }
+         },
+         {
+          "ReferenceNumber": 20,
+          "Value": {
+           "StringWithMarkup": [
+            {
+             "String": "1317-80-2"
+            }
+           ]
+          }
+         },
+         {
+          "ReferenceNumber": 21,
+          "Value": {
+           "StringWithMarkup": [
+            {
+             "String": "13463-67-7"
+            }
+           ]
+          }
+         },
+         {
+          "ReferenceNumber": 34,
+          "Value": {
+           "StringWithMarkup": [
+            {
+             "String": "13463-67-7"
+            }
+           ]
+          }
+         },
+         {
+          "ReferenceNumber": 38,
+          "Name": "CAS",
+          "Value": {
+           "StringWithMarkup": [
+            {
+             "String": "13463-67-7"
+            }
+           ]
+          }
+         },
+         {
+          "ReferenceNumber": 39,
+          "Value": {
+           "StringWithMarkup": [
+            {
+             "String": "13463-67-7"
+            }
+           ]
+          }
+         },
+         {
+          "ReferenceNumber": 42,
+          "Value": {
+           "StringWithMarkup": [
+            {
+             "String": "13463-67-7"
+            }
+           ]
+          }
+         },
+         {
+          "ReferenceNumber": 43,
+          "Value": {
+           "StringWithMarkup": [
+            {
+             "String": "1317-80-2"
+            }
+           ]
+          }
+         },
+         {
+          "ReferenceNumber": 44,
+          "Value": {
+           "StringWithMarkup": [
+            {
+             "String": "1317-80-2"
+            }
+           ]
+          }
+         },
+         {
+          "ReferenceNumber": 45,
+          "Value": {
+           "StringWithMarkup": [
+            {
+             "String": "13463-67-7"
+            }
+           ]
+          }
+         },
+         {
+          "ReferenceNumber": 53,
+          "Value": {
+           "StringWithMarkup": [
+            {
+             "String": "1317-80-2"
+            }
+           ]
+          }
+         },
+         {
+          "ReferenceNumber": 54,
+          "Value": {
+           "StringWithMarkup": [
+            {
+             "String": "13463-67-7"
+            }
+           ]
+          }
+         },
+         {
+          "ReferenceNumber": 55,
+          "Value": {
+           "StringWithMarkup": [
+            {
+             "String": "98084-96-9"
+            }
+           ]
+          }
+         },
+         {
+          "ReferenceNumber": 56,
+          "Value": {
+           "StringWithMarkup": [
+            {
+             "String": "13463-67-7"
+            }
+           ]
+          }
+         },
+         {
+          "ReferenceNumber": 70,
+          "Value": {
+           "StringWithMarkup": [
+            {
+             "String": "13463-67-7"
+            }
+           ]
+          }
+         },
+         {
+          "ReferenceNumber": 71,
+          "Name": "",
+          "Value": {
+           "StringWithMarkup": [
+            {
+             "String": "13463-67-7"
+            }
+           ]
+          }
+         },
+         {
+          "ReferenceNumber": 71,
+          "Name": "",
+          "Value": {
+           "StringWithMarkup": [
+            {
+             "String": "1317-70-7"
+            }
+           ]
+          }
+         },
+         {
+          "ReferenceNumber": 71,
+          "Name": "",
+          "Value": {
+           "StringWithMarkup": [
+            {
+             "String": "1317-80-2"
+            }
+           ]
+          }
+         },
+         {
+          "ReferenceNumber": 72,
+          "Name": "",
+          "Value": {
+           "StringWithMarkup": [
+            {
+             "String": "13463-67-7"
+            }
+           ]
+          }
+         },
+         {
+          "ReferenceNumber": 72,
+          "Name": "",
+          "Value": {
+           "StringWithMarkup": [
+            {
+             "String": "1317-70-7"
+            }
+           ]
+          }
+         },
+         {
+          "ReferenceNumber": 72,
+          "Name": "",
+          "Value": {
+           "StringWithMarkup": [
+            {
+             "String": "1317-80-2"
+            }
+           ]
+          }
+         },
+         {
+          "ReferenceNumber": 74,
+          "Value": {
+           "StringWithMarkup": [
+            {
+             "String": "13463-67-7"
+            }
+           ]
+          }
+         },
+         {
+          "ReferenceNumber": 83,
+          "Value": {
+           "StringWithMarkup": [
+            {
+             "String": "1317-80-2"
+            }
+           ]
+          }
+         },
+         {
+          "ReferenceNumber": 84,
+          "Value": {
+           "StringWithMarkup": [
+            {
+             "String": "13463-67-7"
+            }
+           ]
+          }
+         },
+         {
+          "ReferenceNumber": 93,
+          "Value": {
+           "StringWithMarkup": [
+            {
+             "String": "13463-67-7"
+            }
+           ]
+          }
+         },
+         {
+          "ReferenceNumber": 95,
+          "Value": {
+           "StringWithMarkup": [
+            {
+             "String": "13463-67-7"
+            }
+           ]
+          }
+         },
+         {
+          "ReferenceNumber": 140,
+          "Value": {
+           "StringWithMarkup": [
+            {
+             "String": "13463-67-7"
+            }
+           ]
+          }
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "Reference": [
+   {
+    "ReferenceNumber": 4,
+    "SourceName": "Australian Industrial Chemicals Introduction Scheme (AICIS)",
+    "Name": "Titanium oxide (TiO2)",
+    "URL": "https://services.industrialchemicals.gov.au/search-assessments/"
+   },
+   {
+    "ReferenceNumber": 5,
+    "SourceName": "Australian Industrial Chemicals Introduction Scheme (AICIS)",
+    "Name": "Rutile (TiO2)",
+    "URL": "https://services.industrialchemicals.gov.au/search-assessments/"
+   },
+   {
+    "ReferenceNumber": 12,
+    "SourceName": "CAMEO Chemicals",
+    "Name": "TITANIUM DIOXIDE",
+    "URL": "https://cameochemicals.noaa.gov/chemical/21114"
+   },
+   {
+    "ReferenceNumber": 13,
+    "SourceName": "CAS Common Chemistry",
+    "Name": "Titanium oxide (Ti2O4)",
+    "URL": "https://commonchemistry.cas.org/detail?cas_rn=864179-42-0"
+   },
+   {
+    "ReferenceNumber": 14,
+    "SourceName": "CAS Common Chemistry",
+    "Name": "Titanium oxide (Ti4O8)",
+    "URL": "https://commonchemistry.cas.org/detail?cas_rn=200075-84-9"
+   },
+   {
+    "ReferenceNumber": 15,
+    "SourceName": "CAS Common Chemistry",
+    "Name": "Rutile (TiO2)",
+    "URL": "https://commonchemistry.cas.org/detail?cas_rn=1317-80-2"
+   },
+   {
+    "ReferenceNumber": 16,
+    "SourceName": "CAS Common Chemistry",
+    "Name": "Titania",
+    "URL": "https://commonchemistry.cas.org/detail?cas_rn=13463-67-7"
+   },
+   {
+    "ReferenceNumber": 17,
+    "SourceName": "CAS Common Chemistry",
+    "Name": "Anatase (TiO2)",
+    "URL": "https://commonchemistry.cas.org/detail?cas_rn=1317-70-0"
+   },
+   {
+    "ReferenceNumber": 19,
+    "SourceName": "ChemIDplus",
+    "Name": "Anatase (TiO2)",
+    "URL": "https://pubchem.ncbi.nlm.nih.gov/substance/?source=chemidplus&sourceid=0001317700"
+   },
+   {
+    "ReferenceNumber": 20,
+    "SourceName": "ChemIDplus",
+    "Name": "Rutile (TiO2)",
+    "URL": "https://pubchem.ncbi.nlm.nih.gov/substance/?source=chemidplus&sourceid=0001317802"
+   },
+   {
+    "ReferenceNumber": 21,
+    "SourceName": "ChemIDplus",
+    "Name": "Titanium dioxide [USP]",
+    "URL": "https://pubchem.ncbi.nlm.nih.gov/substance/?source=chemidplus&sourceid=0013463677"
+   },
+   {
+    "ReferenceNumber": 34,
+    "SourceName": "DrugBank",
+    "Name": "Titanium dioxide",
+    "URL": "https://go.drugbank.com/drugs/DB09536"
+   },
+   {
+    "ReferenceNumber": 38,
+    "SourceName": "DTP/NCI",
+    "Name": "TITANIUM DIOXIDE",
+    "URL": "https://dtp.cancer.gov/dtpstandard/servlet/dwindex?searchtype=NSC&outputformat=html&searchlist=15204"
+   },
+   {
+    "ReferenceNumber": 39,
+    "SourceName": "EFSA OpenFoodTox",
+    "Name": "Titanium dioxide",
+    "URL": null
+   },
+   {
+    "ReferenceNumber": 42,
+    "SourceName": "EPA Chemical Data Reporting (CDR)",
+    "Name": "Titanium oxide (TiO2)",
+    "URL": "https://www.epa.gov/chemical-data-reporting"
+   },
+   {
+    "ReferenceNumber": 43,
+    "SourceName": "EPA Chemical Data Reporting (CDR)",
+    "Name": "Rutile (TiO2)",
+    "URL": "https://www.epa.gov/chemical-data-reporting"
+   },
+   {
+    "ReferenceNumber": 44,
+    "SourceName": "EPA Chemicals under the TSCA",
+    "Name": "Rutile (TiO2)",
+    "URL": "https://www.epa.gov/chemicals-under-tsca"
+   },
+   {
+    "ReferenceNumber": 45,
+    "SourceName": "EPA Chemicals under the TSCA",
+    "Name": "Titanium oxide (TiO2)",
+    "URL": "https://www.epa.gov/chemicals-under-tsca"
+   },
+   {
+    "ReferenceNumber": 53,
+    "SourceName": "European Chemicals Agency (ECHA)",
+    "Name": "Rutile (TiO2)",
+    "URL": "https://chem.echa.europa.eu/100.013.894"
+   },
+   {
+    "ReferenceNumber": 54,
+    "SourceName": "European Chemicals Agency (ECHA)",
+    "Name": "Titanium dioxide",
+    "URL": "https://chem.echa.europa.eu/100.033.327"
+   },
+   {
+    "ReferenceNumber": 55,
+    "SourceName": "European Chemicals Agency (ECHA)",
+    "Name": "dioxotitanium",
+    "URL": "https://chem.echa.europa.eu/100.115.005"
+   },
+   {
+    "ReferenceNumber": 56,
+    "SourceName": "European Chemicals Agency (ECHA)",
+    "Name": "Titanium dioxide",
+    "URL": "https://chem.echa.europa.eu/100.171.063"
+   },
+   {
+    "ReferenceNumber": 70,
+    "SourceName": "Hazardous Substances Data Bank (HSDB)",
+    "Name": "TITANIUM DIOXIDE",
+    "URL": "https://pubchem.ncbi.nlm.nih.gov/source/hsdb/869"
+   },
+   {
+    "ReferenceNumber": 71,
+    "SourceName": "ILO-WHO International Chemical Safety Cards (ICSCs)",
+    "Name": "TITANIUM DIOXIDE",
+    "URL": "https://chemicalsafety.ilo.org/dyn/icsc/showcard.display?p_card_id=0338"
+   },
+   {
+    "ReferenceNumber": 72,
+    "SourceName": "ILO-WHO International Chemical Safety Cards (ICSCs)",
+    "Name": "TITANIUM DIOXIDE (NANOFORM) P25",
+    "URL": "https://chemicalsafety.ilo.org/dyn/icsc/showcard.display?p_card_id=1782"
+   },
+   {
+    "ReferenceNumber": 74,
+    "SourceName": "International Fragrance Association (IFRA)",
+    "Name": "Titanium oxide (TiO2)",
+    "URL": "https://ifrafragrance.org/priorities/ingredients/ifra-transparency-list"
+   },
+   {
+    "ReferenceNumber": 83,
+    "SourceName": "New Zealand Environmental Protection Authority (EPA)",
+    "Name": "Rutile (TiO2)",
+    "URL": "https://www.epa.govt.nz/industry-areas/hazardous-substances/guidance-for-importers-and-manufacturers/hazardous-substances-databases/"
+   },
+   {
+    "ReferenceNumber": 84,
+    "SourceName": "New Zealand Environmental Protection Authority (EPA)",
+    "Name": "Titanium dioxide",
+    "URL": "https://www.epa.govt.nz/industry-areas/hazardous-substances/guidance-for-importers-and-manufacturers/hazardous-substances-databases/"
+   },
+   {
+    "ReferenceNumber": 93,
+    "SourceName": "Occupational Safety and Health Administration (OSHA)",
+    "Name": "TITANIUM DIOXIDE",
+    "URL": "https://www.osha.gov/chemicaldata/246"
+   },
+   {
+    "ReferenceNumber": 95,
+    "SourceName": "PAC Chemical Database, U.S. Department of Energy",
+    "Name": "Titanium oxide; (Titanium dioxide)",
+    "URL": "https://emhub1.energy.gov/pacteel/search#13463-67-7"
+   },
+   {
+    "ReferenceNumber": 140,
+    "SourceName": "USDA APHIS Chemical Effects Database",
+    "Name": "Titanox",
+    "URL": "https://www.aphis.usda.gov/ws/nwrc/chem-effects-db/nwrcToxicology_Browse.html"
+   }
+  ]
+ }
+}

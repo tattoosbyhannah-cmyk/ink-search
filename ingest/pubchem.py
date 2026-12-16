@@ -13,6 +13,10 @@ from . import chemicalbook, common
 BASE = "https://pubchem.ncbi.nlm.nih.gov"
 PROPS = "Title,MolecularFormula,MolecularWeight,SMILES,InChIKey,IUPACName"
 MIN_INTERVAL = 0.25                     # 4 requests a second; PubChem allows 5
+NOT_FOUND = r"PUG(REST|VIEW)\.NotFound"
+# Registries that assign or verify CAS numbers, as opposed to sellers and drug lists.
+REGISTRIES = ("CAS Common Chemistry", "ChemIDplus", "EPA DSSTox", "European Chemicals Agency (ECHA)",
+              "FDA Global Substance Registration System (GSRS)")
 
 
 def parse_ghs(text):
@@ -49,27 +53,45 @@ def parse_ghs(text):
     return list(out.values())
 
 
+def cas_confirmed(text, cas):
+    """1 if a main registry gives this compound our CAS, 0 if they only give others, None if silent."""
+    record = json.loads(text)["Record"]
+    refs = {r["ReferenceNumber"]: r["SourceName"] for r in record.get("Reference", [])}
+    listed = set()
+
+    def walk(section):
+        for i in section.get("Information", []):
+            if refs.get(i.get("ReferenceNumber")) in REGISTRIES:
+                for m in i.get("Value", {}).get("StringWithMarkup", []):
+                    listed.update(re.findall(r"\d{2,7}-\d{2}-\d", m.get("String", "")))
+        for s in section.get("Section", []):
+            walk(s)
+
+    for s in record.get("Section", []):
+        walk(s)
+    return int(cas in listed) if listed else None
+
+
 def ingest(con, fetch, sub):
     """Look up one substance and save its row. Returns the row."""
     cas = sub["cas"]
 
     def get(filename, url):
-        status, body, meta = fetch.get(cas, filename, url)
-        if status == 404 and "PUGREST.NotFound" not in body and "PUGVIEW.NotFound" not in body:
-            raise RuntimeError(f"unexpected 404 page from {url}")
-        return status, body, meta
+        return fetch.get(cas, filename, url)
 
     url = f"{BASE}/rest/pug/compound/name/{cas}/cids/JSON"
     status, body, meta = get("cids.json", url)
     cids = [c for c in json.loads(body)["IdentifierList"]["CID"] if c] if status == 200 else []
     row = dict(cas=cas, status="not_found", cid=None, candidate_cids=json.dumps(cids), title=None,
                iupac_name=None, formula=None, mol_weight=None, smiles=None, inchikey=None,
-               synonyms=None, ghs=None, matches_our_formula=None,
+               synonyms=None, ghs=None, matches_our_formula=None, cas_confirmed=None,
+               ghs_status="no_data",
                source_name="PubChem", source_url=url, retrieved_at=meta["retrieved_at"])
-    if len(cids) > 1:
+    ours = [c for c in cids if c in sub.get("cids", [])]
+    if len(cids) > 1 and len(ours) != 1:
         row["status"] = "ambiguous"     # recorded for review; none is picked
     elif cids:
-        cid = cids[0]
+        cid = ours[0] if ours else cids[0]      # several: use the one our file already names
         pug = f"{BASE}/rest/pug/compound/cid/{cid}"
         status, body, meta = get("properties.json", f"{pug}/property/{PROPS}/JSON")
         if status != 200:
@@ -81,6 +103,9 @@ def ingest(con, fetch, sub):
         status, body, _ = get("ghs.json",
                               f"{BASE}/rest/pug_view/data/compound/{cid}/JSON?heading=GHS+Classification")
         ghs = parse_ghs(body) if status == 200 else []
+        status, body, _ = get("cas.json", f"{BASE}/rest/pug_view/data/compound/{cid}/JSON?heading=CAS")
+        row["cas_confirmed"] = cas_confirmed(body, cas) if status == 200 else None
+        row["ghs_status"] = common.ghs_status(ghs)
         row.update(status="found", cid=cid, title=p.get("Title"), iupac_name=p.get("IUPACName"),
                    formula=p.get("MolecularFormula"), mol_weight=float(p["MolecularWeight"]),
                    smiles=p.get("SMILES"), inchikey=p.get("InChIKey"),
@@ -100,6 +125,9 @@ def review_rows(con, subs):
         why = "several PubChem compounds share this CAS" if r["status"] == "ambiguous" \
             else "formula differs from ours"
         rows.append((r, why))
+    for r in con.execute("SELECT * FROM pubchem WHERE cas_confirmed=0"):
+        rows.append((r, "main registries tie this PubChem compound to a different CAS number; "
+                        "its hazards may not apply"))
     for r in con.execute("SELECT * FROM chemicalbook WHERE matches_our_formula=0"):
         key = common.formula_key(r["formula"])
         same = [s["name"] for s in subs.values() if s["cas"] != r["cas"]
@@ -127,7 +155,8 @@ def main():
     con = common.connect()
     with con:
         common.save_substances(con, subs)
-    fetch = common.Fetcher("pubchem", MIN_INTERVAL)
+        common.save_corrections(con, common.load_corrections())
+    fetch = common.Fetcher("pubchem", MIN_INTERVAL, not_found_text=NOT_FOUND)
     cb_fetch = common.Fetcher("chemicalbook", chemicalbook.MIN_INTERVAL)
     errors = 0
     for cas in wanted:

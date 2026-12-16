@@ -246,5 +246,17 @@
    "The outdated-data notice and the FDA injection notice.",
    "Offer: \"Would you like me to cover red color additives from other manufacturers?\""
   ]
+ },
+ "hazard_data_rules": {
+  "applies_when": "The chatbot is given the hazard data in ink.db. It is not connected yet.",
+  "not_classified_text": "\"Not Classified\" is not a finding that a substance is safe in a tattoo. These ratings describe the chemical as supplied, may reflect missing data, and do not assess injection into skin.",
+  "source": "German Federal Institute for Risk Assessment (BfR), on Pigment Blue 15:3 and Pigment Green 7: no reliable health risk assessment is possible for tattoo inks with the data available, in particular for injection into deeper skin layers",
+  "source_url": "https://www.bfr.bund.de/cm/349/tattoo-inks-risk-assessment-for-pigment-blue-15-3-and-pigment-green-7.pdf",
+  "rules": [
+   "Show not_classified_text whenever a rating is \"Not Classified\" or sources disagree.",
+   "If there is no rating, say there is no hazard data. Never say or imply that the substance is safe.",
+   "Name the source of each rating, and never merge ratings from different sources.",
+   "If cas_confirmed is 0, do not use the PubChem hazards for that substance."
+  ]
  }
 }

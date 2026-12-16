@@ -48,9 +48,17 @@ def parse_data_sheet(page, cas):
     if cas not in lines or "Compound Information" not in lines:
         return None
     end = next((i for i, l in enumerate(lines) if l.startswith("Disclaimer:")), len(lines))
-    body = [l for l in lines[lines.index("Compound Information") + 1:end]
-            if l not in ("Analytical Information", "Tests", "Specifications")]
-    return {k.rstrip(":"): v for k, v in zip(body[::2], body[1::2])}
+    body = lines[lines.index("Compound Information") + 1:end]
+    cut = body.index("Analytical Information") if "Analytical Information" in body else len(body)
+    out, label = {}, None
+    for l in body[:cut]:                # labels end in ":", and a value can run over several lines
+        if l.endswith(":"):
+            label = l.rstrip(":")
+        elif label:
+            out[label] = f"{out[label]} {l}" if label in out else l
+    tests = [l for l in body[cut + 1:] if l not in ("Tests", "Specifications")]
+    out.update(zip(tests[::2], tests[1::2]))
+    return out
 
 
 def number(text):
@@ -69,7 +77,7 @@ def ingest(con, fetch, sub):
     tds = parse_data_sheet(body, cas) if status == 200 else None
 
     row = dict(cas=cas, status="not_found", name=None, formula=None, mol_weight=None, ci=None,
-               ec_number=None, synonyms=None, ghs=None, properties=None, data_sheet=None,
+               ec_number=None, synonyms=None, ghs=None, ghs_status="no_data", properties=None, data_sheet=None,
                matches_our_formula=None, source_name="ChemicalBook", source_url=url,
                retrieved_at=meta["retrieved_at"], data_sheet_url=None, data_sheet_retrieved_at=None,
                formula_url=None)
@@ -85,6 +93,7 @@ def ingest(con, fetch, sub):
                    mol_weight=number(one("Molecular Weight") or tds.get("Molecular Weight")),
                    ci=one("Colour Index") or tds.get("CI Number"), ec_number=one("EINECS(EC#)"),
                    synonyms=dumps(f.get("Synonyms", [])),
+                   ghs_status="classified" if codes else "no_data",
                    ghs=dumps([dict(source="ChemicalBook", signal=one("Signal word"), hazards=codes)]
                              if codes or one("Signal word") else []),
                    properties=dumps(props), data_sheet=dumps(tds),

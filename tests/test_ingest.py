@@ -6,7 +6,7 @@ from pathlib import Path
 
 import httpx
 
-from ingest import chemicalbook, common, pubchem
+from ingest import apply_corrections, chemicalbook, common, pubchem
 
 FIX = Path(__file__).parent / "fixtures" / "pubchem"
 NOT_FOUND = '{"Fault": {"Code": "PUGREST.NotFound"}}'
@@ -44,7 +44,7 @@ class Base(unittest.TestCase):
     def saved(self, cas):
         def handler(url):
             name = ("cids" if "/cids/" in url else "properties" if "/property/" in url
-                    else "synonyms" if "/synonyms/" in url else "ghs")
+                    else "synonyms" if "/synonyms/" in url else "cas" if "heading=CAS" in url else "ghs")
             text = (FIX / cas / f"{name}.json").read_text()
             return httpx.Response(404 if '"Fault"' in text else 200, text=text)
         return handler
@@ -72,9 +72,10 @@ class CasNumbers(unittest.TestCase):
         subs, failures, mismatches = common.load_substances()
         self.assertTrue(all(common.cas_problem(c) is None for c in subs))
         self.assertTrue(all(common.cas_problem(f["value"]) for f in failures))
-        self.assertIn("2787-76-7", [f["value"] for f in failures])
-        self.assertIn(("Pigment Blue 15", "1328-53-6"),
-                      [(m["name"], m["sheet_cas"]) for m in mismatches])
+        # sheets that contradict themselves stay in the review list
+        self.assertEqual({(m["name"], m["sheet_cas"]) for m in mismatches},
+                         {("Pigment Red 2", "6655-84-1"), ("Pigment Red 101", "1317-61-9")})
+        self.assertTrue(subs["7440-66-6"]["found_in"])      # zinc, from bronze powder
 
 
 class Formulas(unittest.TestCase):
@@ -84,6 +85,76 @@ class Formulas(unittest.TestCase):
                                               ["C24H18N4O4 / C25H20N4O5 (mixed crystal)"]), 0)
         self.assertIsNone(common.formula_match("C", ["varies by blend"]))
         self.assertIsNone(common.formula_match(None, ["C"]))
+
+
+class Corrections(Base):
+    DB = json.loads((common.DATA / "tattoo_ink_db.json").read_text(encoding="utf-8"))
+    COR = common.load_corrections()
+
+    def test_evidence_and_valid_numbers(self):
+        for c in self.COR["cas_numbers"]:
+            self.assertTrue(c["evidence"])
+            if c["verified_cas"]:
+                self.assertIsNone(common.cas_problem(c["verified_cas"]))
+                self.assertTrue(c["sources"], c)
+        for m in self.COR["multi_component"]:
+            for part in m["components"]:
+                self.assertIsNone(common.cas_problem(part["cas"]), part)
+
+    def test_printed_numbers_are_kept(self):
+        rows = [i for s in self.DB["sds_records"] for i in s["ing"]]
+        misprints = [i for i in rows if i.get("cas_status") == "misprint"]
+        self.assertEqual(len(misprints), 12)
+        for i in misprints:
+            self.assertIsNotNone(common.cas_problem(i["cas"]))
+            self.assertIsNone(common.cas_problem(i["cas_verified"]))
+        self.assertFalse([i for i in rows if i.get("cas_status") in ("unresolved", "withheld")
+                          and "cas_verified" in i])
+
+    def test_applying_twice_changes_nothing(self):
+        before = json.dumps(self.DB)
+        db = json.loads(before)
+        apply_corrections.apply(db, self.COR)
+        self.assertEqual(json.dumps(db), before)
+
+    def test_every_correction_reaches_the_database(self):
+        subs, _, _ = common.load_substances()
+        with self.con:
+            common.save_substances(self.con, subs)
+            common.save_corrections(self.con, self.COR)
+        self.assertEqual(self.count("cas_correction"), len(self.COR["cas_numbers"]))
+        self.assertEqual(self.count("nite"), 1)
+
+
+class HazardStatus(Base):
+    def test_statuses(self):
+        yes, no = dict(hazards=["H317: x"]), dict(hazards=["Not Classified"])
+        self.assertEqual(common.ghs_status([]), "no_data")
+        self.assertEqual(common.ghs_status([yes]), "classified")
+        self.assertEqual(common.ghs_status([no]), "not_classified")
+        self.assertEqual(common.ghs_status([yes, no]), "sources_disagree")
+
+    def test_carbon_black_is_flagged_as_filed_under_carbon(self):
+        text = lambda c: (FIX / c / "cas.json").read_text()
+        self.assertEqual(pubchem.cas_confirmed(text(BLACK), BLACK), 0)
+        self.assertEqual(pubchem.cas_confirmed(text(TIO2), TIO2), 1)
+        self.assertEqual(pubchem.cas_confirmed(text(RED22), RED22), 1)
+
+    def test_not_classified_always_carries_the_note(self):
+        pubchem.ingest(self.con, self.fetcher(self.saved(RED22)), self.add(sub(RED22)))
+        r = self.con.execute("SELECT ghs_status, ghs_note FROM substance_data").fetchone()
+        self.assertIn(r["ghs_status"], ("not_classified", "sources_disagree"))
+        instr = json.loads((common.DATA / "chatbot_instructions.json").read_text(encoding="utf-8"))
+        self.assertEqual(r["ghs_note"], instr["hazard_data_rules"]["not_classified_text"])
+
+
+class OldDatabase(Base):
+    def test_outdated_view_is_replaced(self):
+        self.con.executescript("DROP VIEW substance_data; CREATE VIEW substance_data AS SELECT 1 AS old;")
+        self.con.close()
+        con = common.connect(self.dir / "t.db")
+        self.addCleanup(con.close)
+        con.execute("SELECT ghs_note FROM substance_data")
 
 
 class PubChem(Base):
@@ -118,6 +189,16 @@ class PubChem(Base):
         self.assertEqual((row["status"], row["cid"], json.loads(row["candidate_cids"])),
                          ("ambiguous", None, [1, 2]))
 
+    def test_several_compounds_use_the_one_our_file_names(self):
+        def h(url):
+            if "/cids/" in url:
+                return httpx.Response(200, text='{"IdentifierList": {"CID": [1, 80925]}}')
+            return self.saved(RED22)(url)
+        s = self.add(dict(sub(RED22), cids=[80925]))
+        row = pubchem.ingest(self.con, self.fetcher(h), s)
+        self.assertEqual((row["status"], row["cid"], json.loads(row["candidate_cids"])),
+                         ("found", 80925, [1, 80925]))
+
     def test_not_found(self):
         h = lambda url: httpx.Response(404, text=NOT_FOUND)
         row = pubchem.ingest(self.con, self.fetcher(h), self.add(sub("61932-63-6")))
@@ -136,6 +217,16 @@ class Downloads(Base):
         with self.assertRaises(RuntimeError):
             f.get("k", "f", "https://x.test/")
         self.assertFalse((self.dir / "raw").exists())
+
+    def test_temporary_404_page_is_retried_and_not_saved(self):
+        replies = iter([(404, "<html>404: Not Found</html>"), (404, NOT_FOUND)])
+        def h(url):
+            code, text = next(replies)
+            return httpx.Response(code, text=text)
+        f = self.fetcher(h)
+        f.not_found_text = pubchem.NOT_FOUND
+        self.assertEqual(f.get("k", "f", "https://x.test/")[1], NOT_FOUND)
+        self.assertEqual(len(self.urls), 2)
 
     def test_refusal_is_not_retried(self):
         with self.assertRaises(RuntimeError):

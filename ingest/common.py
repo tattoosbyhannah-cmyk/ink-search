@@ -14,6 +14,11 @@ ROOT = Path(__file__).resolve().parent.parent
 DATA = ROOT / "data"
 USER_AGENT = "ink-ingest/0.1"          # generic on purpose: no personal details
 
+SCHEMA_VERSION = 2
+NOT_CLASSIFIED_NOTE = (
+    "\"Not Classified\" is not a finding that a substance is safe in a tattoo. These ratings describe the "
+    "chemical as supplied, may reflect missing data, and do not assess injection into skin.")
+
 SCHEMA = """
 CREATE TABLE IF NOT EXISTS substance (
   cas TEXT PRIMARY KEY, name TEXT NOT NULL,
@@ -27,25 +32,38 @@ CREATE TABLE IF NOT EXISTS pubchem (
   formula TEXT, mol_weight REAL, smiles TEXT, inchikey TEXT,
   synonyms TEXT, ghs TEXT,            -- JSON; ghs has one entry per reporting source
   matches_our_formula INTEGER,        -- 1 / 0 / NULL = could not compare
+  cas_confirmed INTEGER,              -- 1 = a main registry ties this compound to our CAS; 0 = none does
+  ghs_status TEXT,                    -- see ghs_status() below; never read a missing rating as safe
   source_name TEXT NOT NULL, source_url TEXT NOT NULL, retrieved_at TEXT NOT NULL);
 CREATE TABLE IF NOT EXISTS chemicalbook (
   cas TEXT PRIMARY KEY REFERENCES substance(cas),
   status TEXT NOT NULL,               -- found / not_found
   name TEXT, formula TEXT, mol_weight REAL, ci TEXT, ec_number TEXT,
-  synonyms TEXT, ghs TEXT, properties TEXT, data_sheet TEXT,   -- JSON
+  synonyms TEXT, ghs TEXT, ghs_status TEXT, properties TEXT, data_sheet TEXT,   -- mostly JSON
   matches_our_formula INTEGER,
   source_name TEXT NOT NULL, source_url TEXT NOT NULL, retrieved_at TEXT NOT NULL,
   data_sheet_url TEXT, data_sheet_retrieved_at TEXT,
   formula_url TEXT);                  -- the page the formula came from
+CREATE TABLE IF NOT EXISTS nite (       -- hazards for substances PubChem files under something else
+  cas TEXT PRIMARY KEY REFERENCES substance(cas),
+  hazards TEXT, not_classified TEXT, no_data TEXT, note TEXT,
+  source_name TEXT NOT NULL, source_url TEXT NOT NULL, retrieved_at TEXT NOT NULL);
+CREATE TABLE IF NOT EXISTS cas_correction (
+  ingredient TEXT, printed_cas TEXT, status TEXT NOT NULL,
+  verified_cas TEXT REFERENCES substance(cas),
+  evidence TEXT NOT NULL, sources TEXT, checked TEXT NOT NULL,
+  PRIMARY KEY (ingredient, printed_cas));
 CREATE VIEW IF NOT EXISTS substance_data AS
   SELECT s.cas, s.name, s.kind, p.status, p.formula, p.mol_weight, p.synonyms, p.ghs,
-         p.matches_our_formula, p.source_name, p.source_url, p.retrieved_at
+         p.ghs_status, CASE WHEN p.ghs_status IN ('not_classified','sources_disagree') THEN '@NOTE@' END AS ghs_note, 
+                  p.matches_our_formula, p.source_name, p.source_url, p.retrieved_at
     FROM substance s JOIN pubchem p USING (cas)
   UNION ALL
   SELECT s.cas, s.name, s.kind, c.status, c.formula, c.mol_weight, c.synonyms, c.ghs,
-         c.matches_our_formula, c.source_name, c.source_url, c.retrieved_at
+         c.ghs_status, CASE WHEN c.ghs_status IN ('not_classified','sources_disagree') THEN '@NOTE@' END AS ghs_note, 
+                  c.matches_our_formula, c.source_name, c.source_url, c.retrieved_at
     FROM substance s JOIN chemicalbook c USING (cas);
-"""
+""".replace("@NOTE@", NOT_CLASSIFIED_NOTE)
 
 
 def connect(path=DATA / "ink.db"):
@@ -53,6 +71,13 @@ def connect(path=DATA / "ink.db"):
     con = sqlite3.connect(path)
     con.row_factory = sqlite3.Row
     con.execute("PRAGMA foreign_keys = ON")
+    if con.execute("PRAGMA user_version").fetchone()[0] != SCHEMA_VERSION:
+        # every row can be rebuilt from the saved responses, so an old layout is replaced
+        con.executescript("""DROP VIEW IF EXISTS substance_data; DROP TABLE IF EXISTS cas_correction;
+            DROP TABLE IF EXISTS nite; DROP TABLE IF EXISTS chemicalbook;
+            DROP TABLE IF EXISTS pubchem; DROP TABLE IF EXISTS substance;""")
+        con.execute(f"PRAGMA user_version = {SCHEMA_VERSION}")
+    con.execute("DROP VIEW IF EXISTS substance_data")       # holds no data; always use the current one
     con.executescript(SCHEMA)
     return con
 
@@ -82,10 +107,40 @@ def cas_problem(value):
     return None
 
 
+def load_corrections(path=DATA / "corrections.json"):
+    return json.loads(Path(path).read_text(encoding="utf-8"))
+
+
+def save_corrections(con, cor):
+    checked = cor["meta"]["checked"]
+    con.execute("DELETE FROM cas_correction")
+    con.executemany("INSERT INTO cas_correction VALUES (?,?,?,?,?,?,?)", [
+        (c["ingredient"], c["printed_cas"], c["status"], c["verified_cas"], c["evidence"],
+         json.dumps(c["sources"]), checked) for c in cor["cas_numbers"]])
+    for h in cor["hazards"]:
+        upsert(con, "nite", {k: json.dumps(h[k], ensure_ascii=False) if isinstance(h[k], list) else h[k]
+                             for k in ("cas", "hazards", "not_classified", "no_data", "note",
+                                       "source_name", "source_url", "retrieved_at")})
+
+
+def ghs_status(entries):
+    """classified / not_classified / sources_disagree / no_data"""
+    said_yes = any(re.match(r"H\d{3}", h) for e in entries for h in e["hazards"])
+    said_no = any(h.startswith("Not Classified") for e in entries for h in e["hazards"]) \
+        or any(n.startswith("This chemical does not meet GHS hazard criteria")
+               for e in entries for n in e.get("notes", []))
+    if said_yes and said_no:
+        return "sources_disagree"
+    return "classified" if said_yes else "not_classified" if said_no else "no_data"
+
+
 def load_substances(path=DATA / "tattoo_ink_db.json"):
     """Return (substances by CAS, failed values, valid values that differ from the reference table)."""
     db = json.loads(Path(path).read_text(encoding="utf-8"))
     subs, failures, reference = {}, {}, {}
+    components = {r.get("ci_name") or r["name"]: (r.get("cas") or "").strip()
+                  for t in ("tattoo_pigments", "fda_color_additives", "carriers_additives")
+                  for r in db[t] if r.get("cas_components")}
 
     def fail(table, name, value, reason, where):
         row = failures.setdefault((table, name, value), dict(
@@ -94,9 +149,11 @@ def load_substances(path=DATA / "tattoo_ink_db.json"):
         if where and len(row["examples"]) < 5 and where not in row["examples"]:
             row["examples"].append(where)
 
-    def add(table, kind, name, cas, ci, formula):
+    def add(table, kind, name, cas, ci, formula, cid=None):
         s = subs.setdefault(cas, dict(cas=cas, name=name, kind=kind, ci=ci or None,
-                                      found_in=[], formulas=[]))
+                                      found_in=[], formulas=[], cids=[]))
+        if cid and cid not in s["cids"]:
+            s["cids"].append(cid)
         entry = {"table": table, "name": name}
         if entry not in s["found_in"]:
             s["found_in"].append(entry)
@@ -108,12 +165,17 @@ def load_substances(path=DATA / "tattoo_ink_db.json"):
                              ("carriers_additives", "carrier", "name")):
         for r in db[table]:
             cas = (r.get("cas") or "").strip()
+            if r.get("cas_components"):
+                for part in r["cas_components"]:
+                    add(table, kind, part["name"], part["cas"], None, None)
+                continue
             if reason := cas_problem(cas):
                 fail(table, r[key], cas, reason, "")
                 continue
             if table != "fda_color_additives":
                 reference[r[key]] = cas
-            add(table, kind, r[key], cas, r.get("ci"), r.get("formula"))
+            add(table, kind, r[key], cas, r.get("ci"), r.get("formula"),
+                (r.get("pubchem") or {}).get("pubchem_cid"))
 
     mismatches = {}
     for sheet in db["sds_records"]:
@@ -123,10 +185,14 @@ def load_substances(path=DATA / "tattoo_ink_db.json"):
             name = i.get("canonical") or i.get("label") or ""
             if not cas:
                 continue                # no number printed: nothing to validate
+            if i.get("cas_verified") and (cas_problem(cas) or i["cas_status"] != "alternate_number"):
+                continue                # settled in corrections.json
+            if name in components and cas == components[name]:
+                continue
             if reason := cas_problem(cas):
                 fail("sds_records", name, cas, reason, where)
                 continue
-            if reference.get(name, cas) != cas:
+            if reference.get(name, cas) != cas and not i.get("cas_verified"):
                 m = mismatches.setdefault((name, cas), dict(
                     name=name, sheet_cas=cas, our_cas=reference[name],
                     also_listed_as="; ".join(n for n, c in reference.items() if c == cas),
@@ -135,7 +201,8 @@ def load_substances(path=DATA / "tattoo_ink_db.json"):
                 if len(m["examples"]) < 5 and where not in m["examples"]:
                     m["examples"].append(where)
             if cas not in subs:
-                add("sds_records", "sheet_only", name, cas, None, None)
+                color = i.get("kind") == "pigment"
+                add("sds_pigments" if color else "sds_records", "sheet_only", name, cas, i.get("ci"), None)
     return subs, list(failures.values()), list(mismatches.values())
 
 
@@ -146,8 +213,8 @@ def save_substances(con, subs):
 
 
 def is_color(sub):
-    return any(f["table"] in ("tattoo_pigments", "fda_color_additives") for f in sub["found_in"]) \
-        or any(f["name"].startswith("Pigment ") for f in sub["found_in"])
+    return any(f["table"] in ("tattoo_pigments", "fda_color_additives", "sds_pigments")
+               for f in sub["found_in"])
 
 
 # ---------- formulas ----------
@@ -190,7 +257,10 @@ def write_review(name, rows, columns, folder=DATA / "review"):
 class Fetcher:
     """Downloads once and saves to disk. Later runs read the saved copy and keep its original date."""
 
-    def __init__(self, source, min_interval, raw=DATA / "raw", client=None, sleep=time.sleep, tries=6):
+    def __init__(self, source, min_interval, raw=DATA / "raw", client=None, sleep=time.sleep, tries=6,
+                 not_found_text=None):
+        """not_found_text: a pattern every real "not found" reply contains; other 404s are retried."""
+        self.not_found_text = not_found_text
         self.folder = Path(raw) / source
         self.min_interval, self.sleep, self.tries = min_interval, sleep, tries
         self.client = client or httpx.Client(headers={"User-Agent": USER_AGENT}, timeout=60,
@@ -203,8 +273,9 @@ class Fetcher:
         body, meta = self.folder / key / filename, self.folder / key / (filename + ".meta.json")
         if body.exists() and meta.exists():
             m = json.loads(meta.read_text())
-            if m["url"] == url:
-                return m["status"], body.read_text(encoding="utf-8"), m
+            text = body.read_text(encoding="utf-8")
+            if m["url"] == url and self._usable(m["status"], text):
+                return m["status"], text, m
         r = self._download(url)
         m = dict(url=url, status=r.status_code,
                  retrieved_at=datetime.now(timezone.utc).isoformat(timespec="seconds"))
@@ -215,6 +286,10 @@ class Fetcher:
             tmp.write_text(text, encoding="utf-8")
             os.replace(tmp, path)
         return r.status_code, r.text, m
+
+    def _usable(self, status, text):
+        return status == 200 or (status == 404 and (
+            not self.not_found_text or re.search(self.not_found_text, text) is not None))
 
     def _download(self, url):
         problem = None
@@ -227,10 +302,10 @@ class Fetcher:
             retry_after = ""
             try:
                 r = self.client.get(url)
-                if r.status_code in (200, 404):
+                if self._usable(r.status_code, r.text):
                     return r
                 problem = f"HTTP {r.status_code}"
-                if r.status_code not in (408, 429, 500, 502, 503, 504):
+                if r.status_code not in (404, 408, 429, 500, 502, 503, 504):
                     break               # e.g. 403: asking again won't help
                 retry_after = r.headers.get("retry-after", "")
             except httpx.TransportError as e:

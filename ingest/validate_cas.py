@@ -10,6 +10,7 @@ def main():
     con = common.connect()
     with con:
         common.save_substances(con, subs)
+        common.save_corrections(con, common.load_corrections())
     common.write_review("cas_failures.csv", failures,
                         ["table", "name", "value", "reason", "count", "examples"])
     common.write_review("cas_mismatches.csv", mismatches,

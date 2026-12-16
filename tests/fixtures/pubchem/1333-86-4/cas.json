@@ -1,0 +1,341 @@
+{
+ "Record": {
+  "RecordType": "CID",
+  "RecordNumber": 5462310,
+  "RecordTitle": "Carbon",
+  "Section": [
+   {
+    "TOCHeading": "Names and Identifiers",
+    "Description": "Chemical names, synonyms, identifiers, and descriptors.",
+    "Section": [
+     {
+      "TOCHeading": "Other Identifiers",
+      "Description": "Other identifiers assigned to this chemical.",
+      "Section": [
+       {
+        "TOCHeading": "CAS",
+        "Description": "A CAS Registry Number (also called CAS RN or CAS Number) is a proprietary registry number assigned by the Chemical Abstracts Service (CAS) division of the American Chemical Society (ACS).  It is a numeric identifier that can contain up to 10 digits, divided by hyphens into three parts.",
+        "URL": "https://www.cas.org/cas-data/cas-registry",
+        "DisplayControls": {
+         "ShowAtMost": 2
+        },
+        "Information": [
+         {
+          "ReferenceNumber": 2,
+          "Value": {
+           "StringWithMarkup": [
+            {
+             "String": "7440-44-0"
+            }
+           ]
+          }
+         },
+         {
+          "ReferenceNumber": 5,
+          "Value": {
+           "StringWithMarkup": [
+            {
+             "String": "7440-44-0 (carbon)"
+            }
+           ]
+          }
+         },
+         {
+          "ReferenceNumber": 6,
+          "URL": "https://commonchemistry.cas.org/detail?cas_rn=7440-44-0",
+          "Value": {
+           "StringWithMarkup": [
+            {
+             "String": "7440-44-0"
+            }
+           ]
+          }
+         },
+         {
+          "ReferenceNumber": 7,
+          "URL": "https://commonchemistry.cas.org/detail?cas_rn=90597-58-3",
+          "Value": {
+           "StringWithMarkup": [
+            {
+             "String": "90597-58-3"
+            }
+           ]
+          }
+         },
+         {
+          "ReferenceNumber": 8,
+          "URL": "https://commonchemistry.cas.org/detail?cas_rn=12424-49-6",
+          "Value": {
+           "StringWithMarkup": [
+            {
+             "String": "12424-49-6"
+            }
+           ]
+          }
+         },
+         {
+          "ReferenceNumber": 9,
+          "Value": {
+           "StringWithMarkup": [
+            {
+             "String": "7440-44-0"
+            }
+           ]
+          }
+         },
+         {
+          "ReferenceNumber": 17,
+          "Value": {
+           "StringWithMarkup": [
+            {
+             "String": "64365-11-3"
+            }
+           ]
+          }
+         },
+         {
+          "ReferenceNumber": 18,
+          "Value": {
+           "StringWithMarkup": [
+            {
+             "String": "1333-86-4"
+            }
+           ]
+          }
+         },
+         {
+          "ReferenceNumber": 21,
+          "Value": {
+           "StringWithMarkup": [
+            {
+             "String": "7440-44-0"
+            }
+           ]
+          }
+         },
+         {
+          "ReferenceNumber": 22,
+          "Value": {
+           "StringWithMarkup": [
+            {
+             "String": "7440-44-0"
+            }
+           ]
+          }
+         },
+         {
+          "ReferenceNumber": 23,
+          "Value": {
+           "StringWithMarkup": [
+            {
+             "String": "7440-44-0"
+            }
+           ]
+          }
+         },
+         {
+          "ReferenceNumber": 27,
+          "Value": {
+           "StringWithMarkup": [
+            {
+             "String": "7440-44-0"
+            }
+           ]
+          }
+         },
+         {
+          "ReferenceNumber": 28,
+          "Value": {
+           "StringWithMarkup": [
+            {
+             "String": "481066-70-0"
+            }
+           ]
+          }
+         },
+         {
+          "ReferenceNumber": 36,
+          "Value": {
+           "StringWithMarkup": [
+            {
+             "String": "7440-44-0"
+            }
+           ]
+          }
+         },
+         {
+          "ReferenceNumber": 37,
+          "Name": "",
+          "Value": {
+           "StringWithMarkup": [
+            {
+             "String": "7440-44-0"
+            }
+           ]
+          }
+         },
+         {
+          "ReferenceNumber": 43,
+          "Value": {
+           "StringWithMarkup": [
+            {
+             "String": "7440-44-0"
+            }
+           ]
+          }
+         },
+         {
+          "ReferenceNumber": 46,
+          "Value": {
+           "StringWithMarkup": [
+            {
+             "String": "7440-44-0"
+            }
+           ]
+          }
+         },
+         {
+          "ReferenceNumber": 47,
+          "Value": {
+           "StringWithMarkup": [
+            {
+             "String": "7440-44-0"
+            }
+           ]
+          }
+         },
+         {
+          "ReferenceNumber": 56,
+          "Value": {
+           "StringWithMarkup": [
+            {
+             "String": "7440-44-0"
+            }
+           ]
+          }
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "Reference": [
+   {
+    "ReferenceNumber": 2,
+    "SourceName": "Australian Industrial Chemicals Introduction Scheme (AICIS)",
+    "Name": "Carbon",
+    "URL": "https://services.industrialchemicals.gov.au/search-assessments/"
+   },
+   {
+    "ReferenceNumber": 5,
+    "SourceName": "CAMEO Chemicals",
+    "Name": "CARBON, ACTIVATED",
+    "URL": "https://cameochemicals.noaa.gov/chemical/10765"
+   },
+   {
+    "ReferenceNumber": 6,
+    "SourceName": "CAS Common Chemistry",
+    "Name": "Carbon",
+    "URL": "https://commonchemistry.cas.org/detail?cas_rn=7440-44-0"
+   },
+   {
+    "ReferenceNumber": 7,
+    "SourceName": "CAS Common Chemistry",
+    "Name": "Merckmezin",
+    "URL": "https://commonchemistry.cas.org/detail?cas_rn=90597-58-3"
+   },
+   {
+    "ReferenceNumber": 8,
+    "SourceName": "CAS Common Chemistry",
+    "Name": "Shungite",
+    "URL": "https://commonchemistry.cas.org/detail?cas_rn=12424-49-6"
+   },
+   {
+    "ReferenceNumber": 9,
+    "SourceName": "ChemIDplus",
+    "Name": "Carbon",
+    "URL": "https://pubchem.ncbi.nlm.nih.gov/substance/?source=chemidplus&sourceid=0007440440"
+   },
+   {
+    "ReferenceNumber": 17,
+    "SourceName": "DrugBank",
+    "Name": "Activated charcoal",
+    "URL": "https://go.drugbank.com/drugs/DB09278"
+   },
+   {
+    "ReferenceNumber": 18,
+    "SourceName": "DrugBank",
+    "Name": "Carbon black",
+    "URL": "https://go.drugbank.com/drugs/DB11980"
+   },
+   {
+    "ReferenceNumber": 21,
+    "SourceName": "EPA Chemical Data Reporting (CDR)",
+    "Name": "Carbon",
+    "URL": "https://www.epa.gov/chemical-data-reporting"
+   },
+   {
+    "ReferenceNumber": 22,
+    "SourceName": "EPA Chemicals under the TSCA",
+    "Name": "Carbon",
+    "URL": "https://www.epa.gov/chemicals-under-tsca"
+   },
+   {
+    "ReferenceNumber": 23,
+    "SourceName": "EPA DSSTox",
+    "Name": "Carbon",
+    "URL": "https://comptox.epa.gov/dashboard/DTXSID9027651"
+   },
+   {
+    "ReferenceNumber": 27,
+    "SourceName": "European Chemicals Agency (ECHA)",
+    "Name": "Carbon",
+    "URL": "https://chem.echa.europa.eu/100.028.321"
+   },
+   {
+    "ReferenceNumber": 28,
+    "SourceName": "European Chemicals Agency (ECHA)",
+    "Name": "Carbon",
+    "URL": "https://chem.echa.europa.eu/100.110.237"
+   },
+   {
+    "ReferenceNumber": 36,
+    "SourceName": "Hazardous Substances Data Bank (HSDB)",
+    "Name": "CARBON",
+    "URL": "https://pubchem.ncbi.nlm.nih.gov/source/hsdb/5037"
+   },
+   {
+    "ReferenceNumber": 37,
+    "SourceName": "ILO-WHO International Chemical Safety Cards (ICSCs)",
+    "Name": "CARBON",
+    "URL": "https://chemicalsafety.ilo.org/dyn/icsc/showcard.display?p_card_id=0702"
+   },
+   {
+    "ReferenceNumber": 43,
+    "SourceName": "New Zealand Environmental Protection Authority (EPA)",
+    "Name": "Carbon",
+    "URL": "https://www.epa.govt.nz/industry-areas/hazardous-substances/guidance-for-importers-and-manufacturers/hazardous-substances-databases/"
+   },
+   {
+    "ReferenceNumber": 46,
+    "SourceName": "Occupational Safety and Health Administration (OSHA)",
+    "Name": "GRAPHITE (SYNTHETIC)",
+    "URL": "https://www.osha.gov/chemicaldata/533"
+   },
+   {
+    "ReferenceNumber": 47,
+    "SourceName": "PAC Chemical Database, U.S. Department of Energy",
+    "Name": "Carbon; (Graphite, synthetic)",
+    "URL": "https://emhub1.energy.gov/pacteel/search#7440-44-0"
+   },
+   {
+    "ReferenceNumber": 56,
+    "SourceName": "USDA APHIS Chemical Effects Database",
+    "Name": "Activated Carbon",
+    "URL": "https://www.aphis.usda.gov/ws/nwrc/chem-effects-db/nwrcToxicology_Browse.html"
+   }
+  ]
+ }
+}

@@ -1,0 +1,146 @@
+{
+ "Record": {
+  "RecordType": "CID",
+  "RecordNumber": 80925,
+  "RecordTitle": "2-Naphthalenecarboxamide, 3-hydroxy-4-[(2-methyl-5-nitrophenyl)azo]-N-phenyl-",
+  "Section": [
+   {
+    "TOCHeading": "Names and Identifiers",
+    "Description": "Chemical names, synonyms, identifiers, and descriptors.",
+    "Section": [
+     {
+      "TOCHeading": "Other Identifiers",
+      "Description": "Other identifiers assigned to this chemical.",
+      "Section": [
+       {
+        "TOCHeading": "CAS",
+        "Description": "A CAS Registry Number (also called CAS RN or CAS Number) is a proprietary registry number assigned by the Chemical Abstracts Service (CAS) division of the American Chemical Society (ACS).  It is a numeric identifier that can contain up to 10 digits, divided by hyphens into three parts.",
+        "URL": "https://www.cas.org/cas-data/cas-registry",
+        "DisplayControls": {
+         "ShowAtMost": 2
+        },
+        "Information": [
+         {
+          "ReferenceNumber": 1,
+          "Value": {
+           "StringWithMarkup": [
+            {
+             "String": "6448-95-9"
+            }
+           ]
+          }
+         },
+         {
+          "ReferenceNumber": 4,
+          "URL": "https://commonchemistry.cas.org/detail?cas_rn=6448-95-9",
+          "Value": {
+           "StringWithMarkup": [
+            {
+             "String": "6448-95-9"
+            }
+           ]
+          }
+         },
+         {
+          "ReferenceNumber": 5,
+          "Value": {
+           "StringWithMarkup": [
+            {
+             "String": "6448-95-9"
+            }
+           ]
+          }
+         },
+         {
+          "ReferenceNumber": 6,
+          "Value": {
+           "StringWithMarkup": [
+            {
+             "String": "6448-95-9"
+            }
+           ]
+          }
+         },
+         {
+          "ReferenceNumber": 8,
+          "Value": {
+           "StringWithMarkup": [
+            {
+             "String": "6448-95-9"
+            }
+           ]
+          }
+         },
+         {
+          "ReferenceNumber": 9,
+          "Value": {
+           "StringWithMarkup": [
+            {
+             "String": "6448-95-9"
+            }
+           ]
+          }
+         },
+         {
+          "ReferenceNumber": 14,
+          "Value": {
+           "StringWithMarkup": [
+            {
+             "String": "6448-95-9"
+            }
+           ]
+          }
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "Reference": [
+   {
+    "ReferenceNumber": 1,
+    "SourceName": "Australian Industrial Chemicals Introduction Scheme (AICIS)",
+    "Name": "2-Naphthalenecarboxamide, 3-hydroxy-4-[(2-methyl-5-nitrophenyl)azo]-N-phenyl-",
+    "URL": "https://services.industrialchemicals.gov.au/search-assessments/"
+   },
+   {
+    "ReferenceNumber": 4,
+    "SourceName": "CAS Common Chemistry",
+    "Name": "Pigment Red 22",
+    "URL": "https://commonchemistry.cas.org/detail?cas_rn=6448-95-9"
+   },
+   {
+    "ReferenceNumber": 5,
+    "SourceName": "ChemIDplus",
+    "Name": "Pigment red 22",
+    "URL": "https://pubchem.ncbi.nlm.nih.gov/substance/?source=chemidplus&sourceid=0006448959"
+   },
+   {
+    "ReferenceNumber": 6,
+    "SourceName": "EPA DSSTox",
+    "Name": "C.I. Pigment Red 22",
+    "URL": "https://comptox.epa.gov/dashboard/DTXSID1052329"
+   },
+   {
+    "ReferenceNumber": 8,
+    "SourceName": "European Chemicals Agency (ECHA)",
+    "Name": "3-hydroxy-4-[(2-methyl-5-nitrophenyl)azo]-N-phenylnaphthalene-2-carboxamide",
+    "URL": "https://chem.echa.europa.eu/100.026.587"
+   },
+   {
+    "ReferenceNumber": 9,
+    "SourceName": "FDA Global Substance Registration System (GSRS)",
+    "Name": "PIGMENT RED 22",
+    "URL": "https://gsrs.ncats.nih.gov/ginas/app/beta/substances/81W2C75HEQ"
+   },
+   {
+    "ReferenceNumber": 14,
+    "SourceName": "New Zealand Environmental Protection Authority (EPA)",
+    "Name": "2-Naphthalenecarboxamide, 3-hydroxy-4-(2-methyl-5-nitrophenyl)azo-N-phenyl-",
+    "URL": "https://www.epa.govt.nz/industry-areas/hazardous-substances/guidance-for-importers-and-manufacturers/hazardous-substances-databases/"
+   }
+  ]
+ }
+}
