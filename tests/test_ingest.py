@@ -6,7 +6,7 @@ from pathlib import Path
 
 import httpx
 
-from ingest import apply_corrections, chemicalbook, common, pubchem
+from ingest import apply_corrections, chemicalbook, common, ice, pubchem
 
 FIX = Path(__file__).parent / "fixtures" / "pubchem"
 NOT_FOUND = '{"Fault": {"Code": "PUGREST.NotFound"}}'
@@ -203,6 +203,73 @@ class PubChem(Base):
         h = lambda url: httpx.Response(404, text=NOT_FOUND)
         row = pubchem.ingest(self.con, self.fetcher(h), self.add(sub("61932-63-6")))
         self.assertEqual((row["status"], row["ghs"]), ("not_found", None))
+
+
+class Ice(Base):
+    # invented replies in ICE's layout; the values are not ICE's
+    def reply(self, *rows):
+        return json.dumps({"endPoints": [dict(
+            {"casrn": RED22, "substanceType": "Chemical", "substanceName": "Test red",
+             "assay": "LLNA", "endpoint": "EC3", "value": "2.3", "unit": "%", "species": "Mouse",
+             "reference": "Someone 2020"}, **r) for r in rows]})
+
+    USAGE = "CASRN not found or no results found for CASRN: \n\nUsage:\nGET Examples"
+
+    def ingest_reply(self, text, cas=RED22):
+        f = self.fetcher(lambda url: httpx.Response(200, text=text), "ice")
+        return ice.ingest(self.con, f, self.add(sub(cas)))
+
+    def lookup(self):
+        return dict(self.con.execute("SELECT * FROM ice_lookup").fetchone())
+
+    def test_a_result_for_the_substance(self):
+        rows, state, other = self.ingest_reply(self.reply({}))
+        self.assertEqual((state, len(rows)), ("found", 1))
+        r = dict(self.con.execute("SELECT * FROM skin_findings").fetchone())
+        self.assertEqual((r["assay"], r["value"], r["unit"], r["species"]), ("LLNA", "2.3", "%", "Mouse"))
+        self.assertTrue(r["source_name"] and r["source_url"] and r["retrieved_at"])
+        self.assertEqual(self.lookup()["status"], "found")
+
+    def test_usage_page_is_not_a_result(self):
+        rows, state, _ = self.ingest_reply(self.USAGE)
+        self.assertEqual((state, rows, self.count("ice")), ("not_in_ice", [], 0))
+        self.assertIn("no results", self.lookup()["note"])
+
+    def test_held_but_no_skin_assay(self):
+        rows, state, other = self.ingest_reply(self.reply({"assay": "IARC Carcinogenicity", "value": "2B"}))
+        self.assertEqual((state, rows, other), ("no_skin_data", [], 1))
+        self.assertIn("none from a skin", self.lookup()["note"])
+        self.assertEqual(self.count("ice"), 0)      # never stored as a skin finding
+
+    def test_a_product_is_kept_apart_from_the_substance(self):
+        rows, state, _ = self.ingest_reply(self.reply(
+            {"casrn": "ICE_123", "substanceType": "Mixture", "substanceName": "Testocide 20N"}))
+        self.assertEqual(state, "no_skin_data")     # a product result is not the substance's own
+        self.assertEqual(self.count("skin_findings"), 0)
+        r = dict(self.con.execute("SELECT * FROM skin_findings_products").fetchone())
+        self.assertEqual((r["tested_name"], r["about_substance"]), ("Testocide 20N", 0))
+        self.assertIn("Testocide 20N", self.lookup()["note"])
+        self.assertIn("not for the substance on its own", self.lookup()["note"])
+
+    def test_another_substance_is_dropped(self):
+        rows, state, other = self.ingest_reply(self.reply({"casrn": TIO2, "substanceName": "Something else"}))
+        self.assertEqual((state, rows, other, self.count("ice")), ("no_skin_data", [], 0, 0))
+
+    def test_a_reply_listing_many_substances_is_not_a_match(self):
+        rows, state, _ = self.ingest_reply(self.reply(*[{"casrn": f"{i}-00-{i % 10}", "substanceType": "Mixture"}
+                                               for i in range(ice.MANY_IDS + 1)]))
+        self.assertEqual((state, self.count("ice")), ("not_in_ice", 0))
+
+    def test_rerun_downloads_nothing_and_adds_nothing(self):
+        text = self.reply({}, {})                   # ICE repeats identical rows
+        self.ingest_reply(text)
+        n = len(self.urls)
+        self.ingest_reply(text)
+        self.assertEqual((len(self.urls), self.count("ice")), (n, 1))
+
+    def test_only_real_skin_assays_are_asked_for(self):
+        listed = set((FIX.parent / "ice_assays.txt").read_text().split("\n"))
+        self.assertTrue(set(ice.ASSAYS) <= listed, set(ice.ASSAYS) - listed)
 
 
 class Downloads(Base):

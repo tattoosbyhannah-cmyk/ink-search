@@ -43,9 +43,14 @@ under `data/raw/`, so re-runs download nothing and keep the original dates.
 | `validate_cas.py` | your own files | checks every CAS number, writes the review files |
 | `pubchem.py` | PubChem | done: identity, formula, synonyms, GHS hazards |
 | `chemicalbook.py` | ChemicalBook | fallback for color additives PubChem does not have |
-| `ice.py` | NICEATM ICE | next: skin sensitization and irritation |
+| `ice.py` | NICEATM ICE | done: skin sensitization and irritation |
 | `openfda.py` | openFDA cosmetic events | planned |
 | `comptox.py` | EPA CompTox | planned, needs `EPA_COMPTOX_API_KEY` |
+
+ICE is asked about one substance at a time, and the skin assays are picked out locally: asking
+it to filter cannot tell a substance it does not hold from one it holds without skin data, since
+it answers the same way for both. Alongside a match it also returns named commercial products
+that contain the substance; those are stored apart and are never the substance's own result.
 
 A missing hazard rating is never treated as safety. Where a rating is "Not Classified" or
 the sources disagree, the database attaches a note saying so: these ratings describe the
@@ -76,6 +81,7 @@ models. API keys are read from environment variables, never hard-coded; see `.en
 venv/bin/python -m ingest.validate_cas     # no network
 venv/bin/python -m ingest.apply_corrections
 venv/bin/python -m ingest.pubchem --all    # or pass single CAS numbers
+venv/bin/python -m ingest.ice --all
 ```
 
 ## Reviewer notes

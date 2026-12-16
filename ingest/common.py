@@ -14,7 +14,7 @@ ROOT = Path(__file__).resolve().parent.parent
 DATA = ROOT / "data"
 USER_AGENT = "ink-ingest/0.1"          # generic on purpose: no personal details
 
-SCHEMA_VERSION = 2
+SCHEMA_VERSION = 7
 NOT_CLASSIFIED_NOTE = (
     "\"Not Classified\" is not a finding that a substance is safe in a tattoo. These ratings describe the "
     "chemical as supplied, may reflect missing data, and do not assess injection into skin.")
@@ -48,11 +48,39 @@ CREATE TABLE IF NOT EXISTS nite (       -- hazards for substances PubChem files 
   cas TEXT PRIMARY KEY REFERENCES substance(cas),
   hazards TEXT, not_classified TEXT, no_data TEXT, note TEXT,
   source_name TEXT NOT NULL, source_url TEXT NOT NULL, retrieved_at TEXT NOT NULL);
+CREATE TABLE IF NOT EXISTS ice_lookup (   -- one row per substance looked up, found or not
+  cas TEXT PRIMARY KEY REFERENCES substance(cas),
+  status TEXT NOT NULL,                 -- found / no_skin_data / not_in_ice
+  rows INTEGER NOT NULL,                -- skin results for the substance itself
+  other_results INTEGER NOT NULL,       -- results it holds on other subjects, such as cancer or eyes
+  product_rows INTEGER NOT NULL,        -- results for named products that contain it
+  ignored_rows INTEGER NOT NULL,        -- rows for other substances, not stored
+  note TEXT,
+  source_name TEXT NOT NULL, source_url TEXT NOT NULL, retrieved_at TEXT NOT NULL);
+CREATE TABLE IF NOT EXISTS ice (
+  id INTEGER PRIMARY KEY, cas TEXT NOT NULL REFERENCES substance(cas),
+  -- 0 = the result is for a named commercial product that contains the substance, not for the
+  -- substance itself. ICE returns these alongside a match; never report them as the substance's.
+  about_substance INTEGER NOT NULL,
+  tested_name TEXT, tested_id TEXT,     -- what ICE tested
+  assay TEXT NOT NULL, endpoint TEXT NOT NULL, value TEXT, unit TEXT,
+  species TEXT, strain TEXT, route TEXT, assay_source TEXT, reference TEXT, reference_url TEXT,
+  pubmed_id TEXT, dtxsid TEXT,
+  source_name TEXT NOT NULL, source_url TEXT NOT NULL, retrieved_at TEXT NOT NULL);
+-- One row per result. SQLite counts NULLs as different in a UNIQUE constraint, so the blank
+-- fields are compared as empty text; otherwise a re-run would insert the same result again.
+CREATE UNIQUE INDEX IF NOT EXISTS ice_one_result ON ice (
+  cas, assay, endpoint, COALESCE(tested_id, ''), COALESCE(value, ''), COALESCE(unit, ''),
+  COALESCE(species, ''), COALESCE(strain, ''), COALESCE(route, ''), COALESCE(reference, ''));
 CREATE TABLE IF NOT EXISTS cas_correction (
   ingredient TEXT, printed_cas TEXT, status TEXT NOT NULL,
   verified_cas TEXT REFERENCES substance(cas),
   evidence TEXT NOT NULL, sources TEXT, checked TEXT NOT NULL,
   PRIMARY KEY (ingredient, printed_cas));
+CREATE VIEW IF NOT EXISTS skin_findings AS
+  SELECT s.name, i.* FROM substance s JOIN ice i USING (cas) WHERE i.about_substance = 1;
+CREATE VIEW IF NOT EXISTS skin_findings_products AS
+  SELECT s.name, i.* FROM substance s JOIN ice i USING (cas) WHERE i.about_substance = 0;
 CREATE VIEW IF NOT EXISTS substance_data AS
   SELECT s.cas, s.name, s.kind, p.status, p.formula, p.mol_weight, p.synonyms, p.ghs,
          p.ghs_status, CASE WHEN p.ghs_status IN ('not_classified','sources_disagree') THEN '@NOTE@' END AS ghs_note, 
@@ -268,20 +296,23 @@ class Fetcher:
         self.last = 0.0
         self.requests = 0
 
-    def get(self, key, filename, url):
-        """Return (status, body text, metadata). Only 200 and 404 are kept; other errors raise."""
-        body, meta = self.folder / key / filename, self.folder / key / (filename + ".meta.json")
-        if body.exists() and meta.exists():
+    def get(self, key, filename, url, body=None):
+        """Return (status, response text, metadata). Only 200 and a real 404 are kept.
+
+        body: a dict to POST as JSON; without it the request is a GET.
+        """
+        saved, meta = self.folder / key / filename, self.folder / key / (filename + ".meta.json")
+        if saved.exists() and meta.exists():
             m = json.loads(meta.read_text())
-            text = body.read_text(encoding="utf-8")
-            if m["url"] == url and self._usable(m["status"], text):
+            text = saved.read_text(encoding="utf-8")
+            if m["url"] == url and m.get("body") == body and self._usable(m["status"], text):
                 return m["status"], text, m
-        r = self._download(url)
-        m = dict(url=url, status=r.status_code,
+        r = self._download(url, body)
+        m = dict(url=url, body=body, status=r.status_code,
                  retrieved_at=datetime.now(timezone.utc).isoformat(timespec="seconds"))
-        body.parent.mkdir(parents=True, exist_ok=True)
+        saved.parent.mkdir(parents=True, exist_ok=True)
         # metadata is written last, so an interrupted run is never mistaken for a saved one
-        for path, text in ((body, r.text), (meta, json.dumps(m, indent=1))):
+        for path, text in ((saved, r.text), (meta, json.dumps(m, indent=1))):
             tmp = path.with_name(path.name + ".tmp")
             tmp.write_text(text, encoding="utf-8")
             os.replace(tmp, path)
@@ -291,7 +322,7 @@ class Fetcher:
         return status == 200 or (status == 404 and (
             not self.not_found_text or re.search(self.not_found_text, text) is not None))
 
-    def _download(self, url):
+    def _download(self, url, body=None):
         problem = None
         for attempt in range(self.tries):
             wait = self.last + self.min_interval - time.monotonic()
@@ -301,7 +332,7 @@ class Fetcher:
             self.requests += 1
             retry_after = ""
             try:
-                r = self.client.get(url)
+                r = self.client.post(url, json=body) if body else self.client.get(url)
                 if self._usable(r.status_code, r.text):
                     return r
                 problem = f"HTTP {r.status_code}"
