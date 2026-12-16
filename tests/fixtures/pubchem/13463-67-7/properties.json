@@ -1,0 +1,15 @@
+{
+ "PropertyTable": {
+  "Properties": [
+   {
+    "CID": 26042,
+    "MolecularFormula": "O2Ti",
+    "MolecularWeight": "79.866",
+    "SMILES": "O=[Ti]=O",
+    "InChIKey": "GWEVSGVZZGPLCZ-UHFFFAOYSA-N",
+    "IUPACName": "dioxotitanium",
+    "Title": "Titanium dioxide"
+   }
+  ]
+ }
+}

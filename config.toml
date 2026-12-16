@@ -1,0 +1,8 @@
+# Address of the model server (any OpenAI-compatible server, such as llama-server).
+# To change models, start the new model and change this one line.
+model_url = "http://127.0.0.1:8082"
+
+# Optional tuning
+temperature = 0.2
+max_tokens = 500
+timeout_seconds = 240

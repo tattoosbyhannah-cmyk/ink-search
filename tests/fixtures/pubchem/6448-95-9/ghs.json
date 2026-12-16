@@ -1,0 +1,140 @@
+{
+ "Record": {
+  "RecordType": "CID",
+  "RecordNumber": 80925,
+  "RecordTitle": "2-Naphthalenecarboxamide, 3-hydroxy-4-[(2-methyl-5-nitrophenyl)azo]-N-phenyl-",
+  "Section": [
+   {
+    "TOCHeading": "Safety and Hazards",
+    "Description": "Information on safety and hazards for this compound, including safety/hazards properties, reactivity, incompatibilities, management techniques, first aid treatments, and more.  For toxicity and related information, please see the Toxicity section.",
+    "Section": [
+     {
+      "TOCHeading": "Hazards Identification",
+      "Description": "This section identifies the hazards of the chemical presented on the safety data sheet (SDS) and the appropriate warning information associated with those hazards.  The information in this section includes, but are not limited to, the hazard classification of the chemical, signal word, pictograms, hazard statements and precautionary statements.",
+      "URL": "https://www.osha.gov/sites/default/files/publications/OSHA3514.pdf",
+      "Section": [
+       {
+        "TOCHeading": "GHS Classification",
+        "Description": "GHS (Globally Harmonized System of Classification and Labelling of Chemicals) is a United Nations system to identify hazardous chemicals and to inform users about these hazards. GHS has been adopted by many countries around the world and is now also used as the basis for international and national transport regulations for dangerous goods. The GHS hazard statements, class categories, pictograms, signal words, and the precautionary statements can be found on the PubChem GHS page.",
+        "URL": "https://pubchem.ncbi.nlm.nih.gov/ghs/",
+        "DisplayControls": {
+         "CreateTable": {
+          "FromInformationIn": "ThisSection",
+          "NumberOfColumns": 2,
+          "ColumnContents": [
+           "Name",
+           "Value"
+          ]
+         },
+         "ShowAtMost": 1
+        },
+        "Information": [
+         {
+          "ReferenceNumber": 7,
+          "Name": "Note",
+          "Value": {
+           "StringWithMarkup": [
+            {
+             "String": "This chemical does not meet GHS hazard criteria for 94.7% (54 of 57) of all reports.",
+             "Markup": [
+              {
+               "Start": 0,
+               "Length": 84,
+               "Type": "Italics"
+              }
+             ]
+            }
+           ]
+          }
+         },
+         {
+          "ReferenceNumber": 7,
+          "Name": "GHS Hazard Statements",
+          "Value": {
+           "StringWithMarkup": [
+            {
+             "String": "Not Classified"
+            },
+            {
+             "String": "Reported as not meeting GHS hazard criteria by 54 of 57 companies (only 5.3% companies provided GHS information). For more detailed information, please visit  ECHA C&L website.",
+             "Markup": [
+              {
+               "Start": 159,
+               "Length": 20,
+               "URL": "https://chem.echa.europa.eu/substance-search?searchText=229-245-3"
+              }
+             ]
+            }
+           ]
+          }
+         },
+         {
+          "ReferenceNumber": 7,
+          "Name": "ECHA C&L Notifications Summary",
+          "Value": {
+           "StringWithMarkup": [
+            {
+             "String": "Aggregated GHS information provided per 57 reports by companies from 5 notifications to the ECHA C&L Inventory.",
+             "Markup": [
+              {
+               "Start": 0,
+               "Length": 115,
+               "Type": "Italics"
+              }
+             ]
+            },
+            {
+             "String": "Reported as not meeting GHS hazard criteria per 54 of 57 reports by companies.",
+             "Markup": [
+              {
+               "Start": 0,
+               "Length": 78,
+               "Type": "Italics"
+              }
+             ]
+            },
+            {
+             "String": "There are 3 notifications provided by 3 of 57 reports by companies with hazard statement code(s).",
+             "Markup": [
+              {
+               "Start": 0,
+               "Length": 97,
+               "Type": "Italics"
+              }
+             ]
+            },
+            {
+             "String": "Information may vary between notifications depending on impurities, additives, and other factors. The percentage value in parenthesis indicates the notified classification ratio from companies that provide hazard codes. Only hazard codes with percentage values above 10% are shown. For more detailed information, please visit  ECHA C&L website.",
+             "Markup": [
+              {
+               "Start": 327,
+               "Length": 20,
+               "URL": "https://chem.echa.europa.eu/substance-search?searchText=229-245-3"
+              },
+              {
+               "Start": 0,
+               "Length": 348,
+               "Type": "Italics"
+              }
+             ]
+            }
+           ]
+          }
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "Reference": [
+   {
+    "ReferenceNumber": 7,
+    "SourceName": "European Chemicals Agency (ECHA)",
+    "Name": "3-hydroxy-4-[(2-methyl-5-nitrophenyl)azo]-N-phenylnaphthalene-2-carboxamide (EC: 229-245-3)",
+    "URL": "https://chem.echa.europa.eu/substance-search?searchText=229-245-3"
+   }
+  ]
+ }
+}

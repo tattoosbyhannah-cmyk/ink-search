@@ -1,0 +1,21 @@
+table,name,value,reason,count,examples
+fda_color_additives,Bronze powder,7440-50-8 / 7440-66-6,several CAS numbers in one field,1,
+fda_color_additives,Henna,83-72-7 (lawsone),not in CAS format,1,
+fda_color_additives,Iron oxides,1309-37-1 / 51274-00-1 / 1317-61-9,several CAS numbers in one field,1,
+carriers_additives,Aryl substituted alcohol (proprietary),,blank,1,
+carriers_additives,Modified organo (poly)siloxanes,,blank,1,
+carriers_additives,Polyglycol esters,,blank,1,
+carriers_additives,Proprietary resin / dispersing agent,,blank,1,
+carriers_additives,Proprietary alcohol,,blank,1,
+carriers_additives,Aroma (fragrance blend),8001-25-0 / 504-63-2 / 8001-31-8 / 5343-92-0 / 84012-35-1,several CAS numbers in one field,1,
+sds_records,Acrylates copolymer / acrylic polymer,proprietary,not in CAS format,381,Intenze - Gen-Z Bright Red; Intenze - Black Label; Dynamic Color - Black (Tattoo Paint No. BLK); Intenze - Auburn; Intenze - Baby Blue
+sds_records,Aryl substituted alcohol (proprietary),proprietary,not in CAS format,1,Dynamic Color - Union Black (UNB)
+sds_records,Witch hazel (Hamamelis virginiana extract),977002-98-4,check digit fails,2,World Famous - Illuminati Yellow (WFILL); Perma Blend - Dark Forest Brown (PBDFB)
+sds_records,Aroma (fragrance blend),8001-25-0 / 504-63-2 / 8001-31-8 / 5343-92-0 / 84012-35-1,several CAS numbers in one field,1,Cosmo Ink - Mid Shadow
+sds_records,Pigment Violet 37,57971-98-5,check digit fails,3,Cheyenne - 011 Blueberry Cream; Cheyenne - 027 Light Lilac; Cheyenne - 042 Silky Violet
+sds_records,Pigment Red 210,mixture,not in CAS format,1,StarBrite - 008 Scarlet Red (older MSDS)
+sds_records,Pigment Green 7,1238-53-6,check digit fails,1,StarBrite - 022 Lime Green (older MSDS)
+sds_records,Pigment Yellow 74,635b-91-32,not in CAS format,3,Dynamic Color - BRO (2001 MSDS); Dynamic Color - LFG (2001 MSDS); Dynamic Color - LYM (2001 MSDS)
+sds_records,Pigment Red 210,2787-76-7,check digit fails,3,Dynamic Color - BUB (2001 MSDS); Dynamic Color - HTP (2001 MSDS); Dynamic Color - RD1 (2001 MSDS)
+sds_records,Pigment Yellow 3,648668-23-3,check digit fails,1,Dynamic Color - YD2 (2001 MSDS)
+sds_records,Pigment Yellow 74,635B-91-32,not in CAS format,1,Dynamic Color - YD4 (2001 MSDS)

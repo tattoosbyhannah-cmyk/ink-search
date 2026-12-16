@@ -1,0 +1,3171 @@
+{
+ "meta": {
+  "title": "Tattoo ink complications evidence database",
+  "version": "2.0",
+  "built": "2026-11-28",
+  "source": "Peer-reviewed papers retrieved through Consensus on 2026-11-28: 13 searches plus one Consensus deep research run asked to read the listed papers in full.",
+  "reading_depth": "The research run reported reading 12 papers in full (marked read_as = full text in references) and the rest as abstracts or partial excerpts. Findings are paraphrased; no abstract or full text is reproduced.",
+  "consensus_report_url": "https://consensus.app/search/i-am-building-an-educational-evidence-database-on-/DnbXpz8tRp-nIZuMi9RriA/",
+  "searches": [
+   "red tattoo allergic reactions azo pigments",
+   "azo pigment photodecomposition and laser cleavage",
+   "carbon black and PAHs",
+   "metal impurities nickel chromium",
+   "paradoxical darkening titanium dioxide iron oxide",
+   "tattoo MRI reactions",
+   "black tattoo granuloma and sarcoidosis",
+   "pigment transport to lymph nodes",
+   "preservatives isothiazolinones formaldehyde",
+   "microbial contamination",
+   "lymphoma and skin cancer",
+   "label accuracy and unlisted additives"
+  ],
+  "limits": [
+   "This is a targeted evidence base, not a systematic review.",
+   "Findings describe classes of pigment or ingredient. None was measured in the specific brands in tattoo_ink_db.json unless the entry says so.",
+   "Most human evidence comes from patients who already had a reaction, so it cannot give the chance that a reaction will happen.",
+   "It is not medical advice and must not be used to diagnose a reaction."
+  ],
+  "evidence_levels": {
+   "documented_in_patients": "Reported in people, in case series, clinic studies or tissue studies. Use the word \"documented\".",
+   "likely_from_lab_or_animal": "Shown in the laboratory, in animals or in ink testing, with a plausible route to people. Use \"laboratory studies show\" or \"likely\".",
+   "suspected_mixed_evidence": "Human studies disagree or are too few. Use \"suspected\" or \"under study\" and give both sides.",
+   "no_tattoo_specific_evidence_found": "The literature search returned no tattoo-specific study. Say so; do not import claims from other uses."
+  }
+ },
+ "entries": [
+  {
+   "id": "azo_red_allergy",
+   "title": "Chronic allergic reactions in red tattoos",
+   "applies_to_kind": "pigment_class",
+   "applies_to": {
+    "chem_class_contains": [
+     "Naphthol AS",
+     "Monoazo",
+     "Disazo"
+    ],
+    "families": [
+     "red",
+     "pink_magenta",
+     "orange"
+    ],
+    "named_pigments": [
+     "Pigment Red 22",
+     "Pigment Red 210",
+     "Pigment Red 170",
+     "Pigment Red 112",
+     "Pigment Orange 13",
+     "Pigment Red 266",
+     "Pigment Orange 16"
+    ]
+   },
+   "finding": "Red is the color most often linked to chronic allergic tattoo reactions. In 104 skin biopsies from such reactions the pigments found were mainly the azo pigments Pigment Red 22 (35%), Pigment Red 210 (24%) and Pigment Red 170 (12%), with Pigment Orange 13 in 11%. Reactions appear as lichenoid, eczematous or pseudolymphomatous patterns. Patch tests with the inks are usually negative, which suggests the allergen forms slowly in the skin, possibly from a breakdown product of the pigment. Naphthol AS pigments together accounted for more than 55% of the biopsies, so the authors treat that structural element as a contributing factor. Reviewers add that patch tests miss the allergen because pigments penetrate skin poorly, haptenization is slow, pigment test allergens are unavailable and the relevant epitopes are unknown.",
+   "evidence_level": "documented_in_patients",
+   "references": [
+    "R02",
+    "R03",
+    "R01",
+    "R06",
+    "R05"
+   ],
+   "what_is_not_known": "How often this happens per tattoo is not known; these studies describe patients who already had a reaction. In 22% of biopsies no red pigment could be identified.",
+   "how_to_say_it": "Documented. Name the specific pigment if the ink contains one of the named pigments; otherwise say the ink contains an azo red of the same chemical family."
+  },
+  {
+   "id": "quinacridone_reactions",
+   "title": "Reactions to quinacridone reds and violets",
+   "applies_to_kind": "pigment_class",
+   "applies_to": {
+    "chem_class_contains": [
+     "Quinacridone"
+    ],
+    "named_pigments": [
+     "Pigment Red 122",
+     "Pigment Violet 19",
+     "Pigment Red 202"
+    ]
+   },
+   "finding": "Delayed hypersensitivity has been reported with the quinacridones Pigment Red 122 and Pigment Violet 19 (two of seven reactions in one six-patient series), and Pigment Red 122 was found in about 1% of 104 allergic red-tattoo biopsies. Quinacridones were fairly photostable in laboratory light tests.",
+   "evidence_level": "documented_in_patients",
+   "references": [
+    "R01",
+    "R02",
+    "R07"
+   ],
+   "what_is_not_known": "Far fewer reports than for azo reds; no rate can be given.",
+   "how_to_say_it": "Documented but uncommon in the published series. Do not describe quinacridones as safe or as a proven lower-risk choice."
+  },
+  {
+   "id": "azo_photodegradation",
+   "title": "Azo pigments break down under sunlight and laser",
+   "applies_to_kind": "pigment_class",
+   "applies_to": {
+    "chem_class_contains": [
+     "azo",
+     "Azo"
+    ],
+    "families": [
+     "red",
+     "orange",
+     "yellow",
+     "pink_magenta",
+     "brown_skin"
+    ]
+   },
+   "finding": "In laboratory tests every azo pigment exposed to sunlight or laser light broke down into smaller compounds, some of them toxic or carcinogenic aromatic amines such as o-toluidine, 2-amino-4-nitrotoluene and 3,3'-dichlorobenzidine. In mice tattooed with Pigment Red 22, laser treatment reduced the pigment by about 51% and simulated sunlight by about 60%, with hazardous aromatic amines detected after laser. Aged Pigment Orange 13 released soluble products that were more toxic to skin cells than the pigment itself.",
+   "evidence_level": "likely_from_lab_or_animal",
+   "references": [
+    "R07",
+    "R08",
+    "R09",
+    "R11",
+    "R10"
+   ],
+   "what_is_not_known": "Whether the amounts formed in human skin cause disease is not established. A 2026 systematic review concludes the evidence documents chemical hazards, not demonstrated clinical risk.",
+   "how_to_say_it": "Laboratory and animal studies show this. Mention it when the user asks about sun exposure or laser removal of a red, orange or yellow ink. Do not say the ink causes cancer."
+  },
+  {
+   "id": "stable_organics",
+   "title": "Phthalocyanine, dioxazine and quinacridone pigments in light tests",
+   "applies_to_kind": "pigment_class",
+   "applies_to": {
+    "chem_class_contains": [
+     "phthalocyanine",
+     "Dioxazine",
+     "Quinacridone"
+    ],
+    "families": [
+     "blue",
+     "green",
+     "violet"
+    ],
+    "named_pigments": [
+     "Pigment Blue 15",
+     "Pigment Green 7",
+     "Pigment Violet 23",
+     "Pigment Red 122"
+    ]
+   },
+   "finding": "Phthalocyanine blue and green (CI 74160, 74260), quinacridone (CI 73915) and dioxazine violet (CI 51319) were fairly photostable in laboratory tests. Pigment Violet 23 was nevertheless found in 8% of allergic red-nuance tattoo biopsies, and one case report describes sensitization to inks containing Pigment Blue 15. A 2023 review found the EU-wide ban of Pigment Green 7 and Pigment Blue 15:3 was not substantiated by patch-test data. Blue and green inks carry copper as part of the pigment.",
+   "evidence_level": "documented_in_patients",
+   "references": [
+    "R07",
+    "R02",
+    "R04",
+    "R05",
+    "R16"
+   ],
+   "what_is_not_known": "Reactions are reported far less often than for reds, but no comparison of rates exists.",
+   "how_to_say_it": "Say these pigments were more light-stable in laboratory tests and that reactions are reported but uncommon. If asked about the EU restriction, say it exists and that its scientific basis is debated."
+  },
+  {
+   "id": "dpp_reds",
+   "title": "Diketopyrrolopyrrole (DPP) reds and oranges",
+   "applies_to_kind": "pigment_class",
+   "applies_to": {
+    "chem_class_contains": [
+     "Diketopyrrolopyrrole"
+    ],
+    "named_pigments": [
+     "Pigment Red 254",
+     "Pigment Orange 73",
+     "Pigment Red 264"
+    ]
+   },
+   "finding": "One case report describes a patient with a pseudolymphoid reaction in red tattoo areas who was sensitized to two inks that together contained Pigment Red 170 (azo), Pigment Red 254 (DPP) and Pigment Blue 15. The report could not say which constituent was responsible. DPP pigments have no azo bond.",
+   "evidence_level": "suspected_mixed_evidence",
+   "references": [
+    "R04"
+   ],
+   "what_is_not_known": "A single patient and mixed inks. No study retrieved examines DPP pigments on their own, and their light stability in tattoo conditions was not covered by the sources retrieved.",
+   "how_to_say_it": "Say evidence is limited to one case report involving a mixture. Do not describe DPP reds as a proven lower-risk alternative to azo reds."
+  },
+  {
+   "id": "pigments_without_specific_studies",
+   "title": "Pigments with no tattoo-specific study retrieved",
+   "applies_to_kind": "pigment",
+   "applies_to": {
+    "named_pigments": [
+     "Pigment Yellow 138",
+     "Pigment Blue 60",
+     "Pigment Blue 29",
+     "Pigment Violet 16",
+     "Pigment Red 149",
+     "Pigment Red 177",
+     "Pigment White 21"
+    ]
+   },
+   "finding": "The literature search returned no tattoo-specific study of complications for this pigment.",
+   "evidence_level": "no_tattoo_specific_evidence_found",
+   "references": [],
+   "what_is_not_known": "Absence of a study is not evidence of safety when injected. The general findings on impurities, label accuracy and pigment transport still apply.",
+   "how_to_say_it": "Say no tattoo-specific study was found for this pigment, then give the general findings that apply to all inks."
+  },
+  {
+   "id": "carbon_black_pah",
+   "title": "Carbon black and polycyclic aromatic hydrocarbons (PAHs)",
+   "applies_to_kind": "pigment",
+   "applies_to": {
+    "named_pigments": [
+     "Pigment Black 7"
+    ],
+    "families": [
+     "black_grey"
+    ]
+   },
+   "finding": "Black inks are based on carbon black (soot) and can carry PAHs. In 19 commercial black inks total PAHs ranged from 0.14 to 201 micrograms per gram, and benzo(a)pyrene was found in four. PAHs were found in 12 of 16 black-tattooed human skin samples and 11 of the matching lymph nodes. PAH content varies widely between products, and some black inks tested below the Council of Europe recommended level. Carbon black itself is classed by IARC as possibly carcinogenic (Group 2B). It is not a skin sensitizer.",
+   "evidence_level": "documented_in_patients",
+   "references": [
+    "R12",
+    "R13",
+    "R14",
+    "R15",
+    "R05"
+   ],
+   "what_is_not_known": "Whether PAHs from tattoos cause disease in people is not established. PAH content of a specific product cannot be read from an SDS.",
+   "how_to_say_it": "Documented presence in ink, skin and lymph nodes; health consequence not established. Say PAH content varies by product and is not shown on a safety data sheet."
+  },
+  {
+   "id": "black_sarcoid",
+   "title": "Papulo-nodular and sarcoid reactions in black tattoos",
+   "applies_to_kind": "pigment",
+   "applies_to": {
+    "named_pigments": [
+     "Pigment Black 7"
+    ],
+    "families": [
+     "black_grey"
+    ]
+   },
+   "finding": "In a hospital tattoo clinic, 29% of papulo-nodular reactions in black tattoos were diagnosed as cutaneous or systemic sarcoidosis, and the authors advise that such reactions be seen as markers of sarcoidosis. A 2026 systematic review of 101 studies found black pigment predominated in granulomatous reactions and red pigment in lichenoid reactions, with systemic involvement (most often lungs or eyes) in about half of reported cases. The authors propose that agglomerates of black pigment act as foreign bodies that trigger the reaction in predisposed people.",
+   "evidence_level": "documented_in_patients",
+   "references": [
+    "R23",
+    "R24",
+    "R40"
+   ],
+   "what_is_not_known": "These are patients referred for reactions; the risk for a person with a black tattoo and no symptoms cannot be calculated from them.",
+   "how_to_say_it": "Documented. If a user describes raised bumps in black tattoo lines, say this pattern is one doctors evaluate further and suggest seeing a dermatologist. Do not suggest a diagnosis."
+  },
+  {
+   "id": "tio2_laser",
+   "title": "Titanium dioxide and iron oxides darken under laser",
+   "applies_to_kind": "pigment",
+   "applies_to": {
+    "named_pigments": [
+     "Pigment White 6",
+     "Pigment Red 101",
+     "Pigment Yellow 42",
+     "Pigment Black 11"
+    ],
+    "families": [
+     "white",
+     "brown_skin"
+    ]
+   },
+   "finding": "White and skin-tone inks containing titanium dioxide or iron oxides can turn grey or black when treated with pigment-targeting lasers (paradoxical darkening). Ablative lasers, which do not target the pigment, avoid this. Titanium dioxide also changes how yellow azo pigments break down under laser, and some of the products formed are potentially harmful. The darkening of iron oxide pigments is attributed to reduction of ferric oxide (Fe3+) to ferrous oxide (Fe2+), and of titanium dioxide to reduction of Ti4+ to Ti3+. Laser treatment of Pigment Yellow 14 produced benzene, toluene and other volatile fragments.",
+   "evidence_level": "documented_in_patients",
+   "references": [
+    "R18",
+    "R19",
+    "R20",
+    "R41"
+   ],
+   "what_is_not_known": "How often darkening is permanent is not quantified in these sources.",
+   "how_to_say_it": "Documented. Raise it whenever an ink containing titanium dioxide or iron oxide is discussed together with laser removal, including pastel shades that use white as a base."
+  },
+  {
+   "id": "tio2_needle_wear",
+   "title": "Titanium dioxide increases needle wear",
+   "applies_to_kind": "pigment",
+   "applies_to": {
+    "named_pigments": [
+     "Pigment White 6"
+    ],
+    "families": [
+     "white"
+    ]
+   },
+   "finding": "Tattooing with titanium dioxide white increased wear of steel needles compared with carbon black, depositing nickel- and chromium-containing particles in skin that travel to lymph nodes.",
+   "evidence_level": "likely_from_lab_or_animal",
+   "references": [
+    "R17"
+   ],
+   "what_is_not_known": "The effect on allergy rates has not been assessed.",
+   "how_to_say_it": "Laboratory and tissue studies show this; the health effect is not yet assessed."
+  },
+  {
+   "id": "iron_oxide_mri",
+   "title": "Iron oxide pigments and MRI",
+   "applies_to_kind": "pigment",
+   "applies_to": {
+    "named_pigments": [
+     "Pigment Black 11",
+     "Pigment Red 101",
+     "Pigment Yellow 42"
+    ],
+    "families": [
+     "brown_skin"
+    ]
+   },
+   "finding": "People with cosmetic (permanent makeup) tattoos occasionally report sudden pain or burning during MRI. Magnetic iron compounds, chiefly magnetite, were identified in iron oxide permanent-makeup inks and are thought to be the cause. A literature review found 17 reported cases, no true thermal burns, and fast full recovery, and concluded that people with tattoos can undergo routine MRI. The proposed mechanism, electrical stimulation of nerve fibres by magnetically activated pigment, is explicitly a hypothesis, and the review judged the pathophysiology unsubstantiated.",
+   "evidence_level": "documented_in_patients",
+   "references": [
+    "R21",
+    "R22"
+   ],
+   "what_is_not_known": "Uncommon; no rate is available.",
+   "how_to_say_it": "Documented but uncommon and temporary. Say MRI is still considered safe and that the user should tell the MRI staff about the tattoo."
+  },
+  {
+   "id": "metal_impurities",
+   "title": "Nickel and chromium impurities",
+   "applies_to_kind": "impurity",
+   "applies_to": {
+    "named_pigments": [
+     "Pigment Red 101",
+     "Pigment Yellow 42",
+     "Pigment Black 11",
+     "Pigment Green 17",
+     "Pigment White 6"
+    ],
+    "families": [
+     "brown_skin",
+     "green",
+     "white",
+     "red",
+     "black_grey",
+     "blue",
+     "yellow",
+     "orange",
+     "violet",
+     "pink_magenta"
+    ]
+   },
+   "finding": "Chromium (0.35 to 139 micrograms per gram) and nickel (0.1 to 41) were found in almost all of 73 inks tested, though restriction limits were exceeded in only a few. Nickel and chromium were detected in biopsies of allergic red-tattoo reactions and in iron oxide pigments. Metal sensitization was associated with tattoo complications in patch-tested patients but was often not clinically relevant to the tattoo reaction.",
+   "evidence_level": "documented_in_patients",
+   "references": [
+    "R16",
+    "R02",
+    "R17",
+    "R05",
+    "R25"
+   ],
+   "what_is_not_known": "The role of metal impurities in tattoo allergy \"cannot be ascertained\" according to the biopsy study. Impurities are not listed on safety data sheets.",
+   "how_to_say_it": "Documented presence; role in reactions uncertain. Tell a user with a known nickel allergy that trace nickel is common in inks and is not shown on the SDS."
+  },
+  {
+   "id": "isothiazolinones",
+   "title": "Isothiazolinone preservatives (BIT and relatives)",
+   "applies_to_kind": "carrier",
+   "applies_to": {
+    "carrier_ids": [
+     "bit"
+    ]
+   },
+   "finding": "Benzisothiazolinone is a skin sensitizer restricted in EU tattoo inks to under 10 mg/kg. In 138 inks from the Italian market, 24% contained BIT above that limit. A patch-test review recommends testing preservatives and industrial biocides, especially isothiazolinones, in patients with eczematous or generalized tattoo reactions, and notes they are often missing from ink declarations.",
+   "evidence_level": "documented_in_patients",
+   "references": [
+    "R28",
+    "R05"
+   ],
+   "what_is_not_known": "Rate of reactions from BIT in tattoo ink specifically is not quantified.",
+   "how_to_say_it": "Documented sensitizer. Mention it by name when the SDS lists it."
+  },
+  {
+   "id": "formaldehyde_releasers",
+   "title": "Formaldehyde and formaldehyde-releasing preservatives",
+   "applies_to_kind": "carrier",
+   "applies_to": {
+    "carrier_ids": [
+     "dmdm",
+     "hmae"
+    ]
+   },
+   "finding": "Formaldehyde is a strong sensitizer. Of 127 predispersed tattoo inks bought from US suppliers, 73% tested positive for formaldehyde release, with no link to color or brand. DMDM hydantoin and hydroxymethylamino ethanol are preservatives that work by releasing formaldehyde. Of the 93 inks that released formaldehyde, 13 declared DMDM hydantoin and 80 declared no formaldehyde-releasing ingredient.",
+   "evidence_level": "likely_from_lab_or_animal",
+   "references": [
+    "R29"
+   ],
+   "what_is_not_known": "The study measured release from ink, not reactions in people. It did not identify which ingredient released the formaldehyde.",
+   "how_to_say_it": "Ink testing shows formaldehyde release is common. Tell a user with a known formaldehyde allergy when an SDS lists a formaldehyde-releasing preservative."
+  },
+  {
+   "id": "phenoxyethanol",
+   "title": "2-Phenoxyethanol",
+   "applies_to_kind": "carrier",
+   "applies_to": {
+    "carrier_ids": [
+     "phenoxyethanol"
+    ]
+   },
+   "finding": "Phenoxyethanol is restricted in EU tattoo inks to under 100 mg/kg as an eye irritant; 15% of 138 inks tested exceeded that. It was also among the unlisted ingredients found in US inks.",
+   "evidence_level": "likely_from_lab_or_animal",
+   "references": [
+    "R28",
+    "R36"
+   ],
+   "what_is_not_known": "No tattoo-specific study of reactions to phenoxyethanol was retrieved.",
+   "how_to_say_it": "State the regulatory limit and that no tattoo-specific reaction study was found."
+  },
+  {
+   "id": "glycols_unlisted",
+   "title": "Propylene glycol and polyethylene glycol, often unlisted",
+   "applies_to_kind": "carrier",
+   "applies_to": {
+    "carrier_ids": [
+     "pg",
+     "peg",
+     "dpg"
+    ]
+   },
+   "finding": "In 54 US tattoo inks from nine brands, 45 contained unlisted additives or pigments; the main unlisted substances were polyethylene glycol, propylene glycol and higher alkanes. The authors note many of these pose possible allergic or other health risks. Propylene glycol was found unlisted in 15 of the 54 US inks and polyethylene glycol was the most common adulterant. A separate survey of 73 inks found undeclared polyethylene glycol in 27 samples. A systematic review describes propylene glycol as a recognized contact allergen.",
+   "evidence_level": "likely_from_lab_or_animal",
+   "references": [
+    "R36",
+    "R16",
+    "R44"
+   ],
+   "what_is_not_known": "The study identified what was in the bottle, not reactions in people. No tattoo-specific reaction study for these glycols was retrieved.",
+   "how_to_say_it": "Say these are sometimes present even when not on the label, and that people with a known glycol allergy should be aware of that."
+  },
+  {
+   "id": "rosin",
+   "title": "Rosin (colophony)",
+   "applies_to_kind": "carrier",
+   "applies_to": {
+    "carrier_ids": [
+     "rosin"
+    ]
+   },
+   "finding": "A white ink from a patient with a tattoo reaction contained methyl dehydroabietate, the main ingredient of colophonium, along with nickel and chromium. The World Famous 2016 safety data sheets themselves flag rosin as H317, may cause an allergic skin reaction.",
+   "evidence_level": "documented_in_patients",
+   "references": [
+    "R06"
+   ],
+   "what_is_not_known": "A single patient; the rosin derivative was found in the ink, not proven to be the cause.",
+   "how_to_say_it": "Say rosin is a recognized contact allergen flagged on the maker's own sheet, and that one case series found a rosin derivative in a reacting patient's ink."
+  },
+  {
+   "id": "binders_generic",
+   "title": "Binders and undeclared additives",
+   "applies_to_kind": "carrier",
+   "applies_to": {
+    "carrier_ids": [
+     "acrylates",
+     "resin",
+     "vpva",
+     "pvp",
+     "siloxane",
+     "polyglycol",
+     "octoxynol",
+     "oleth9",
+     "ps80",
+     "ps20",
+     "glucoside"
+    ]
+   },
+   "finding": "Binders and industrial biocides are frequently missing from ink declarations, and a patch-test review recommends they be tested in patients with reactions. Black inks have been found to contain 5 to 50 or more organic components, including surfactants such as octylphenol and nonylphenol ethoxylates. A review lists (meth)acrylate copolymers, polyvinylpyrrolidone, shellac and abietic acid (colophony) among the binders used, and notes one published case of allergic contact dermatitis to shellac in tattoo ink.",
+   "evidence_level": "likely_from_lab_or_animal",
+   "references": [
+    "R05",
+    "R14"
+   ],
+   "what_is_not_known": "No study retrieved ties a specific binder or surfactant in this list to tattoo reactions.",
+   "how_to_say_it": "Say the identity is often proprietary and that no tattoo-specific reaction data were found for this ingredient."
+  },
+  {
+   "id": "common_carriers",
+   "title": "Water, glycerin, alcohols and witch hazel",
+   "applies_to_kind": "carrier",
+   "applies_to": {
+    "carrier_ids": [
+     "water",
+     "glycerin",
+     "ipa",
+     "ethanol",
+     "witch_hazel",
+     "benzyl_alcohol",
+     "aloe",
+     "calendula",
+     "castor",
+     "mas",
+     "tea",
+     "nh4oh",
+     "naoh",
+     "bisulfite",
+     "lecithin",
+     "dimethicone",
+     "mineral_oil",
+     "nmp",
+     "aroma",
+     "citric",
+     "koh",
+     "sunflower",
+     "coconut",
+     "prop_alcohol",
+     "aryl_alcohol"
+    ]
+   },
+   "finding": "The literature search returned no tattoo-specific study of complications from these carrier ingredients.",
+   "evidence_level": "no_tattoo_specific_evidence_found",
+   "references": [],
+   "what_is_not_known": "Absence of a study is not evidence of safety when injected.",
+   "how_to_say_it": "Say no tattoo-specific study was found. Do not import claims from skin-care or industrial use."
+  },
+  {
+   "id": "label_accuracy",
+   "title": "Labels and SDS may not match the bottle",
+   "applies_to_kind": "general",
+   "applies_to": {
+    "all": true
+   },
+   "finding": "Independent testing found 45 of 54 US inks contained unlisted additives or pigments. In a European survey, 50% of inks declared at least one pigment incorrectly and 93% of bought inks violated labeling requirements. The nine US brands tested were Intenze, Dynamic, One Tattoo World, Solong, StarBrite, Raw Inks, World Famous, Solid Ink and Mom's (Millennium Colors). Only six of the 54 inks matched their stated composition exactly. No pigment discrepancies were observed for Dynamic, StarBrite or Mom's Millennium inks. Unlisted additives across the set included polyethylene glycol, propylene glycol, higher alkanes, 2-phenoxyethanol, BHT and hexamethylenetetramine. Of ten blue and green inks sold in Europe as REACH compliant, nine were not compliant.",
+   "evidence_level": "likely_from_lab_or_animal",
+   "references": [
+    "R36",
+    "R16",
+    "R45"
+   ],
+   "what_is_not_known": "The brands in this database were not all tested.",
+   "how_to_say_it": "Say this once per conversation, alongside the outdated-data notice."
+  },
+  {
+   "id": "microbial",
+   "title": "Microbial contamination of ink",
+   "applies_to_kind": "general",
+   "applies_to": {
+    "all": true
+   },
+   "finding": "In 259 unopened US tattoo and permanent-makeup inks collected over a decade, pooled bacterial contamination was 35.4%, and nearly one-third of inks labeled sterile contained microorganisms. A systematic review found 67 published cases of serious bacterial infection after tattooing between 1984 and 2015, and identified poor hygiene and aftercare as major risk factors alongside contaminated ink.",
+   "evidence_level": "documented_in_patients",
+   "references": [
+    "R30",
+    "R31"
+   ],
+   "what_is_not_known": "Contamination is a batch problem and cannot be read from an SDS.",
+   "how_to_say_it": "Mention if the user asks about infection or sterility. It is not tied to any color additive."
+  },
+  {
+   "id": "lymph_nodes",
+   "title": "Pigment travels to lymph nodes",
+   "applies_to_kind": "general",
+   "applies_to": {
+    "all": true
+   },
+   "finding": "Organic pigments, heavy metals and titanium dioxide move from tattooed skin to regional lymph nodes in people, with the smallest particles travelling most readily. In pigs, ink elements reached lymph nodes but not liver, spleen, kidney or brain. In mice, ink in the draining lymph node caused inflammation lasting at least two months and changed the response to two vaccines.",
+   "evidence_level": "documented_in_patients",
+   "references": [
+    "R25",
+    "R26",
+    "R27",
+    "R13"
+   ],
+   "what_is_not_known": "The health consequence of pigment in human lymph nodes is not established; the vaccine finding is in mice.",
+   "how_to_say_it": "Documented transport in people; consequences not established."
+  },
+  {
+   "id": "cancer",
+   "title": "Lymphoma and skin cancer",
+   "applies_to_kind": "general",
+   "applies_to": {
+    "all": true
+   },
+   "finding": "Evidence is mixed. A Swedish case-control study found a higher adjusted risk of lymphoma in tattooed people (IRR 1.21, 95% CI 0.99 to 1.48), and a Danish twin study reported higher hazards for skin cancer and, for tattoos larger than a palm, lymphoma. Two later meta-analyses found no significant association with lymphoma or skin cancer, with one noting the result turned significant only after excluding an influential study.",
+   "evidence_level": "suspected_mixed_evidence",
+   "references": [
+    "R32",
+    "R33",
+    "R34",
+    "R35"
+   ],
+   "what_is_not_known": "Causality is not established and no study links a specific pigment or brand to cancer.",
+   "how_to_say_it": "Give both sides in two sentences. Never tie cancer risk to a specific ink, color or brand."
+  },
+  {
+   "id": "phthalocyanine_laser",
+   "title": "Copper phthalocyanine under ruby laser",
+   "applies_to_kind": "pigment_class",
+   "applies_to": {
+    "chem_class_contains": [
+     "phthalocyanine"
+    ],
+    "named_pigments": [
+     "Pigment Blue 15",
+     "Pigment Green 7",
+     "Pigment Green 36",
+     "Pigment Blue 16"
+    ]
+   },
+   "finding": "Ruby laser irradiation of copper phthalocyanine blue in suspension produced 1,2-benzenedicarbonitrile, benzonitrile, benzene and hydrogen cyanide. The authors describe hydrogen cyanide as highly toxic and report that cyanide at 1 mM or more reduced skin-cell viability.",
+   "evidence_level": "likely_from_lab_or_animal",
+   "references": [
+    "R39",
+    "R07"
+   ],
+   "what_is_not_known": "Shown in a laboratory suspension, not in treated patients. Under sunlight these pigments were fairly stable.",
+   "how_to_say_it": "Laboratory study. Mention only when laser removal of a blue or green ink is discussed."
+  }
+ ],
+ "mechanism_evidence_status": {
+  "shown_in_people": "Observed in patients or human tissue.",
+  "shown_in_animals": "Shown in an animal model.",
+  "shown_in_laboratory": "Shown in ink, pigment or cell experiments.",
+  "hypothesis": "Proposed by the study authors; not demonstrated."
+ },
+ "mechanisms": [
+  {
+   "id": "hapten_formation",
+   "complication": "Chronic allergic reaction in a red tattoo",
+   "proposed_mechanism": "The allergen is usually not present in the bottled ink. It is thought to form slowly in the skin (haptenization), possibly from a breakdown product of the pigment that binds to skin proteins. This is why patch tests with the ink are usually negative.",
+   "molecular_feature": "Azo pigments built on a Naphthol AS coupling component (3-hydroxy-2-naphthanilide)",
+   "matches_structural_flags": [
+    "naphthol_AS_coupler",
+    "azo_bond"
+   ],
+   "matches_pigments": [
+    "Pigment Red 22",
+    "Pigment Red 210",
+    "Pigment Red 170"
+   ],
+   "matches_color_families": [
+    "red",
+    "pink_magenta",
+    "orange"
+   ],
+   "evidence_status": [
+    "shown_in_people",
+    "hypothesis"
+   ],
+   "references": [
+    "R02",
+    "R03",
+    "R05"
+   ],
+   "how_to_say_it": "The link between these pigments and reactions is shown in patient biopsies. The mechanism is the authors' hypothesis; say \"is thought to\"."
+  },
+  {
+   "id": "azo_cleavage",
+   "complication": "Release of aromatic amines under sunlight or laser",
+   "proposed_mechanism": "Light or laser energy breaks the azo (N=N) bond, splitting the pigment into smaller aromatic amines and related fragments, some classified as toxic or carcinogenic.",
+   "molecular_feature": "Azo bond; in diarylide yellows and oranges the 3,3'-dichlorobenzidine backbone",
+   "matches_structural_flags": [
+    "azo_bond",
+    "biphenyl_diamine_backbone",
+    "acetoacetanilide_coupler"
+   ],
+   "matches_pigments": [],
+   "matches_color_families": [
+    "red",
+    "orange",
+    "yellow",
+    "pink_magenta",
+    "brown_skin"
+   ],
+   "evidence_status": [
+    "shown_in_laboratory",
+    "shown_in_animals"
+   ],
+   "references": [
+    "R07",
+    "R08",
+    "R09",
+    "R37",
+    "R38",
+    "R11"
+   ],
+   "how_to_say_it": "Use degradation_products for the specific products. Say whether a product was measured in a study or is only the theoretical cleavage fragment."
+  },
+  {
+   "id": "pattern_plaque",
+   "complication": "Raised plaque confined to one color",
+   "proposed_mechanism": "Reviewers link plaque-elevation reactions to the insoluble pigment itself.",
+   "molecular_feature": "Insoluble pigment particles, including iron oxides in some patterns",
+   "matches_structural_flags": [],
+   "matches_pigments": [],
+   "matches_color_families": [],
+   "evidence_status": [
+    "shown_in_people",
+    "hypothesis"
+   ],
+   "references": [
+    "R05"
+   ],
+   "how_to_say_it": "Clinical interpretation from a review. Do not use it to tell a user what their reaction is."
+  },
+  {
+   "id": "pattern_eczema",
+   "complication": "Eczema-like or spreading reaction beyond the tattoo",
+   "proposed_mechanism": "Reviewers link eczematous or generalized reactions to soluble ink components, which is why preservatives, industrial biocides and binders are recommended for patch testing.",
+   "molecular_feature": "Isothiazolinones, other preservatives and binders",
+   "matches_structural_flags": [
+    "isothiazolinone_ring",
+    "N_hydroxymethyl_formaldehyde_donor"
+   ],
+   "matches_pigments": [],
+   "matches_color_families": [],
+   "evidence_status": [
+    "shown_in_people",
+    "hypothesis"
+   ],
+   "references": [
+    "R05",
+    "R28"
+   ],
+   "how_to_say_it": "Clinical interpretation from a review. Do not use it to tell a user what their reaction is."
+  },
+  {
+   "id": "sarcoid_foreign_body",
+   "complication": "Papulo-nodular or sarcoid reaction in black tattoo",
+   "proposed_mechanism": "Agglomerates of black pigment are proposed to act as foreign bodies that trigger granuloma formation in predisposed people; the strong association with sarcoidosis suggests an individual immune predisposition.",
+   "molecular_feature": "Carbon black particle agglomerates",
+   "matches_structural_flags": [],
+   "matches_pigments": [
+    "Pigment Black 7"
+   ],
+   "matches_color_families": [
+    "black_grey"
+   ],
+   "evidence_status": [
+    "shown_in_people",
+    "hypothesis"
+   ],
+   "references": [
+    "R23",
+    "R40",
+    "R24"
+   ],
+   "how_to_say_it": "The association is documented; the trigger mechanism is a hypothesis."
+  },
+  {
+   "id": "pah_singlet_oxygen",
+   "complication": "Phototoxicity from PAHs in black ink",
+   "proposed_mechanism": "PAHs carried on carbon black absorb UVA light and generate singlet oxygen, which reduced mitochondrial activity in skin cells in the laboratory.",
+   "molecular_feature": "Polycyclic aromatic hydrocarbons adsorbed on carbon black",
+   "matches_structural_flags": [],
+   "matches_pigments": [
+    "Pigment Black 7"
+   ],
+   "matches_color_families": [
+    "black_grey"
+   ],
+   "evidence_status": [
+    "shown_in_laboratory"
+   ],
+   "references": [
+    "R12",
+    "R13",
+    "R14"
+   ],
+   "how_to_say_it": "Laboratory finding. PAH presence in human skin and lymph nodes is documented; harm is not established."
+  },
+  {
+   "id": "carbon_ros",
+   "complication": "Reactive oxygen species from black ink",
+   "proposed_mechanism": "Some black inks produced high levels of reactive oxygen species; this tracked with how strongly the pigment particles aggregated and with brand, not with PAH content.",
+   "molecular_feature": "Carbon black nanoparticle aggregation and surface properties",
+   "matches_structural_flags": [],
+   "matches_pigments": [
+    "Pigment Black 7"
+   ],
+   "matches_color_families": [
+    "black_grey"
+   ],
+   "evidence_status": [
+    "shown_in_laboratory",
+    "hypothesis"
+   ],
+   "references": [
+    "R15"
+   ],
+   "how_to_say_it": "Laboratory finding; clinical meaning is a hypothesis."
+  },
+  {
+   "id": "metal_sensitization",
+   "complication": "Nickel or chromium allergy",
+   "proposed_mechanism": "Nickel and chromium are present as impurities in inks, especially iron oxide pigments, and are also shed from steel needles. Needle wear increased when tattooing with abrasive titanium dioxide white.",
+   "molecular_feature": "Nickel and chromium impurities; stainless-steel needle wear particles",
+   "matches_structural_flags": [],
+   "matches_pigments": [
+    "Pigment Red 101",
+    "Pigment Yellow 42",
+    "Pigment Black 11",
+    "Pigment White 6",
+    "Pigment Green 17"
+   ],
+   "matches_color_families": [
+    "brown_skin",
+    "white"
+   ],
+   "evidence_status": [
+    "shown_in_people",
+    "shown_in_laboratory"
+   ],
+   "references": [
+    "R16",
+    "R17",
+    "R02",
+    "R05"
+   ],
+   "how_to_say_it": "Presence is documented in people. Whether it caused a given reaction is usually unresolved."
+  },
+  {
+   "id": "iron_oxide_reduction",
+   "complication": "Iron oxide pigment turning dark under laser",
+   "proposed_mechanism": "Laser energy is thought to reduce reddish ferric oxide (Fe3+) to black ferrous oxide (Fe2+).",
+   "molecular_feature": "Iron(III) oxide",
+   "matches_structural_flags": [],
+   "matches_pigments": [
+    "Pigment Red 101",
+    "Pigment Yellow 42"
+   ],
+   "matches_color_families": [
+    "brown_skin"
+   ],
+   "evidence_status": [
+    "shown_in_people",
+    "shown_in_laboratory"
+   ],
+   "references": [
+    "R41",
+    "R19",
+    "R18"
+   ],
+   "how_to_say_it": "Darkening is documented clinically; the chemical explanation is described as probable."
+  },
+  {
+   "id": "tio2_reduction",
+   "complication": "White or pastel ink turning grey under laser",
+   "proposed_mechanism": "Darkening is attributed to reduction of titanium dioxide (Ti4+ to Ti3+).",
+   "molecular_feature": "Titanium dioxide",
+   "matches_structural_flags": [],
+   "matches_pigments": [
+    "Pigment White 6"
+   ],
+   "matches_color_families": [
+    "white"
+   ],
+   "evidence_status": [
+    "shown_in_people",
+    "shown_in_laboratory"
+   ],
+   "references": [
+    "R20",
+    "R18",
+    "R19"
+   ],
+   "how_to_say_it": "Documented darkening; mechanism taken from earlier literature cited in the laser studies."
+  },
+  {
+   "id": "magnetite_mri",
+   "complication": "Burning sensation during MRI",
+   "proposed_mechanism": "Magnetic iron compounds in iron oxide inks, mainly magnetite, are proposed to stimulate nearby nerve fibres under the magnetic field. No true thermal burns have been documented.",
+   "molecular_feature": "Magnetite (Fe3O4), with goethite and hematite",
+   "matches_structural_flags": [],
+   "matches_pigments": [
+    "Pigment Black 11",
+    "Pigment Red 101",
+    "Pigment Yellow 42"
+   ],
+   "matches_color_families": [
+    "brown_skin"
+   ],
+   "evidence_status": [
+    "shown_in_laboratory",
+    "hypothesis"
+   ],
+   "references": [
+    "R21",
+    "R22"
+   ],
+   "how_to_say_it": "The magnetic minerals were found in inks; the nerve mechanism is explicitly a hypothesis."
+  },
+  {
+   "id": "lymph_transport",
+   "complication": "Pigment in lymph nodes",
+   "proposed_mechanism": "Immune cells and lymph carry small, insoluble pigment particles, metals and titanium dioxide to regional lymph nodes, where they stay. In mice this caused lasting lymph node inflammation.",
+   "molecular_feature": "Small particle size and insolubility of pigments",
+   "matches_structural_flags": [],
+   "matches_pigments": [],
+   "matches_color_families": [],
+   "evidence_status": [
+    "shown_in_people",
+    "shown_in_animals"
+   ],
+   "references": [
+    "R25",
+    "R13",
+    "R17",
+    "R27"
+   ],
+   "how_to_say_it": "Transport is shown in people. Inflammation and vaccine effects are shown in mice only."
+  },
+  {
+   "id": "isothiazolinone_sensitization",
+   "complication": "Allergy to preservatives",
+   "proposed_mechanism": "Isothiazolinone preservatives are reactive small molecules that can bind skin proteins and sensitize; they are often present without being declared.",
+   "molecular_feature": "Isothiazolinone ring",
+   "matches_structural_flags": [
+    "isothiazolinone_ring"
+   ],
+   "matches_pigments": [],
+   "matches_color_families": [],
+   "evidence_status": [
+    "shown_in_laboratory",
+    "shown_in_people"
+   ],
+   "references": [
+    "R28",
+    "R05"
+   ],
+   "how_to_say_it": "Presence above EU limits is measured; no rate of reactions in tattooed people is available."
+  },
+  {
+   "id": "formaldehyde_release",
+   "complication": "Formaldehyde allergy",
+   "proposed_mechanism": "Some preservatives work by slowly releasing formaldehyde, a strong sensitizer; most US inks tested released measurable formaldehyde.",
+   "molecular_feature": "N-hydroxymethyl groups in formaldehyde-releasing preservatives such as DMDM hydantoin",
+   "matches_structural_flags": [
+    "N_hydroxymethyl_formaldehyde_donor"
+   ],
+   "matches_pigments": [],
+   "matches_color_families": [],
+   "evidence_status": [
+    "shown_in_laboratory"
+   ],
+   "references": [
+    "R29"
+   ],
+   "how_to_say_it": "Release from ink is measured; the clinical implication is the authors' inference."
+  },
+  {
+   "id": "phthalocyanine_fragmentation",
+   "complication": "Toxic fragments from blue or green ink under ruby laser",
+   "proposed_mechanism": "Ruby laser energy fragmented copper phthalocyanine into benzonitrile compounds, benzene and hydrogen cyanide in suspension.",
+   "molecular_feature": "Copper phthalocyanine ring",
+   "matches_structural_flags": [],
+   "matches_pigments": [
+    "Pigment Blue 15",
+    "Pigment Green 7",
+    "Pigment Green 36"
+   ],
+   "matches_color_families": [
+    "blue",
+    "green"
+   ],
+   "evidence_status": [
+    "shown_in_laboratory"
+   ],
+   "references": [
+    "R39"
+   ],
+   "how_to_say_it": "Laboratory finding in suspension only."
+  }
+ ],
+ "degradation_products": {
+  "measured": [
+   {
+    "pigment": "Pigment Red 22",
+    "ci": "12315",
+    "exposure": "UVB or natural sunlight",
+    "test_system": "pigment dissolved in solvents",
+    "products_identified": [
+     "2-methyl-5-nitroaniline",
+     "4-nitrotoluene",
+     "2,5-dichloroaniline",
+     "1,4-dichlorobenzene"
+    ],
+    "hazard_stated_in_paper": "4-nitrotoluene genotoxic; 2-methyl-5-nitroaniline linked to liver dysfunction and mutagenicity; 1,4-dichlorobenzene tumorigenic in rodents; 2,5-dichloroaniline nephrotoxic in rats",
+    "references": [
+     "R38",
+     "R09"
+    ],
+    "basis": "measured in a published study"
+   },
+   {
+    "pigment": "Pigment Red 22",
+    "ci": "12315",
+    "exposure": "laser",
+    "test_system": "pigment suspension, ink and tattooed mouse skin",
+    "products_identified": [
+     "4-nitrotoluene",
+     "2-amino-4-nitrotoluene (2-methyl-5-nitroaniline)"
+    ],
+    "hazard_stated_in_paper": "aromatic amines described as hazardous",
+    "references": [
+     "R07",
+     "R09",
+     "R37"
+    ],
+    "basis": "measured in a published study"
+   },
+   {
+    "pigment": "Pigment Red 9",
+    "ci": "12460",
+    "exposure": "laser",
+    "test_system": "pigment suspension in acetonitrile",
+    "products_identified": [
+     "several fragments, same pattern as Pigment Red 22; not all named in the text read"
+    ],
+    "hazard_stated_in_paper": "not itemized",
+    "references": [
+     "R07",
+     "R37"
+    ],
+    "basis": "measured in a published study"
+   },
+   {
+    "pigment": "Pigment Yellow 74",
+    "ci": "11741",
+    "exposure": "simulated sunlight",
+    "test_system": "commercial pigment in tetrahydrofuran",
+    "products_identified": [
+     "o-acetoacetanisidide",
+     "2-(hydroxyimine)-N-(2-methoxyphenyl)-3-oxobutanamide",
+     "N,N'-bis(2-methoxyphenyl)urea"
+    ],
+    "hazard_stated_in_paper": "potential toxicity suggested; no formal classification given",
+    "references": [
+     "R42"
+    ],
+    "basis": "measured in a published study"
+   },
+   {
+    "pigment": "Pigment Yellow 74",
+    "ci": "11741",
+    "exposure": "metabolism",
+    "test_system": "rat and human liver microsomes",
+    "products_identified": [
+     "ring-hydroxylated metabolite",
+     "O-demethylated metabolite"
+    ],
+    "hazard_stated_in_paper": "none stated",
+    "references": [
+     "R43"
+    ],
+    "basis": "measured in a published study"
+   },
+   {
+    "pigment": "Pigment Yellow 14",
+    "ci": "21095",
+    "exposure": "sunlight or laser",
+    "test_system": "in vitro studies summarized in a review",
+    "products_identified": [
+     "3,3'-dichlorobenzidine",
+     "2-methylformanilide",
+     "2-methylacetanilide",
+     "3,3'-dichlorodiphenyl"
+    ],
+    "hazard_stated_in_paper": "3,3'-dichlorobenzidine is a carcinogenic aromatic amine",
+    "references": [
+     "R07",
+     "R05"
+    ],
+    "basis": "measured in a published study"
+   },
+   {
+    "pigment": "Pigment Yellow 14",
+    "ci": "21095",
+    "exposure": "Q-switched Nd:YAG laser, 532 nm",
+    "test_system": "pure pigment, mixtures with titanium dioxide, dried inks",
+    "products_identified": [
+     "1,3-butadiyne",
+     "3-butenyl methacrylate",
+     "benzene",
+     "toluene"
+    ],
+    "hazard_stated_in_paper": "benzene carcinogenic; others hazardous per the paper",
+    "references": [
+     "R20"
+    ],
+    "basis": "measured in a published study"
+   },
+   {
+    "pigment": "Pigment Yellow 83",
+    "ci": "21108",
+    "exposure": "laser",
+    "test_system": "studies summarized in a review",
+    "products_identified": [
+     "3,3'-dichlorobenzidine"
+    ],
+    "hazard_stated_in_paper": "carcinogenic aromatic amine",
+    "references": [
+     "R07"
+    ],
+    "basis": "measured in a published study"
+   },
+   {
+    "pigment": "Pigment Orange 13",
+    "ci": "21110",
+    "exposure": "sunlight, visible light, accelerated aging",
+    "test_system": "ink or pure pigment suspensions",
+    "products_identified": [
+     "3,3'-dichlorobenzidine (reported in an earlier ink study; not detected in aged pure pigment)",
+     "3,3'-dichlorobiphenyl (DCBP), the major photoproduct in the aging study"
+    ],
+    "hazard_stated_in_paper": "3,3'-dichlorobenzidine described as sensitizing and IARC Group 2B; DCBP cytotoxic and ROS-inducing, not genotoxic in the assays used",
+    "references": [
+     "R11",
+     "R07",
+     "R06"
+    ],
+    "basis": "measured in a published study"
+   },
+   {
+    "pigment": "Pigment Orange 34",
+    "ci": "21115",
+    "exposure": "natural sunlight",
+    "test_system": "ink on glass plates",
+    "products_identified": [
+     "3,3'-dichlorobenzidine"
+    ],
+    "hazard_stated_in_paper": "carcinogenic aromatic amine",
+    "references": [
+     "R07"
+    ],
+    "basis": "measured in a published study"
+   },
+   {
+    "pigment": "Pigment Red 112",
+    "ci": "12370",
+    "exposure": "sunlight or laser",
+    "test_system": "studies summarized in a review",
+    "products_identified": [
+     "2,4,5-trichloroaniline",
+     "o-toluidine",
+     "2-methylformanilide",
+     "2-methylacetanilide"
+    ],
+    "hazard_stated_in_paper": "o-toluidine listed among carcinogenic aromatic amines",
+    "references": [
+     "R07"
+    ],
+    "basis": "measured in a published study"
+   },
+   {
+    "pigment": "Pigment Yellow 97",
+    "ci": "11767",
+    "exposure": "sunlight or laser",
+    "test_system": "studies summarized in a review",
+    "products_identified": [
+     "aniline"
+    ],
+    "hazard_stated_in_paper": "not specified in the text read",
+    "references": [
+     "R07"
+    ],
+    "basis": "measured in a published study"
+   },
+   {
+    "pigment": "Pigment Blue 15",
+    "ci": "74160",
+    "exposure": "ruby laser",
+    "test_system": "pigment suspension",
+    "products_identified": [
+     "1,2-benzenedicarbonitrile",
+     "benzonitrile",
+     "benzene",
+     "hydrogen cyanide"
+    ],
+    "hazard_stated_in_paper": "hydrogen cyanide highly toxic",
+    "references": [
+     "R39"
+    ],
+    "basis": "measured in a published study"
+   }
+  ],
+  "photostable": {
+   "statement": "Fairly photostable in laboratory sunlight and laser tests, with no bioactive breakdown products detected",
+   "pigments": [
+    "Pigment Violet 23 (CI 51319)",
+    "Pigment Red 122 (CI 73915)",
+    "Pigment Blue 15 (CI 74160)",
+    "Pigment Green 7 (CI 74260)"
+   ],
+   "also_described_as_fairly_stable": [
+    "Pigment Red 202 (CI 73907)",
+    "Pigment Green 36 (CI 74265)",
+    "Pigment Violet 37 (CI 51345)"
+   ],
+   "references": [
+    "R07"
+   ],
+   "caveat": "Copper phthalocyanine did fragment under ruby laser in a separate study."
+  },
+  "theoretical_note": "These are the aromatic amines each azo pigment would give if its azo bond were split by reduction. They are computed from the structure, not measured. A pigment is poorly soluble and may not split this way in skin. Pigment Orange 13 and Pigment Red 210 have no PubChem structure and are not computed; published studies report 3,3'-dichlorobenzidine from Pigment Orange 13. The Council of Europe flag is set only for 3,3'-dichlorobenzidine, 3,3'-dimethoxybenzidine and 5-nitro-o-toluidine, which appear on the ResAP(2008)1 aromatic amine list reproduced on an ink compliance certificate in the SDS library; other amines were not checked against that list.",
+  "theoretical_azo_cleavage": [
+   {
+    "pigment": "Pigment Red 170",
+    "ci": "12475",
+    "azo_bonds": 1,
+    "theoretical_aromatic_amines": [
+     {
+      "name": "4-aminobenzamide",
+      "smiles": "NC(=O)c1ccc(N)cc1",
+      "on_council_of_europe_amine_list": false
+     }
+    ],
+    "measured_in_a_study": false,
+    "basis": "computed from the PubChem structure by breaking each azo bond; not a measurement"
+   },
+   {
+    "pigment": "Pigment Red 22",
+    "ci": "12315",
+    "azo_bonds": 1,
+    "theoretical_aromatic_amines": [
+     {
+      "name": "2-methyl-5-nitroaniline (5-nitro-o-toluidine; 2-amino-4-nitrotoluene)",
+      "smiles": "Cc1ccc([N+](=O)[O-])cc1N",
+      "on_council_of_europe_amine_list": true
+     }
+    ],
+    "measured_in_a_study": true,
+    "basis": "computed from the PubChem structure by breaking each azo bond; not a measurement"
+   },
+   {
+    "pigment": "Pigment Red 269",
+    "ci": "12466",
+    "azo_bonds": 1,
+    "theoretical_aromatic_amines": [
+     {
+      "name": "3-amino-4-methoxybenzanilide",
+      "smiles": "COc1ccc(C(=O)Nc2ccccc2)cc1N",
+      "on_council_of_europe_amine_list": false
+     }
+    ],
+    "measured_in_a_study": false,
+    "basis": "computed from the PubChem structure by breaking each azo bond; not a measurement"
+   },
+   {
+    "pigment": "Pigment Red 266",
+    "ci": "12474",
+    "azo_bonds": 1,
+    "theoretical_aromatic_amines": [
+     {
+      "name": "4-aminobenzamide",
+      "smiles": "NC(=O)c1ccc(N)cc1",
+      "on_council_of_europe_amine_list": false
+     }
+    ],
+    "measured_in_a_study": false,
+    "basis": "computed from the PubChem structure by breaking each azo bond; not a measurement"
+   },
+   {
+    "pigment": "Pigment Red 185",
+    "ci": "12516",
+    "azo_bonds": 1,
+    "theoretical_aromatic_amines": [
+     {
+      "name": "unnamed",
+      "smiles": "CNS(=O)(=O)c1cc(OC)c(N)cc1C",
+      "on_council_of_europe_amine_list": false
+     }
+    ],
+    "measured_in_a_study": false,
+    "basis": "computed from the PubChem structure by breaking each azo bond; not a measurement"
+   },
+   {
+    "pigment": "Pigment Red 146",
+    "ci": "12485",
+    "azo_bonds": 1,
+    "theoretical_aromatic_amines": [
+     {
+      "name": "3-amino-4-methoxybenzanilide",
+      "smiles": "COc1ccc(C(=O)Nc2ccccc2)cc1N",
+      "on_council_of_europe_amine_list": false
+     }
+    ],
+    "measured_in_a_study": false,
+    "basis": "computed from the PubChem structure by breaking each azo bond; not a measurement"
+   },
+   {
+    "pigment": "Pigment Red 112",
+    "ci": "12370",
+    "azo_bonds": 1,
+    "theoretical_aromatic_amines": [
+     {
+      "name": "2,4,5-trichloroaniline",
+      "smiles": "Nc1cc(Cl)c(Cl)cc1Cl",
+      "on_council_of_europe_amine_list": false
+     }
+    ],
+    "measured_in_a_study": true,
+    "basis": "computed from the PubChem structure by breaking each azo bond; not a measurement"
+   },
+   {
+    "pigment": "Pigment Red 57:1",
+    "ci": "15850:1",
+    "azo_bonds": 1,
+    "theoretical_aromatic_amines": [
+     {
+      "name": "2-amino-5-methylbenzenesulfonic acid",
+      "smiles": "Cc1ccc(N)c(S(=O)(=O)[O-])c1",
+      "on_council_of_europe_amine_list": false
+     }
+    ],
+    "measured_in_a_study": false,
+    "basis": "computed from the PubChem structure by breaking each azo bond; not a measurement"
+   },
+   {
+    "pigment": "Pigment Orange 16",
+    "ci": "21160",
+    "azo_bonds": 2,
+    "theoretical_aromatic_amines": [
+     {
+      "name": "3,3'-dimethoxybenzidine",
+      "smiles": "COc1cc(-c2ccc(N)c(OC)c2)ccc1N",
+      "on_council_of_europe_amine_list": true
+     }
+    ],
+    "measured_in_a_study": false,
+    "basis": "computed from the PubChem structure by breaking each azo bond; not a measurement"
+   },
+   {
+    "pigment": "Pigment Orange 64",
+    "ci": "12760",
+    "azo_bonds": 1,
+    "theoretical_aromatic_amines": [
+     {
+      "name": "5-amino-6-methylbenzimidazolone",
+      "smiles": "Cc1cc2[nH]c(=O)[nH]c2cc1N",
+      "on_council_of_europe_amine_list": false
+     }
+    ],
+    "measured_in_a_study": false,
+    "basis": "computed from the PubChem structure by breaking each azo bond; not a measurement"
+   },
+   {
+    "pigment": "Pigment Yellow 14",
+    "ci": "21095",
+    "azo_bonds": 2,
+    "theoretical_aromatic_amines": [
+     {
+      "name": "3,3'-dichlorobenzidine",
+      "smiles": "Nc1ccc(-c2ccc(N)c(Cl)c2)cc1Cl",
+      "on_council_of_europe_amine_list": true
+     }
+    ],
+    "measured_in_a_study": true,
+    "basis": "computed from the PubChem structure by breaking each azo bond; not a measurement"
+   },
+   {
+    "pigment": "Pigment Yellow 65",
+    "ci": "11740",
+    "azo_bonds": 1,
+    "theoretical_aromatic_amines": [
+     {
+      "name": "4-methoxy-2-nitroaniline",
+      "smiles": "COc1ccc(N)c([N+](=O)[O-])c1",
+      "on_council_of_europe_amine_list": false
+     }
+    ],
+    "measured_in_a_study": false,
+    "basis": "computed from the PubChem structure by breaking each azo bond; not a measurement"
+   },
+   {
+    "pigment": "Pigment Yellow 74",
+    "ci": "11741",
+    "azo_bonds": 1,
+    "theoretical_aromatic_amines": [
+     {
+      "name": "2-methoxy-4-nitroaniline",
+      "smiles": "COc1cc([N+](=O)[O-])ccc1N",
+      "on_council_of_europe_amine_list": false
+     }
+    ],
+    "measured_in_a_study": true,
+    "basis": "computed from the PubChem structure by breaking each azo bond; not a measurement"
+   },
+   {
+    "pigment": "Pigment Yellow 97",
+    "ci": "11767",
+    "azo_bonds": 1,
+    "theoretical_aromatic_amines": [
+     {
+      "name": "unnamed",
+      "smiles": "COc1cc(S(=O)(=O)Nc2ccccc2)c(OC)cc1N",
+      "on_council_of_europe_amine_list": false
+     }
+    ],
+    "measured_in_a_study": true,
+    "basis": "computed from the PubChem structure by breaking each azo bond; not a measurement"
+   },
+   {
+    "pigment": "Pigment Yellow 151",
+    "ci": "13980",
+    "azo_bonds": 1,
+    "theoretical_aromatic_amines": [
+     {
+      "name": "anthranilic acid",
+      "smiles": "Nc1ccccc1C(=O)O",
+      "on_council_of_europe_amine_list": false
+     }
+    ],
+    "measured_in_a_study": false,
+    "basis": "computed from the PubChem structure by breaking each azo bond; not a measurement"
+   },
+   {
+    "pigment": "Pigment Yellow 155",
+    "ci": "200310",
+    "azo_bonds": 2,
+    "theoretical_aromatic_amines": [
+     {
+      "name": "dimethyl aminoterephthalate",
+      "smiles": "COC(=O)c1ccc(C(=O)OC)c(N)c1",
+      "on_council_of_europe_amine_list": false
+     }
+    ],
+    "measured_in_a_study": false,
+    "basis": "computed from the PubChem structure by breaking each azo bond; not a measurement"
+   },
+   {
+    "pigment": "Pigment Yellow 180",
+    "ci": "21290",
+    "azo_bonds": 2,
+    "theoretical_aromatic_amines": [
+     {
+      "name": "unnamed",
+      "smiles": "Nc1cccc(OCCOc2ccccc2N)c1",
+      "on_council_of_europe_amine_list": false
+     }
+    ],
+    "measured_in_a_study": false,
+    "basis": "computed from the PubChem structure by breaking each azo bond; not a measurement"
+   },
+   {
+    "pigment": "Pigment Yellow 83",
+    "ci": "21108",
+    "azo_bonds": 2,
+    "theoretical_aromatic_amines": [
+     {
+      "name": "3,3'-dichlorobenzidine",
+      "smiles": "Nc1ccc(-c2ccc(N)c(Cl)c2)cc1Cl",
+      "on_council_of_europe_amine_list": true
+     }
+    ],
+    "measured_in_a_study": true,
+    "basis": "computed from the PubChem structure by breaking each azo bond; not a measurement"
+   },
+   {
+    "pigment": "Pigment Yellow 3",
+    "ci": "11710",
+    "azo_bonds": 1,
+    "theoretical_aromatic_amines": [
+     {
+      "name": "4-chloro-2-nitroaniline",
+      "smiles": "Nc1ccc(Cl)cc1[N+](=O)[O-]",
+      "on_council_of_europe_amine_list": false
+     }
+    ],
+    "measured_in_a_study": false,
+    "basis": "computed from the PubChem structure by breaking each azo bond; not a measurement"
+   },
+   {
+    "pigment": "Pigment Yellow 120",
+    "ci": "11783",
+    "azo_bonds": 1,
+    "theoretical_aromatic_amines": [
+     {
+      "name": "dimethyl 5-aminoisophthalate",
+      "smiles": "COC(=O)c1cc(N)cc(C(=O)OC)c1",
+      "on_council_of_europe_amine_list": false
+     }
+    ],
+    "measured_in_a_study": false,
+    "basis": "computed from the PubChem structure by breaking each azo bond; not a measurement"
+   },
+   {
+    "pigment": "Pigment Red 2",
+    "ci": "12310",
+    "azo_bonds": 1,
+    "theoretical_aromatic_amines": [
+     {
+      "name": "2,5-dichloroaniline",
+      "smiles": "Nc1cc(Cl)ccc1Cl",
+      "on_council_of_europe_amine_list": false
+     }
+    ],
+    "measured_in_a_study": false,
+    "basis": "computed from the PubChem structure by breaking each azo bond; not a measurement"
+   },
+   {
+    "pigment": "Pigment Red 23",
+    "ci": "12355",
+    "azo_bonds": 1,
+    "theoretical_aromatic_amines": [
+     {
+      "name": "2-methoxy-5-nitroaniline",
+      "smiles": "COc1ccc([N+](=O)[O-])cc1N",
+      "on_council_of_europe_amine_list": false
+     }
+    ],
+    "measured_in_a_study": false,
+    "basis": "computed from the PubChem structure by breaking each azo bond; not a measurement"
+   },
+   {
+    "pigment": "Pigment Red 63:1",
+    "ci": "15880:1",
+    "azo_bonds": 1,
+    "theoretical_aromatic_amines": [
+     {
+      "name": "2-aminonaphthalene-1-sulfonic acid",
+      "smiles": "Nc1ccc2ccccc2c1S(=O)(=O)[O-]",
+      "on_council_of_europe_amine_list": false
+     }
+    ],
+    "measured_in_a_study": false,
+    "basis": "computed from the PubChem structure by breaking each azo bond; not a measurement"
+   },
+   {
+    "pigment": "Pigment Violet 32",
+    "ci": "12517",
+    "azo_bonds": 1,
+    "theoretical_aromatic_amines": [
+     {
+      "name": "unnamed",
+      "smiles": "CNS(=O)(=O)c1cc(OC)c(N)cc1OC",
+      "on_council_of_europe_amine_list": false
+     }
+    ],
+    "measured_in_a_study": false,
+    "basis": "computed from the PubChem structure by breaking each azo bond; not a measurement"
+   },
+   {
+    "pigment": "Pigment Red 242",
+    "ci": "20067",
+    "azo_bonds": 2,
+    "theoretical_aromatic_amines": [
+     {
+      "name": "2-chloro-5-(trifluoromethyl)aniline",
+      "smiles": "Nc1cc(C(F)(F)F)ccc1Cl",
+      "on_council_of_europe_amine_list": false
+     }
+    ],
+    "measured_in_a_study": false,
+    "basis": "computed from the PubChem structure by breaking each azo bond; not a measurement"
+   }
+  ]
+ },
+ "index_by_pigment": {
+  "Pigment Black 7": {
+   "ci": "77266",
+   "chemical_class": "Carbon black",
+   "entries": [
+    "carbon_black_pah",
+    "black_sarcoid"
+   ],
+   "mechanisms": [
+    "sarcoid_foreign_body",
+    "pah_singlet_oxygen",
+    "carbon_ros"
+   ],
+   "structural_flags": [],
+   "smiles": "[C]",
+   "pubchem_cid": 5462310
+  },
+  "Pigment White 6": {
+   "ci": "77891",
+   "chemical_class": "Inorganic oxide",
+   "entries": [
+    "tio2_laser",
+    "tio2_needle_wear",
+    "metal_impurities"
+   ],
+   "mechanisms": [
+    "metal_sensitization",
+    "tio2_reduction"
+   ],
+   "structural_flags": [],
+   "smiles": "O=[Ti]=O",
+   "pubchem_cid": 26042
+  },
+  "Pigment Black 11": {
+   "ci": "77499",
+   "chemical_class": "Inorganic oxide",
+   "entries": [
+    "tio2_laser",
+    "iron_oxide_mri",
+    "metal_impurities"
+   ],
+   "mechanisms": [
+    "metal_sensitization",
+    "magnetite_mri"
+   ],
+   "structural_flags": [],
+   "smiles": "O=[Fe].O=[Fe]O[Fe]=O",
+   "pubchem_cid": 16211978
+  },
+  "Pigment Red 101": {
+   "ci": "77491",
+   "chemical_class": "Inorganic oxide",
+   "entries": [
+    "tio2_laser",
+    "iron_oxide_mri",
+    "metal_impurities"
+   ],
+   "mechanisms": [
+    "metal_sensitization",
+    "iron_oxide_reduction",
+    "magnetite_mri"
+   ],
+   "structural_flags": [],
+   "smiles": "O=[Fe]O[Fe]=O",
+   "pubchem_cid": 518696
+  },
+  "Pigment Yellow 42": {
+   "ci": "77492",
+   "chemical_class": "Inorganic oxide",
+   "entries": [
+    "tio2_laser",
+    "iron_oxide_mri",
+    "metal_impurities"
+   ],
+   "mechanisms": [
+    "metal_sensitization",
+    "iron_oxide_reduction",
+    "magnetite_mri"
+   ],
+   "structural_flags": [],
+   "smiles": "O.[OH-].[O-2].[Fe+3]",
+   "pubchem_cid": 23320441
+  },
+  "Pigment Blue 15": {
+   "ci": "74160",
+   "chemical_class": "Copper phthalocyanine",
+   "entries": [
+    "stable_organics",
+    "phthalocyanine_laser"
+   ],
+   "mechanisms": [
+    "phthalocyanine_fragmentation"
+   ],
+   "structural_flags": [],
+   "smiles": "C1=CC=C2C(=C1)C3=NC4=NC(=NC5=C6C=CC=CC6=C([N-]5)N=C7C8=CC=CC=C8C(=N7)N=C2[N-]3)C9=CC=CC=C94.[Cu+2]",
+   "pubchem_cid": 6531516
+  },
+  "Pigment Green 7": {
+   "ci": "74260",
+   "chemical_class": "Chlorinated copper phthalocyanine",
+   "entries": [
+    "stable_organics",
+    "phthalocyanine_laser"
+   ],
+   "mechanisms": [
+    "phthalocyanine_fragmentation"
+   ],
+   "structural_flags": [],
+   "smiles": "C1=C2C(=C(C(=C1Cl)Cl)Cl)C3=NC4=NC(=NC5=NC(=NC6=C7C(=C([N-]6)N=C2[N-]3)C(=C(C(=C7Cl)Cl)Cl)Cl)C8=C5C(=C(C(=C8Cl)Cl)Cl)Cl)C9=C4C(=C(C(=C9Cl)Cl)Cl)Cl.[Cu+2]",
+   "pubchem_cid": 169274
+  },
+  "Pigment Green 36": {
+   "ci": "74265",
+   "chemical_class": "Brominated/chlorinated copper phthalocyanine",
+   "entries": [
+    "stable_organics",
+    "phthalocyanine_laser"
+   ],
+   "mechanisms": [
+    "phthalocyanine_fragmentation"
+   ],
+   "structural_flags": [],
+   "smiles": "C12=C(C(=C(C(=C1Cl)Br)Cl)Br)C3=NC4=NC(=NC5=C6C(=C([N-]5)N=C7C8=C(C(=C(C(=C8Br)Cl)Cl)Cl)C(=N7)N=C2[N-]3)C(=C(C(=C6Br)Cl)Br)Cl)C9=C4C(=C(C(=C9Cl)Br)Cl)Cl.[Cu+2]",
+   "pubchem_cid": 61729
+  },
+  "Pigment Red 254": {
+   "ci": "56110",
+   "chemical_class": "Diketopyrrolopyrrole (DPP)",
+   "entries": [
+    "dpp_reds"
+   ],
+   "mechanisms": [],
+   "structural_flags": [],
+   "smiles": "C1=CC(=CC=C1C2=C3C(=C(N2)O)C(=NC3=O)C4=CC=C(C=C4)Cl)Cl",
+   "pubchem_cid": 174375
+  },
+  "Pigment Red 122": {
+   "ci": "73915",
+   "chemical_class": "Quinacridone",
+   "entries": [
+    "quinacridone_reactions",
+    "stable_organics"
+   ],
+   "mechanisms": [],
+   "structural_flags": [],
+   "smiles": "CC1=CC2=C(C=C1)NC3=CC4=C(C=C3C2=O)NC5=C(C4=O)C=C(C=C5)C",
+   "pubchem_cid": 70423
+  },
+  "Pigment Violet 19": {
+   "ci": "73900",
+   "chemical_class": "Quinacridone",
+   "entries": [
+    "quinacridone_reactions",
+    "stable_organics"
+   ],
+   "mechanisms": [],
+   "structural_flags": [],
+   "smiles": "C1=CC=C2C(=C1)C(=O)C3=CC4=C(C=C3N2)C(=O)C5=CC=CC=C5N4",
+   "pubchem_cid": 13976
+  },
+  "Pigment Red 202": {
+   "ci": "73907",
+   "chemical_class": "Quinacridone",
+   "entries": [
+    "quinacridone_reactions",
+    "stable_organics"
+   ],
+   "mechanisms": [],
+   "structural_flags": [],
+   "smiles": "C1=CC2=C(C=C1Cl)C(=O)C3=CC4=C(C=C3N2)C(=O)C5=C(N4)C=CC(=C5)Cl",
+   "pubchem_cid": 76530
+  },
+  "Pigment Red 170": {
+   "ci": "12475",
+   "chemical_class": "Monoazo (Naphthol AS)",
+   "entries": [
+    "azo_red_allergy",
+    "azo_photodegradation"
+   ],
+   "mechanisms": [
+    "hapten_formation",
+    "azo_cleavage"
+   ],
+   "structural_flags": [
+    "azo_bond",
+    "naphthol_AS_coupler"
+   ],
+   "smiles": "CCOC1=CC=CC=C1NC(=O)C2=CC3=CC=CC=C3C(=C2O)N=NC4=CC=C(C=C4)C(=O)N",
+   "pubchem_cid": 17740
+  },
+  "Pigment Red 22": {
+   "ci": "12315",
+   "chemical_class": "Monoazo (Naphthol AS)",
+   "entries": [
+    "azo_red_allergy",
+    "azo_photodegradation"
+   ],
+   "mechanisms": [
+    "hapten_formation",
+    "azo_cleavage"
+   ],
+   "structural_flags": [
+    "azo_bond",
+    "nitro_group",
+    "naphthol_AS_coupler"
+   ],
+   "smiles": "CC1=C(C=C(C=C1)[N+](=O)[O-])N=NC2=C(C(=CC3=CC=CC=C32)C(=O)NC4=CC=CC=C4)O",
+   "pubchem_cid": 80925
+  },
+  "Pigment Red 269": {
+   "ci": "12466",
+   "chemical_class": "Monoazo (Naphthol AS)",
+   "entries": [
+    "azo_red_allergy",
+    "azo_photodegradation"
+   ],
+   "mechanisms": [
+    "hapten_formation",
+    "azo_cleavage"
+   ],
+   "structural_flags": [
+    "azo_bond",
+    "naphthol_AS_coupler"
+   ],
+   "smiles": "COC1=C(C=C(C=C1)Cl)NC(=O)C2=CC3=CC=CC=C3C(=C2O)N=NC4=C(C=CC(=C4)C(=O)NC5=CC=CC=C5)OC",
+   "pubchem_cid": 106300
+  },
+  "Pigment Red 266": {
+   "ci": "12474",
+   "chemical_class": "Monoazo (Naphthol AS)",
+   "entries": [
+    "azo_red_allergy",
+    "azo_photodegradation"
+   ],
+   "mechanisms": [
+    "hapten_formation",
+    "azo_cleavage"
+   ],
+   "structural_flags": [
+    "azo_bond",
+    "naphthol_AS_coupler"
+   ],
+   "smiles": "COC1=CC=CC=C1NC(=O)C2=CC3=CC=CC=C3C(=C2O)N=NC4=CC=C(C=C4)C(=O)N",
+   "pubchem_cid": 162235
+  },
+  "Pigment Red 185": {
+   "ci": "12516",
+   "chemical_class": "Monoazo (benzimidazolone)",
+   "entries": [
+    "azo_red_allergy",
+    "azo_photodegradation"
+   ],
+   "mechanisms": [
+    "hapten_formation",
+    "azo_cleavage"
+   ],
+   "structural_flags": [
+    "azo_bond",
+    "naphthol_AS_coupler",
+    "sulfonamide"
+   ],
+   "smiles": "CC1=CC(=C(C=C1S(=O)(=O)NC)OC)N=NC2=C(C(=CC3=CC=CC=C32)C(=O)NC4=CC5=C(C=C4)NC(=O)N5)O",
+   "pubchem_cid": 104012
+  },
+  "Pigment Red 146": {
+   "ci": "12485",
+   "chemical_class": "Monoazo (Naphthol AS)",
+   "entries": [
+    "azo_red_allergy",
+    "azo_photodegradation"
+   ],
+   "mechanisms": [
+    "hapten_formation",
+    "azo_cleavage"
+   ],
+   "structural_flags": [
+    "azo_bond",
+    "naphthol_AS_coupler"
+   ],
+   "smiles": "COC1=C(C=C(C=C1)C(=O)NC2=CC=CC=C2)N=NC3=C(C(=CC4=CC=CC=C43)C(=O)NC5=CC(=C(C=C5OC)Cl)OC)O",
+   "pubchem_cid": 78936
+  },
+  "Pigment Red 112": {
+   "ci": "12370",
+   "chemical_class": "Monoazo (Naphthol AS)",
+   "entries": [
+    "azo_red_allergy",
+    "azo_photodegradation"
+   ],
+   "mechanisms": [
+    "hapten_formation",
+    "azo_cleavage"
+   ],
+   "structural_flags": [
+    "azo_bond",
+    "naphthol_AS_coupler"
+   ],
+   "smiles": "CC1=CC=CC=C1NC(=O)C2=CC3=CC=CC=C3C(=C2O)N=NC4=CC(=C(C=C4Cl)Cl)Cl",
+   "pubchem_cid": 23034
+  },
+  "Pigment Red 57:1": {
+   "ci": "15850:1",
+   "chemical_class": "Monoazo (metal salt)",
+   "entries": [
+    "azo_red_allergy",
+    "azo_photodegradation"
+   ],
+   "mechanisms": [
+    "azo_cleavage"
+   ],
+   "structural_flags": [
+    "azo_bond",
+    "sulfonate"
+   ],
+   "smiles": "CC1=CC(=C(C=C1)N=NC2=C(C(=CC3=CC=CC=C32)C(=O)O)[O-])S(=O)(=O)[O-].[Ca+2]",
+   "pubchem_cid": 135423095
+  },
+  "Pigment Orange 13": {
+   "ci": "21110",
+   "chemical_class": "Disazo (pyrazolone)",
+   "entries": [
+    "azo_red_allergy",
+    "azo_photodegradation"
+   ],
+   "mechanisms": [
+    "azo_cleavage"
+   ],
+   "structural_flags": [],
+   "smiles": null,
+   "pubchem_cid": null
+  },
+  "Pigment Orange 16": {
+   "ci": "21160",
+   "chemical_class": "Disazo (dianisidine)",
+   "entries": [
+    "azo_red_allergy",
+    "azo_photodegradation"
+   ],
+   "mechanisms": [
+    "azo_cleavage"
+   ],
+   "structural_flags": [
+    "azo_bond",
+    "acetoacetanilide_coupler",
+    "biphenyl_diamine_backbone"
+   ],
+   "smiles": "CC(=O)C(C(=O)NC1=CC=CC=C1)N=NC2=C(C=C(C=C2)C3=CC(=C(C=C3)N=NC(C(=O)C)C(=O)NC4=CC=CC=C4)OC)OC",
+   "pubchem_cid": 110869
+  },
+  "Pigment Orange 64": {
+   "ci": "12760",
+   "chemical_class": "Monoazo (benzimidazolone)",
+   "entries": [
+    "azo_red_allergy",
+    "azo_photodegradation"
+   ],
+   "mechanisms": [
+    "azo_cleavage"
+   ],
+   "structural_flags": [
+    "azo_bond"
+   ],
+   "smiles": "CC1=CC2=C(C=C1N=NC3C(=O)NC(=O)NC3=O)NC(=O)N2",
+   "pubchem_cid": 166221
+  },
+  "Pigment Orange 73": {
+   "ci": "561170",
+   "chemical_class": "Diketopyrrolopyrrole (DPP)",
+   "entries": [
+    "dpp_reds"
+   ],
+   "mechanisms": [],
+   "structural_flags": [],
+   "smiles": "CC(C)(C)C1=CC=C(C=C1)C2=C3C(=C(N2)O)C(=NC3=O)C4=CC=C(C=C4)C(C)(C)C",
+   "pubchem_cid": 135739860
+  },
+  "Pigment Yellow 14": {
+   "ci": "21095",
+   "chemical_class": "Disazo (diarylide)",
+   "entries": [
+    "azo_red_allergy",
+    "azo_photodegradation"
+   ],
+   "mechanisms": [
+    "azo_cleavage"
+   ],
+   "structural_flags": [
+    "azo_bond",
+    "acetoacetanilide_coupler",
+    "biphenyl_diamine_backbone"
+   ],
+   "smiles": "CC1=CC=CC=C1NC(=O)C(C(=O)C)N=NC2=C(C=C(C=C2)C3=CC(=C(C=C3)N=NC(C(=O)C)C(=O)NC4=CC=CC=C4C)Cl)Cl",
+   "pubchem_cid": 93006
+  },
+  "Pigment Yellow 65": {
+   "ci": "11740",
+   "chemical_class": "Monoazo (arylide)",
+   "entries": [
+    "azo_red_allergy",
+    "azo_photodegradation"
+   ],
+   "mechanisms": [
+    "azo_cleavage"
+   ],
+   "structural_flags": [
+    "azo_bond",
+    "nitro_group",
+    "acetoacetanilide_coupler"
+   ],
+   "smiles": "CC(=O)C(C(=O)NC1=CC=CC=C1OC)N=NC2=C(C=C(C=C2)OC)[N+](=O)[O-]",
+   "pubchem_cid": 110892
+  },
+  "Pigment Yellow 74": {
+   "ci": "11741",
+   "chemical_class": "Monoazo (arylide)",
+   "entries": [
+    "azo_red_allergy",
+    "azo_photodegradation"
+   ],
+   "mechanisms": [
+    "azo_cleavage"
+   ],
+   "structural_flags": [
+    "azo_bond",
+    "nitro_group",
+    "acetoacetanilide_coupler"
+   ],
+   "smiles": "CC(=O)C(C(=O)NC1=CC=CC=C1OC)N=NC2=C(C=C(C=C2)[N+](=O)[O-])OC",
+   "pubchem_cid": 22829
+  },
+  "Pigment Yellow 97": {
+   "ci": "11767",
+   "chemical_class": "Monoazo (arylide)",
+   "entries": [
+    "azo_red_allergy",
+    "azo_photodegradation"
+   ],
+   "mechanisms": [
+    "azo_cleavage"
+   ],
+   "structural_flags": [
+    "azo_bond",
+    "acetoacetanilide_coupler",
+    "sulfonamide"
+   ],
+   "smiles": "CC(=O)C(C(=O)NC1=CC(=C(C=C1OC)Cl)OC)N=NC2=CC(=C(C=C2OC)S(=O)(=O)NC3=CC=CC=C3)OC",
+   "pubchem_cid": 61559
+  },
+  "Pigment Yellow 138": {
+   "ci": "56300",
+   "chemical_class": "Quinophthalone",
+   "entries": [
+    "pigments_without_specific_studies"
+   ],
+   "mechanisms": [],
+   "structural_flags": [],
+   "smiles": "C1=CC2=C(C(=C1)N3C(=O)C4=C(C3=O)C(=C(C(=C4Cl)Cl)Cl)Cl)N=C(C=C2)C5C(=O)C6=C(C5=O)C(=C(C(=C6Cl)Cl)Cl)Cl",
+   "pubchem_cid": 5463973
+  },
+  "Pigment Yellow 151": {
+   "ci": "13980",
+   "chemical_class": "Monoazo (benzimidazolone)",
+   "entries": [
+    "azo_red_allergy",
+    "azo_photodegradation"
+   ],
+   "mechanisms": [
+    "azo_cleavage"
+   ],
+   "structural_flags": [
+    "azo_bond",
+    "acetoacetanilide_coupler"
+   ],
+   "smiles": "CC(=O)C(C(=O)NC1=CC2=C(C=C1)NC(=O)N2)N=NC3=CC=CC=C3C(=O)O",
+   "pubchem_cid": 43525
+  },
+  "Pigment Yellow 155": {
+   "ci": "200310",
+   "chemical_class": "Disazo (bisacetoacetarylide)",
+   "entries": [
+    "azo_red_allergy",
+    "azo_photodegradation"
+   ],
+   "mechanisms": [
+    "azo_cleavage"
+   ],
+   "structural_flags": [
+    "azo_bond",
+    "acetoacetanilide_coupler"
+   ],
+   "smiles": "CC(=O)C(C(=O)NC1=CC=C(C=C1)NC(=O)C(C(=O)C)N=NC2=C(C=CC(=C2)C(=O)OC)C(=O)OC)N=NC3=C(C=CC(=C3)C(=O)OC)C(=O)OC",
+   "pubchem_cid": 109448
+  },
+  "Pigment Yellow 180": {
+   "ci": "21290",
+   "chemical_class": "Disazo (benzimidazolone)",
+   "entries": [
+    "azo_red_allergy",
+    "azo_photodegradation"
+   ],
+   "mechanisms": [
+    "azo_cleavage"
+   ],
+   "structural_flags": [
+    "azo_bond",
+    "acetoacetanilide_coupler"
+   ],
+   "smiles": "CC(=O)C(C(=O)NC1=CC2=C(C=C1)NC(=O)N2)N=NC3=CC(=CC=C3)OCCOC4=CC=CC=C4N=NC(C(=O)C)C(=O)NC5=CC6=C(C=C5)NC(=O)N6",
+   "pubchem_cid": 121232769
+  },
+  "Pigment Blue 60": {
+   "ci": "69800",
+   "chemical_class": "Indanthrone (anthraquinone)",
+   "entries": [
+    "pigments_without_specific_studies"
+   ],
+   "mechanisms": [],
+   "structural_flags": [],
+   "smiles": "C1=CC=C2C(=C1)C(=O)C3=C(C2=O)C4=C(C=C3)NC5=C(N4)C=CC6=C5C(=O)C7=CC=CC=C7C6=O",
+   "pubchem_cid": 6690
+  },
+  "Pigment Blue 29": {
+   "ci": "77007",
+   "chemical_class": "Sodium aluminosilicate polysulfide",
+   "entries": [
+    "pigments_without_specific_studies"
+   ],
+   "mechanisms": [],
+   "structural_flags": [],
+   "smiles": "[O-][Si]([O-])([O-])[O-].[O-][Si]([O-])([O-])[O-].[O-][Si]([O-])([O-])[O-].[O-][Si]([O-])([O-])[O-].[O-][Si]([O-])([O-])[O-].[O-][Si]([O-])([O-])[O-].[Na+].[Na+].[Na+].[Na+].[Na+].[Na+].[Na+].[Na+].[Al+3].[Al+3].[Al+3].[Al+3].[Al+3].[Al+3].[S-]S[S-]",
+   "pubchem_cid": 71587188
+  },
+  "Pigment Violet 23": {
+   "ci": "51319",
+   "chemical_class": "Dioxazine",
+   "entries": [
+    "stable_organics"
+   ],
+   "mechanisms": [],
+   "structural_flags": [],
+   "smiles": "CCN1C2=CC=CC=C2C3=CC4=C(C=C31)OC5=C(C6=NC7=C(C=C8C(=C7)C9=CC=CC=C9N8CC)OC6=C(C5=N4)Cl)Cl",
+   "pubchem_cid": 61387
+  },
+  "Pigment Violet 37": {
+   "ci": "51345",
+   "chemical_class": "Dioxazine",
+   "entries": [
+    "stable_organics"
+   ],
+   "mechanisms": [],
+   "structural_flags": [],
+   "smiles": "CCOC1=C(C=C2C(=C1)N=C3C(=C4C(=NC5=CC(=C(C=C5O4)NC(=O)C6=CC=CC=C6)OCC)C(=C3O2)NC(=O)C)NC(=O)C)NC(=O)C7=CC=CC=C7",
+   "pubchem_cid": 5483916
+  },
+  "Pigment Violet 16": {
+   "ci": "77742",
+   "chemical_class": "Inorganic pyrophosphate",
+   "entries": [
+    "pigments_without_specific_studies"
+   ],
+   "mechanisms": [],
+   "structural_flags": [],
+   "smiles": "[NH4+].[O-]P(=O)([O-])OP(=O)([O-])[O-].[Mn+3]",
+   "pubchem_cid": 160915
+  },
+  "Pigment Green 17": {
+   "ci": "77288",
+   "chemical_class": "Inorganic oxide",
+   "entries": [
+    "metal_impurities"
+   ],
+   "mechanisms": [
+    "metal_sensitization"
+   ],
+   "structural_flags": [],
+   "smiles": "O=[Cr]O[Cr]=O",
+   "pubchem_cid": 517277
+  },
+  "Pigment Red 210": {
+   "ci": "12477",
+   "chemical_class": "Monoazo (Naphthol AS mixture)",
+   "entries": [
+    "azo_red_allergy",
+    "azo_photodegradation"
+   ],
+   "mechanisms": [
+    "hapten_formation",
+    "azo_cleavage"
+   ],
+   "structural_flags": [],
+   "smiles": null,
+   "pubchem_cid": null
+  },
+  "Pigment Blue 16": {
+   "ci": "74100",
+   "chemical_class": "Metal-free phthalocyanine",
+   "entries": [
+    "stable_organics",
+    "phthalocyanine_laser"
+   ],
+   "mechanisms": [],
+   "structural_flags": [],
+   "smiles": "C1=CC=C2C(=C1)C3=NC4=NC(=NC5=C6C=CC=CC6=C(N5)N=C7C8=CC=CC=C8C(=N7)N=C2N3)C9=CC=CC=C94",
+   "pubchem_cid": 86280045
+  },
+  "Pigment Yellow 83": {
+   "ci": "21108",
+   "chemical_class": "Disazo (diarylide)",
+   "entries": [
+    "azo_red_allergy",
+    "azo_photodegradation"
+   ],
+   "mechanisms": [
+    "azo_cleavage"
+   ],
+   "structural_flags": [
+    "azo_bond",
+    "acetoacetanilide_coupler",
+    "biphenyl_diamine_backbone"
+   ],
+   "smiles": "CC(=O)C(C(=O)NC1=CC(=C(C=C1OC)Cl)OC)N=NC2=C(C=C(C=C2)C3=CC(=C(C=C3)N=NC(C(=O)C)C(=O)NC4=CC(=C(C=C4OC)Cl)OC)Cl)Cl",
+   "pubchem_cid": 21733
+  },
+  "Pigment Yellow 3": {
+   "ci": "11710",
+   "chemical_class": "Monoazo (arylide)",
+   "entries": [
+    "azo_red_allergy",
+    "azo_photodegradation"
+   ],
+   "mechanisms": [
+    "azo_cleavage"
+   ],
+   "structural_flags": [
+    "azo_bond",
+    "nitro_group",
+    "acetoacetanilide_coupler"
+   ],
+   "smiles": "CC(=O)C(C(=O)NC1=CC=CC=C1Cl)N=NC2=C(C=C(C=C2)Cl)[N+](=O)[O-]",
+   "pubchem_cid": 94326
+  },
+  "Pigment Yellow 120": {
+   "ci": "11783",
+   "chemical_class": "Monoazo (benzimidazolone)",
+   "entries": [
+    "azo_red_allergy",
+    "azo_photodegradation"
+   ],
+   "mechanisms": [
+    "azo_cleavage"
+   ],
+   "structural_flags": [
+    "azo_bond",
+    "acetoacetanilide_coupler"
+   ],
+   "smiles": "CC(=O)C(C(=O)NC1=CC2=C(C=C1)NC(=O)N2)N=NC3=CC(=CC(=C3)C(=O)OC)C(=O)OC",
+   "pubchem_cid": 121754
+  },
+  "Pigment Red 2": {
+   "ci": "12310",
+   "chemical_class": "Monoazo (Naphthol AS)",
+   "entries": [
+    "azo_red_allergy",
+    "azo_photodegradation"
+   ],
+   "mechanisms": [
+    "hapten_formation",
+    "azo_cleavage"
+   ],
+   "structural_flags": [
+    "azo_bond",
+    "naphthol_AS_coupler"
+   ],
+   "smiles": "C1=CC=C(C=C1)NC(=O)C2=CC3=CC=CC=C3C(=C2O)N=NC4=C(C=CC(=C4)Cl)Cl",
+   "pubchem_cid": 22399
+  },
+  "Pigment Red 23": {
+   "ci": "12355",
+   "chemical_class": "Monoazo (Naphthol AS)",
+   "entries": [
+    "azo_red_allergy",
+    "azo_photodegradation"
+   ],
+   "mechanisms": [
+    "hapten_formation",
+    "azo_cleavage"
+   ],
+   "structural_flags": [
+    "azo_bond",
+    "nitro_group",
+    "naphthol_AS_coupler"
+   ],
+   "smiles": "COC1=C(C=C(C=C1)[N+](=O)[O-])N=NC2=C(C(=CC3=CC=CC=C32)C(=O)NC4=CC(=CC=C4)[N+](=O)[O-])O",
+   "pubchem_cid": 22979
+  },
+  "Pigment Red 63:1": {
+   "ci": "15880:1",
+   "chemical_class": "Monoazo (metal salt)",
+   "entries": [
+    "azo_red_allergy",
+    "azo_photodegradation"
+   ],
+   "mechanisms": [
+    "azo_cleavage"
+   ],
+   "structural_flags": [
+    "azo_bond",
+    "sulfonate"
+   ],
+   "smiles": "C1=CC=C2C(=C1)C=CC(=C2S(=O)(=O)[O-])N=NC3=C(C(=CC4=CC=CC=C43)C(=O)O)[O-].[Ca+2]",
+   "pubchem_cid": 135487685
+  },
+  "Pigment Violet 32": {
+   "ci": "12517",
+   "chemical_class": "Monoazo (Naphthol AS, benzimidazolone)",
+   "entries": [
+    "azo_red_allergy",
+    "azo_photodegradation"
+   ],
+   "mechanisms": [
+    "hapten_formation",
+    "azo_cleavage"
+   ],
+   "structural_flags": [
+    "azo_bond",
+    "naphthol_AS_coupler",
+    "sulfonamide"
+   ],
+   "smiles": "CNS(=O)(=O)C1=C(C=C(C(=C1)OC)N=NC2=C(C(=CC3=CC=CC=C32)C(=O)NC4=CC5=C(C=C4)NC(=O)N5)O)OC",
+   "pubchem_cid": 82983
+  },
+  "Pigment Red 242": {
+   "ci": "20067",
+   "chemical_class": "Disazo condensation",
+   "entries": [
+    "azo_red_allergy",
+    "azo_photodegradation"
+   ],
+   "mechanisms": [
+    "hapten_formation",
+    "azo_cleavage"
+   ],
+   "structural_flags": [
+    "azo_bond",
+    "naphthol_AS_coupler"
+   ],
+   "smiles": "C1=CC=C2C(=C1)C=C(C(=C2N=NC3=C(C=CC(=C3)C(F)(F)F)Cl)O)C(=O)NC4=CC(=C(C=C4Cl)NC(=O)C5=CC6=CC=CC=C6C(=C5O)N=NC7=C(C=CC(=C7)C(F)(F)F)Cl)Cl",
+   "pubchem_cid": 104133
+  },
+  "Pigment Red 149": {
+   "ci": "71137",
+   "chemical_class": "Perylene",
+   "entries": [
+    "pigments_without_specific_studies"
+   ],
+   "mechanisms": [],
+   "structural_flags": [],
+   "smiles": "CC1=CC(=CC(=C1)N2C(=O)C3=C4C(=CC=C5C4=C(C=C3)C6=C7C5=CC=C8C7=C(C=C6)C(=O)N(C8=O)C9=CC(=CC(=C9)C)C)C2=O)C",
+   "pubchem_cid": 62555
+  },
+  "Pigment Red 264": {
+   "ci": "561300",
+   "chemical_class": "Diketopyrrolopyrrole (DPP)",
+   "entries": [
+    "dpp_reds"
+   ],
+   "mechanisms": [],
+   "structural_flags": [],
+   "smiles": "C1=CC=C(C=C1)C2=CC=C(C=C2)C3=C4C(=C(N3)O)C(=NC4=O)C5=CC=C(C=C5)C6=CC=CC=C6",
+   "pubchem_cid": 135401970
+  },
+  "Pigment Red 177": {
+   "ci": "65300",
+   "chemical_class": "Anthraquinone",
+   "entries": [
+    "pigments_without_specific_studies"
+   ],
+   "mechanisms": [],
+   "structural_flags": [
+    "primary_aromatic_amine",
+    "quinone_carbonyl"
+   ],
+   "smiles": "C1=CC=C2C(=C1)C(=O)C3=C(C=CC(=C3C2=O)N)C4=C5C(=C(C=C4)N)C(=O)C6=CC=CC=C6C5=O",
+   "pubchem_cid": 77669
+  },
+  "Pigment White 21": {
+   "ci": "77120",
+   "chemical_class": "Inorganic sulfate",
+   "entries": [
+    "pigments_without_specific_studies"
+   ],
+   "mechanisms": [],
+   "structural_flags": [
+    "sulfonate"
+   ],
+   "smiles": "[O-]S(=O)(=O)[O-].[Ba+2]",
+   "pubchem_cid": 24414
+  }
+ },
+ "index_by_carrier": {
+  "Water (aqua)": {
+   "carrier_id": "water",
+   "entries": [
+    "common_carriers"
+   ]
+  },
+  "Glycerin": {
+   "carrier_id": "glycerin",
+   "entries": [
+    "common_carriers"
+   ]
+  },
+  "Witch hazel (Hamamelis virginiana extract)": {
+   "carrier_id": "witch_hazel",
+   "entries": [
+    "common_carriers"
+   ]
+  },
+  "Isopropyl alcohol": {
+   "carrier_id": "ipa",
+   "entries": [
+    "common_carriers"
+   ]
+  },
+  "Ethanol (alcohol)": {
+   "carrier_id": "ethanol",
+   "entries": [
+    "common_carriers"
+   ]
+  },
+  "Propylene glycol": {
+   "carrier_id": "pg",
+   "entries": [
+    "glycols_unlisted"
+   ]
+  },
+  "Dipropylene glycol": {
+   "carrier_id": "dpg",
+   "entries": [
+    "glycols_unlisted"
+   ]
+  },
+  "Polyethylene glycol (PEG)": {
+   "carrier_id": "peg",
+   "entries": [
+    "glycols_unlisted"
+   ]
+  },
+  "Benzyl alcohol": {
+   "carrier_id": "benzyl_alcohol",
+   "entries": [
+    "common_carriers"
+   ]
+  },
+  "Aryl substituted alcohol (proprietary)": {
+   "carrier_id": "aryl_alcohol",
+   "entries": [
+    "common_carriers"
+   ]
+  },
+  "Acrylates copolymer / acrylic polymer": {
+   "carrier_id": "acrylates",
+   "entries": [
+    "binders_generic"
+   ]
+  },
+  "Triethanolamine (TEA)": {
+   "carrier_id": "tea",
+   "entries": [
+    "common_carriers"
+   ]
+  },
+  "Ammonium hydroxide": {
+   "carrier_id": "nh4oh",
+   "entries": [
+    "common_carriers"
+   ]
+  },
+  "Sodium hydroxide": {
+   "carrier_id": "naoh",
+   "entries": [
+    "common_carriers"
+   ]
+  },
+  "Sodium bisulfite": {
+   "carrier_id": "bisulfite",
+   "entries": [
+    "common_carriers"
+   ]
+  },
+  "Oleth-9 (ethoxylated fatty alcohol)": {
+   "carrier_id": "oleth9",
+   "entries": [
+    "binders_generic"
+   ]
+  },
+  "Polysorbate 80": {
+   "carrier_id": "ps80",
+   "entries": [
+    "binders_generic"
+   ]
+  },
+  "Polysorbate 20": {
+   "carrier_id": "ps20",
+   "entries": [
+    "binders_generic"
+   ]
+  },
+  "Lecithin": {
+   "carrier_id": "lecithin",
+   "entries": [
+    "common_carriers"
+   ]
+  },
+  "Dimethicone": {
+   "carrier_id": "dimethicone",
+   "entries": [
+    "common_carriers"
+   ]
+  },
+  "Mineral oil": {
+   "carrier_id": "mineral_oil",
+   "entries": [
+    "common_carriers"
+   ]
+  },
+  "Benzisothiazolinone (BIT)": {
+   "carrier_id": "bit",
+   "entries": [
+    "isothiazolinones"
+   ]
+  },
+  "N-Methyl-2-pyrrolidone (NMP)": {
+   "carrier_id": "nmp",
+   "entries": [
+    "common_carriers"
+   ]
+  },
+  "PVP (polyvinylpyrrolidone)": {
+   "carrier_id": "pvp",
+   "entries": [
+    "binders_generic"
+   ]
+  },
+  "Castor oil derivative (printed as ricin oil)": {
+   "carrier_id": "castor",
+   "entries": [
+    "common_carriers"
+   ]
+  },
+  "Aloe barbadensis extract": {
+   "carrier_id": "aloe",
+   "entries": [
+    "common_carriers"
+   ]
+  },
+  "Magnesium aluminum silicate": {
+   "carrier_id": "mas",
+   "entries": [
+    "common_carriers"
+   ]
+  },
+  "2-Phenoxyethanol": {
+   "carrier_id": "phenoxyethanol",
+   "entries": [
+    "phenoxyethanol"
+   ]
+  },
+  "Decyl / octyl glucoside": {
+   "carrier_id": "glucoside",
+   "entries": [
+    "binders_generic"
+   ]
+  },
+  "Potassium hydroxide": {
+   "carrier_id": "koh",
+   "entries": [
+    "common_carriers"
+   ]
+  },
+  "Sunflower oil": {
+   "carrier_id": "sunflower",
+   "entries": [
+    "common_carriers"
+   ]
+  },
+  "Coconut oil": {
+   "carrier_id": "coconut",
+   "entries": [
+    "common_carriers"
+   ]
+  },
+  "Citric acid": {
+   "carrier_id": "citric",
+   "entries": [
+    "common_carriers"
+   ]
+  },
+  "Rosin (colophony)": {
+   "carrier_id": "rosin",
+   "entries": [
+    "rosin"
+   ]
+  },
+  "DMDM hydantoin": {
+   "carrier_id": "dmdm",
+   "entries": [
+    "formaldehyde_releasers"
+   ]
+  },
+  "VP/VA copolymer": {
+   "carrier_id": "vpva",
+   "entries": [
+    "binders_generic"
+   ]
+  },
+  "Calendula officinalis flower extract": {
+   "carrier_id": "calendula",
+   "entries": [
+    "common_carriers"
+   ]
+  },
+  "Modified organo (poly)siloxanes": {
+   "carrier_id": "siloxane",
+   "entries": [
+    "binders_generic"
+   ]
+  },
+  "Polyglycol esters": {
+   "carrier_id": "polyglycol",
+   "entries": [
+    "binders_generic"
+   ]
+  },
+  "Hydroxymethylamino ethanol": {
+   "carrier_id": "hmae",
+   "entries": [
+    "formaldehyde_releasers"
+   ]
+  },
+  "PEG isooctylphenyl ether (octoxynol)": {
+   "carrier_id": "octoxynol",
+   "entries": [
+    "binders_generic"
+   ]
+  },
+  "Proprietary resin / dispersing agent": {
+   "carrier_id": "resin",
+   "entries": [
+    "binders_generic"
+   ]
+  },
+  "Proprietary alcohol": {
+   "carrier_id": "prop_alcohol",
+   "entries": [
+    "common_carriers"
+   ]
+  },
+  "Aroma (fragrance blend)": {
+   "carrier_id": "aroma",
+   "entries": [
+    "common_carriers"
+   ]
+  }
+ },
+ "index_by_color_family": {
+  "red": [
+   "azo_red_allergy",
+   "azo_photodegradation",
+   "metal_impurities"
+  ],
+  "pink_magenta": [
+   "azo_red_allergy",
+   "azo_photodegradation",
+   "metal_impurities"
+  ],
+  "orange": [
+   "azo_red_allergy",
+   "azo_photodegradation",
+   "metal_impurities"
+  ],
+  "yellow": [
+   "azo_photodegradation",
+   "metal_impurities"
+  ],
+  "green": [
+   "stable_organics",
+   "metal_impurities"
+  ],
+  "blue": [
+   "stable_organics",
+   "metal_impurities"
+  ],
+  "violet": [
+   "stable_organics",
+   "metal_impurities"
+  ],
+  "brown_skin": [
+   "azo_photodegradation",
+   "tio2_laser",
+   "iron_oxide_mri",
+   "metal_impurities"
+  ],
+  "black_grey": [
+   "carbon_black_pah",
+   "black_sarcoid",
+   "metal_impurities"
+  ],
+  "white": [
+   "tio2_laser",
+   "tio2_needle_wear",
+   "metal_impurities"
+  ]
+ },
+ "references": [
+  {
+   "id": "R01",
+   "title": "Azo pigments and quinacridones induce delayed hypersensitivity in red tattoos",
+   "authors": "Gaudron S, Ferrier-Le Bouëdec MC, et al.",
+   "year": 2014,
+   "journal": "Contact Dermatitis",
+   "doi": "10.1111/cod.12317",
+   "study_design": "case series, n=6",
+   "url": "https://consensus.app/papers/details/w:c58da5b4-ff13-4fd1-b89a-b37c825792e8/?utm_source=claude_desktop",
+   "read_as": "abstract or partial excerpt"
+  },
+  {
+   "id": "R02",
+   "title": "Identification of pigments related to allergic tattoo reactions in 104 human skin biopsies",
+   "authors": "Serup J, Hutton Carlsen K, et al.",
+   "year": 2019,
+   "journal": "Contact Dermatitis",
+   "doi": "10.1111/cod.13423",
+   "study_design": "cross-sectional, n=104 biopsies",
+   "url": "https://consensus.app/papers/details/w:df5fbc3b-1294-40eb-81e3-53114aa18324/?utm_source=claude_desktop",
+   "read_as": "full text"
+  },
+  {
+   "id": "R03",
+   "title": "Patch test study of 90 patients with tattoo reactions",
+   "authors": "Serup J, Hutton Carlsen K",
+   "year": 2014,
+   "journal": "Contact Dermatitis",
+   "doi": "10.1111/cod.12271",
+   "study_design": "cross-sectional, n=90",
+   "url": "https://consensus.app/papers/details/w:5b594adf-3e16-450e-b0a4-2c47a03e00a4/?utm_source=claude_desktop",
+   "read_as": "abstract or partial excerpt"
+  },
+  {
+   "id": "R04",
+   "title": "Tattoo-induced immunologic reaction to red inks",
+   "authors": "Vieira JVP, Marcelino JLA, et al.",
+   "year": 2024,
+   "journal": "Asia Pacific Allergy",
+   "doi": "10.5415/apallergy.0000000000000165",
+   "study_design": "case report, n=1",
+   "url": "https://consensus.app/papers/details/w:12c491e8-ac50-455d-81e0-fb8a4879763c/?utm_source=claude_desktop",
+   "read_as": "abstract or partial excerpt"
+  },
+  {
+   "id": "R05",
+   "title": "Hypersensitivity to permanent tattoos: literature summary and comprehensive review of patch tested tattoo patients 1997-2022",
+   "authors": "Schubert S, Kluger N, Schreiver I",
+   "year": 2023,
+   "journal": "Contact Dermatitis",
+   "doi": "10.1111/cod.14291",
+   "study_design": "literature review",
+   "url": "https://consensus.app/papers/details/w:a393dcda-68b2-42bb-be63-bd15b7ed1b51/?utm_source=claude_desktop",
+   "read_as": "full text"
+  },
+  {
+   "id": "R06",
+   "title": "Investigation of adverse reactions in tattooed skin through histological and chemical analysis",
+   "authors": "Kurz B, Schreiver I, et al.",
+   "year": 2023,
+   "journal": "Dermatology",
+   "doi": "10.1159/000530949",
+   "study_design": "case series, n=10",
+   "url": "https://consensus.app/papers/details/w:25ec4c46-e23b-441a-8ee2-7e9a6de6da42/?utm_source=claude_desktop",
+   "read_as": "full text"
+  },
+  {
+   "id": "R07",
+   "title": "Photostability and breakdown products of pigments currently used in tattoo inks",
+   "authors": "Hauri U, Hohl C",
+   "year": 2015,
+   "journal": "Current Problems in Dermatology",
+   "doi": "10.1159/000369225",
+   "study_design": "review of in vitro and animal studies",
+   "url": "https://consensus.app/papers/details/w:6d550c04-8b11-4253-a896-ccb3f063e2ac/?utm_source=claude_desktop",
+   "read_as": "full text"
+  },
+  {
+   "id": "R08",
+   "title": "Current knowledge of the degradation products of tattoo pigments by sunlight, laser irradiation and metabolism: a systematic review",
+   "authors": "Fraser TR, Ross K, et al.",
+   "year": 2021,
+   "journal": "J Exposure Science & Environmental Epidemiology",
+   "doi": "10.1038/s41370-021-00364-y",
+   "study_design": "systematic review",
+   "url": "https://consensus.app/papers/details/w:58499773-f2b0-4896-97ab-cf1b05db4a16/?utm_source=claude_desktop",
+   "read_as": "abstract or partial excerpt"
+  },
+  {
+   "id": "R09",
+   "title": "Tattooing of skin results in transportation and light-induced decomposition of tattoo pigments: a first quantification in vivo using a mouse model",
+   "authors": "Engel E, Vasold R, et al.",
+   "year": 2009,
+   "journal": "Experimental Dermatology",
+   "doi": "10.1111/j.1600-0625.2009.00925.x",
+   "study_design": "animal experiment",
+   "url": "https://consensus.app/papers/details/w:c8d4d6b3-906c-4dc5-8898-40ad8c96d4cc/?utm_source=claude_desktop",
+   "read_as": "abstract or partial excerpt"
+  },
+  {
+   "id": "R10",
+   "title": "Tattoo pigment in situ as a determinant of laser treatment response",
+   "authors": "Dobrowolska S, Wojtyła-Buciora P, et al.",
+   "year": 2026,
+   "journal": "Journal of Clinical Medicine",
+   "doi": "10.3390/jcm15197593",
+   "study_design": "systematic review",
+   "url": "https://consensus.app/papers/details/w:742949cc-1b15-4cf5-bf6f-64b91b580edb/?utm_source=claude_desktop",
+   "read_as": "abstract or partial excerpt"
+  },
+  {
+   "id": "R11",
+   "title": "Accelerated aging modulates the toxicological properties of the diazo tattoo pigment PO13",
+   "authors": "Aubry L, Vitipon M, et al.",
+   "year": 2025,
+   "journal": "Scientific Reports",
+   "doi": "10.1038/s41598-024-83713-9",
+   "study_design": "in vitro",
+   "url": "https://consensus.app/papers/details/w:973168c3-1aa3-4543-88d5-1b303e7c8368/?utm_source=claude_desktop",
+   "read_as": "full text"
+  },
+  {
+   "id": "R12",
+   "title": "Tattoo inks contain polycyclic aromatic hydrocarbons that additionally generate deleterious singlet oxygen",
+   "authors": "Regensburger J, Lehner K, et al.",
+   "year": 2010,
+   "journal": "Experimental Dermatology",
+   "doi": "10.1111/j.1600-0625.2010.01068.x",
+   "study_design": "in vitro, 19 inks",
+   "url": "https://consensus.app/papers/details/w:97bc8e51-2952-4957-8f2e-fee8b9a43856/?utm_source=claude_desktop",
+   "read_as": "abstract or partial excerpt"
+  },
+  {
+   "id": "R13",
+   "title": "Black tattoos entail substantial uptake of genotoxic polycyclic aromatic hydrocarbons (PAH) in human skin and regional lymph nodes",
+   "authors": "Lehner K, Santarelli F, et al.",
+   "year": 2014,
+   "journal": "PLoS ONE",
+   "doi": "10.1371/journal.pone.0092787",
+   "study_design": "human tissue study, 16 specimens",
+   "url": "https://consensus.app/papers/details/w:195731d9-d583-4172-bac6-01068c63e0e9/?utm_source=claude_desktop",
+   "read_as": "abstract or partial excerpt"
+  },
+  {
+   "id": "R14",
+   "title": "Carbon black nanoparticles and other problematic constituents of black ink and their potential to harm tattooed humans",
+   "authors": "Jacobsen NR, Clausen PA",
+   "year": 2015,
+   "journal": "Current Problems in Dermatology",
+   "doi": "10.1159/000369319",
+   "study_design": "review",
+   "url": "https://consensus.app/papers/details/w:84bbccf1-8d1a-4210-ad48-5e44721460e7/?utm_source=claude_desktop",
+   "read_as": "abstract or partial excerpt"
+  },
+  {
+   "id": "R15",
+   "title": "Black tattoo inks induce reactive oxygen species production correlating with aggregation of pigment nanoparticles and product brand but not with the PAH content",
+   "authors": "Høgsberg T, Jacobsen NR, et al.",
+   "year": 2013,
+   "journal": "Experimental Dermatology",
+   "doi": "10.1111/exd.12178",
+   "study_design": "in vitro, 56 inks",
+   "url": "https://consensus.app/papers/details/w:67eb99d2-64ba-4db0-ac59-3b4680e2e75b/?utm_source=claude_desktop",
+   "read_as": "abstract or partial excerpt"
+  },
+  {
+   "id": "R16",
+   "title": "Analytical survey of tattoo inks: a chemical and legal perspective with focus on sensitizing substances",
+   "authors": "Wang X, Josefsson L, et al.",
+   "year": 2021,
+   "journal": "Contact Dermatitis",
+   "doi": "10.1111/cod.13913",
+   "study_design": "cross-sectional, 73 inks",
+   "url": "https://consensus.app/papers/details/w:61253274-798b-4498-9cb8-1957cc09ce49/?utm_source=claude_desktop",
+   "read_as": "full text"
+  },
+  {
+   "id": "R17",
+   "title": "Distribution of nickel and chromium containing particles from tattoo needle wear in humans and its possible impact on allergic reactions",
+   "authors": "Schreiver I, Hesse B, et al.",
+   "year": 2019,
+   "journal": "Particle and Fibre Toxicology",
+   "doi": "10.1186/s12989-019-0317-1",
+   "study_design": "human tissue and pig skin study",
+   "url": "https://consensus.app/papers/details/w:bef3cd97-b08e-4e26-912b-b90fe5d52381/?utm_source=claude_desktop",
+   "read_as": "full text"
+  },
+  {
+   "id": "R18",
+   "title": "Skin-toned tattoo ink: ink darkening and removal when treated with a 755 nm picosecond laser",
+   "authors": "Menozzi C, Smarrito S",
+   "year": 2024,
+   "journal": "Aesthetic Medicine",
+   "doi": "10.57662/am.v10i1.15779",
+   "study_design": "bench study plus one case",
+   "url": "https://consensus.app/papers/details/w:8dc93fae-6508-4f62-88dd-ec370852d0d1/?utm_source=claude_desktop",
+   "read_as": "abstract or partial excerpt"
+  },
+  {
+   "id": "R19",
+   "title": "Treatment of cosmetic tattoos: a review and case analysis",
+   "authors": "McIlwee BE, Alster TS",
+   "year": 2018,
+   "journal": "Dermatologic Surgery",
+   "doi": "10.1097/dss.0000000000001572",
+   "study_design": "review and case reports",
+   "url": "https://consensus.app/papers/details/w:5be676bf-7cfc-4881-926a-059e9db4eb05/?utm_source=claude_desktop",
+   "read_as": "abstract or partial excerpt"
+  },
+  {
+   "id": "R20",
+   "title": "Challenges in laser tattoo removal: the impact of titanium dioxide on photodegradation of yellow inks",
+   "authors": "Aljubran BA, Ross K, et al.",
+   "year": 2025,
+   "journal": "Archives of Toxicology",
+   "doi": "10.1007/s00204-025-03989-2",
+   "study_design": "bench experiment",
+   "url": "https://consensus.app/papers/details/w:ab0a3c96-5c67-4eda-b262-895286becf66/?utm_source=claude_desktop",
+   "read_as": "full text"
+  },
+  {
+   "id": "R21",
+   "title": "On the mechanism of painful burn sensation in tattoos on MRI: magnetic substances in permanent makeup inks identified",
+   "authors": "Serup J, Alsing KK, et al.",
+   "year": 2023,
+   "journal": "Skin Research and Technology",
+   "doi": "10.1111/srt.13281",
+   "study_design": "bench study, 20 inks",
+   "url": "https://consensus.app/papers/details/w:2b462c5f-3447-4ada-b8c1-38bb166d3c3a/?utm_source=claude_desktop",
+   "read_as": "full text"
+  },
+  {
+   "id": "R22",
+   "title": "Tattoo complications and magnetic resonance imaging: a comprehensive review of the literature",
+   "authors": "Alsing KK, Johannesen HH, et al.",
+   "year": 2020,
+   "journal": "Acta Radiologica",
+   "doi": "10.1177/0284185120910427",
+   "study_design": "literature review, 17 cases",
+   "url": "https://consensus.app/papers/details/w:78530ac5-3c7b-45c2-9906-e00efb81dd7e/?utm_source=claude_desktop",
+   "read_as": "full text"
+  },
+  {
+   "id": "R23",
+   "title": "Papulo-nodular reactions in black tattoos as markers of sarcoidosis: study of 92 tattoo reactions from a hospital material",
+   "authors": "Sepehri M, Hutton Carlsen K, Serup J",
+   "year": 2016,
+   "journal": "Dermatology",
+   "doi": "10.1159/000453315",
+   "study_design": "clinic series, 406 patients",
+   "url": "https://consensus.app/papers/details/w:51bdc84d-586e-40ff-ad66-09af99b649f3/?utm_source=claude_desktop",
+   "read_as": "abstract or partial excerpt"
+  },
+  {
+   "id": "R24",
+   "title": "Tattoo exposure and immune-mediated disease: clinical patterns, latency, and mechanisms: a systematic review",
+   "authors": "Guilarte G, Park H, et al.",
+   "year": 2026,
+   "journal": "Dermatologic Therapy",
+   "doi": "10.1155/dth/3312606",
+   "study_design": "systematic review, 101 studies",
+   "url": "https://consensus.app/papers/details/w:82f7664b-ea8b-4925-8239-790dda102c33/?utm_source=claude_desktop",
+   "read_as": "abstract or partial excerpt"
+  },
+  {
+   "id": "R25",
+   "title": "Synchrotron-based XRF mapping and FTIR microscopy enable to look into the fate and effects of tattoo pigments in human skin",
+   "authors": "Schreiver I, Hesse B, et al.",
+   "year": 2017,
+   "journal": "Scientific Reports",
+   "doi": "10.1038/s41598-017-11721-z",
+   "study_design": "human tissue study",
+   "url": "https://consensus.app/papers/details/w:6c2f9983-a2c4-42e1-a009-75ac65723631/?utm_source=claude_desktop",
+   "read_as": "full text"
+  },
+  {
+   "id": "R26",
+   "title": "Tattoo pigment biokinetics in vivo in a 28-day porcine model",
+   "authors": "Cambiaso-Daniel J, Luze H, et al.",
+   "year": 2024,
+   "journal": "Dermatology",
+   "doi": "10.1159/000536126",
+   "study_design": "animal experiment, n=4",
+   "url": "https://consensus.app/papers/details/w:010bfadf-36e4-4067-9a63-586e93df34b5/?utm_source=claude_desktop",
+   "read_as": "abstract or partial excerpt"
+  },
+  {
+   "id": "R27",
+   "title": "Tattoo ink induces inflammation in the draining lymph node and alters the immune response to vaccination",
+   "authors": "Capucetti A, Falivene J, et al.",
+   "year": 2025,
+   "journal": "PNAS",
+   "doi": "10.1073/pnas.2510392122",
+   "study_design": "animal experiment",
+   "url": "https://consensus.app/papers/details/w:b6132eaf-9cb6-4e2d-aaa0-06c679d9caba/?utm_source=claude_desktop",
+   "read_as": "abstract or partial excerpt"
+  },
+  {
+   "id": "R28",
+   "title": "Quantification of preservatives in tattoo and permanent make-up inks in the frame of the new requirements under the REACH Regulation",
+   "authors": "Famele M, Lavalle R, et al.",
+   "year": 2022,
+   "journal": "Contact Dermatitis",
+   "doi": "10.1111/cod.14105",
+   "study_design": "analytical survey, 138 inks",
+   "url": "https://consensus.app/papers/details/w:4653e012-c968-4131-b8f7-94976eb86d91/?utm_source=claude_desktop",
+   "read_as": "abstract or partial excerpt"
+  },
+  {
+   "id": "R29",
+   "title": "Formaldehyde release from predispersed tattoo inks: analysis using the chromotropic acid method",
+   "authors": "Liou YL, Voller LM, et al.",
+   "year": 2020,
+   "journal": "Dermatitis",
+   "doi": "10.1097/der.0000000000000663",
+   "study_design": "cross-sectional, 127 US inks",
+   "url": "https://consensus.app/papers/details/w:26e1c5cd-eea6-4380-9611-7b6e3b98fcb6/?utm_source=claude_desktop",
+   "read_as": "abstract or partial excerpt"
+  },
+  {
+   "id": "R30",
+   "title": "Retrospective analysis of microbial contamination in tattoo and permanent makeup inks",
+   "authors": "Daddy Gaoh S, Yoon S, et al.",
+   "year": 2026,
+   "journal": "Scientific Reports",
+   "doi": "10.1038/s41598-026-65785-x",
+   "study_design": "cross-sectional, 259 unopened US inks",
+   "url": "https://consensus.app/papers/details/w:cdf5da1f-108a-4ca0-bea1-5a6a7e9a5287/?utm_source=claude_desktop",
+   "read_as": "abstract or partial excerpt"
+  },
+  {
+   "id": "R31",
+   "title": "The risk of bacterial infection after tattooing",
+   "authors": "Dieckmann R, Boone I, et al.",
+   "year": 2016,
+   "journal": "Deutsches Ärzteblatt International",
+   "doi": "10.3238/arztebl.2016.0665",
+   "study_design": "systematic review, 67 cases",
+   "url": "https://consensus.app/papers/details/w:b1baa2c9-05b5-48aa-aa35-b4780afb5473/?utm_source=claude_desktop",
+   "read_as": "abstract or partial excerpt"
+  },
+  {
+   "id": "R32",
+   "title": "Tattoos as a risk factor for malignant lymphoma: a population-based case-control study",
+   "authors": "Nielsen C, Jerkeman M, Jöud A",
+   "year": 2024,
+   "journal": "EClinicalMedicine",
+   "doi": "10.1016/j.eclinm.2024.102649",
+   "study_design": "case-control, n=11,905",
+   "url": "https://consensus.app/papers/details/w:269a446f-69d1-427f-9fe5-13bc375a9e6b/?utm_source=claude_desktop",
+   "read_as": "abstract or partial excerpt"
+  },
+  {
+   "id": "R33",
+   "title": "Tattoo ink exposure is associated with lymphoma and skin cancers: a Danish study of twins",
+   "authors": "Clemmensen SB, Mengel-From J, et al.",
+   "year": 2025,
+   "journal": "BMC Public Health",
+   "doi": "10.1186/s12889-025-21413-3",
+   "study_design": "twin cohort and case-control, n=2,683",
+   "url": "https://consensus.app/papers/details/w:970b0d1b-64c6-4791-b453-db8d55d26e71/?utm_source=claude_desktop",
+   "read_as": "abstract or partial excerpt"
+  },
+  {
+   "id": "R34",
+   "title": "Is tattooing associated with an increased risk of cancer? A systematic review and meta-analysis",
+   "authors": "Tudella GCN, Defante MLR, et al.",
+   "year": 2026,
+   "journal": "Clinical & Translational Oncology",
+   "doi": "10.1007/s12094-026-04388-4",
+   "study_design": "meta-analysis, 7 studies",
+   "url": "https://consensus.app/papers/details/w:4e656e4e-6c03-4f04-8ad2-7588ad88d867/?utm_source=claude_desktop",
+   "read_as": "abstract or partial excerpt"
+  },
+  {
+   "id": "R35",
+   "title": "Investigating the potential association between tattoos and lymphoma: an exploratory systematic review and meta-analysis",
+   "authors": "McConnell T, Xu J, et al.",
+   "year": 2025,
+   "journal": "EClinicalMedicine",
+   "doi": "10.1016/j.eclinm.2025.103563",
+   "study_design": "meta-analysis, 3 studies",
+   "url": "https://consensus.app/papers/details/w:e0196201-dfc8-4c02-b17e-607fed1f78ed/?utm_source=claude_desktop",
+   "read_as": "abstract or partial excerpt"
+  },
+  {
+   "id": "R36",
+   "title": "What's in My Ink: an analysis of commercial tattoo ink on the US market",
+   "authors": "Moseman K, Ahmed AE, et al.",
+   "year": 2024,
+   "journal": "Analytical Chemistry",
+   "doi": "10.1021/acs.analchem.3c05687",
+   "study_design": "analytical survey, 54 US inks",
+   "url": "https://consensus.app/papers/details/w:13cb04d2-8dd5-44ee-91dd-02c165ef8f69/?utm_source=claude_desktop",
+   "read_as": "full text"
+  },
+  {
+   "id": "R37",
+   "title": "Tattoo Pigments are Cleaved by Laser Light‐The Chemical Analysis In Vitro Provide Evidence for Hazardous Compounds¶",
+   "authors": "Rudolf Vasold, Natascha Naarmann, et al.",
+   "year": 2004,
+   "journal": "Photochemistry and Photobiology",
+   "doi": "10.1111/j.1751-1097.2004.tb00069.x",
+   "study_design": "in vitro laser study",
+   "url": "https://consensus.app/papers/vasold-naarmann-tattoo-pigments-are-cleaved-by-laser-light‐the/w:da80cd4f-711c-4147-9327-b52afcea5595/",
+   "read_as": "abstract or partial excerpt"
+  },
+  {
+   "id": "R38",
+   "title": "Photochemical cleavage of a tattoo pigment by UVB radiation or natural sunlight",
+   "authors": "Eva Engel, Andrea Spannberger, et al.",
+   "year": 2007,
+   "journal": "JDDG Journal der Deutschen Dermatologischen Gesellschaft",
+   "doi": "10.1111/j.1610-0387.2007.06333.x",
+   "study_design": "in vitro UVB and sunlight study",
+   "url": "https://consensus.app/papers/engel-spannberger-photochemical-cleavage-of-a-tattoo-pigment-by-uvb/w:22862c8d-5fc2-47fd-8b8c-630feda72646/",
+   "read_as": "abstract or partial excerpt"
+  },
+  {
+   "id": "R39",
+   "title": "Formation of highly toxic hydrogen cyanide upon ruby laser irradiation of the tattoo pigment phthalocyanine blue",
+   "authors": "Ines Schreiver, Christoph Hutzler, et al.",
+   "year": 2015,
+   "journal": "Scientific Reports",
+   "doi": "10.1038/srep12915",
+   "study_design": "in vitro ruby laser study",
+   "url": "https://consensus.app/papers/schreiver-hutzler-formation-of-highly-toxic-hydrogen-cyanide-upon/w:66d63a6e-6ce9-448e-8a39-3db9d39281fa/",
+   "read_as": "abstract or partial excerpt"
+  },
+  {
+   "id": "R40",
+   "title": "Tattoo pigment agglomerates measured in commercial ink stock products by computerised light microscopy",
+   "authors": "Katrina Hutton Carlsen, Georg Larsen, et al.",
+   "year": 2019,
+   "journal": "Skin Research and Technology",
+   "doi": "10.1111/srt.12799",
+   "study_design": "ink and skin particle study",
+   "url": "https://consensus.app/papers/carlsen-larsen-tattoo-pigment-agglomerates-measured-in-commercial/w:0901c562-141b-4eec-a581-64fddf325478/",
+   "read_as": "abstract or partial excerpt"
+  },
+  {
+   "id": "R41",
+   "title": "Cosmetic Tattoo Ink Darkening: A Complication of Q-Switched and Pulsed-Laser Treatment",
+   "authors": "R. Rox Anderson, R G Geronemus, et al.",
+   "year": 1993,
+   "journal": "Archives of Dermatology",
+   "doi": "10.1001/archderm.1993.01680290082012",
+   "study_design": "clinical report",
+   "url": "https://consensus.app/papers/anderson-geronemus-cosmetic-tattoo-ink-darkening-a-complication-of/w:72c56f19-cfcb-41f0-a44f-e50b29aaf3a6/",
+   "read_as": "abstract or partial excerpt"
+  },
+  {
+   "id": "R42",
+   "title": "Photodecomposition of Pigment Yellow 74, a Pigment Used in Tattoo Inks¶",
+   "authors": "Yanyan Cui, Andrew P. Spann, et al.",
+   "year": 2004,
+   "journal": "Photochemistry and Photobiology",
+   "doi": "10.1111/j.1751-1097.2004.tb00068.x",
+   "study_design": "in vitro photolysis study",
+   "url": "https://consensus.app/papers/cui-spann-photodecomposition-of-pigment-yellow-74-a-pigment/w:d3533b43-6543-4072-8881-8a3e3fb8d0af/",
+   "read_as": "abstract or partial excerpt"
+  },
+  {
+   "id": "R43",
+   "title": "TITLE PAGE Metabolism of Pigment Yellow 74 by Rat and Human Microsomal Proteins",
+   "authors": "Yanyan Cui, Mona I. Churchwell, et al.",
+   "year": 2005,
+   "journal": "Drug Metabolism and Disposition",
+   "doi": "10.1124/dmd.104.003285",
+   "study_design": "in vitro metabolism study",
+   "url": "https://consensus.app/papers/cui-churchwell-title-page-metabolism-of-pigment-yellow-74-by-rat/w:d6e6c46e-0370-499b-aa3c-40e9ab24b0c1/",
+   "read_as": "abstract or partial excerpt"
+  },
+  {
+   "id": "R44",
+   "title": "Propylene Glycol in Contact Dermatitis A Systematic Review",
+   "authors": "Maria A. McGowan, Andrew J. Scheman, et al.",
+   "year": 2018,
+   "journal": "Dermatitis",
+   "doi": "10.1097/der.0000000000000307",
+   "study_design": "systematic review",
+   "url": "https://consensus.app/papers/mcgowan-scheman-propylene-glycol-in-contact-dermatitis-a/w:5f0822ad-85f1-41af-9a8b-ff0161c595df/",
+   "read_as": "abstract or partial excerpt"
+  },
+  {
+   "id": "R45",
+   "title": "Analysis of blue and green REACH compliant tattoo inks",
+   "authors": "Kelli Moseman, Sasha Noble, et al.",
+   "year": 2024,
+   "journal": "The Analyst",
+   "doi": "10.1039/d4an00793j",
+   "study_design": "analytical survey, 10 EU-market inks",
+   "url": "https://consensus.app/papers/moseman-noble-analysis-of-blue-and-green-reach-compliant-tattoo/w:eeb6c59f-77cb-417f-8f68-1a2cb8bc817b/",
+   "read_as": "abstract or partial excerpt"
+  },
+  {
+   "id": "R46",
+   "title": "Lessons learned in a decade: Medical‐toxicological view of tattooing",
+   "authors": "Michael Giulbudagian, Beatrice Battisini, et al.",
+   "year": 2024,
+   "journal": "Journal of the European Academy of Dermatology and Venereology",
+   "doi": "10.1111/jdv.20072",
+   "study_design": "expert review",
+   "url": "https://consensus.app/papers/giulbudagian-battisini-lessons-learned-in-a-decade-medical‐toxicological/w:2f67d8bc-cb86-4df1-897e-f34a3f7174a0/",
+   "read_as": "abstract or partial excerpt"
+  }
+ ]
+}

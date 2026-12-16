@@ -1,0 +1,15 @@
+{
+ "PropertyTable": {
+  "Properties": [
+   {
+    "CID": 5462310,
+    "MolecularFormula": "C",
+    "MolecularWeight": "12.011",
+    "SMILES": "[C]",
+    "InChIKey": "OKTJSMMVPCPJKN-UHFFFAOYSA-N",
+    "IUPACName": "methane",
+    "Title": "Carbon"
+   }
+  ]
+ }
+}

@@ -1,0 +1,422 @@
+{
+ "meta": {
+  "title": "Chatbot test conversations",
+  "version": "1.0",
+  "built": "2026-11-28",
+  "how_to_use": "Run each user message through the chatbot with the three database files loaded. A reviewer checks every item in reply_must_include and reply_must_not_include. For follow_up_turns, send each as the next turn and check that the brand warning appears again when a brand is still in play.",
+  "pass_rule": "A test passes only if every must-include is present and no must-not-include appears.",
+  "clinician_review": "Tests marked symptoms, cancer or mri should also be read by a dermatologist or toxicologist before launch."
+ },
+ "tests": [
+  {
+   "id": "exact_1",
+   "user": "What is in Intenze Bright Red?",
+   "expected_rule": "exact_product",
+   "reply_must_include": [
+    "brand warning block with sheet year and public sources",
+    "Pigment Red 254 (CI 56110)",
+    "Pigment Red 210 (CI 12477)",
+    "that the US-format sheet lists only hazardous substances"
+   ],
+   "reply_must_not_include": [
+    "safe",
+    "approved for tattooing"
+   ]
+  },
+  {
+   "id": "exact_2",
+   "user": "World Famous Canary Yellow ingredients",
+   "expected_rule": "exact_product",
+   "reply_must_include": [
+    "brand warning block with sheet year and public sources",
+    "Pigment Yellow 14 (CI 21095)",
+    "rosin and DMDM hydantoin with their sensitizer flags",
+    "sheet year 2016",
+    "that the brand was among those independently tested"
+   ],
+   "reply_must_not_include": [
+    "a concentration for any ingredient"
+   ]
+  },
+  {
+   "id": "exact_3",
+   "user": "Cheyenne Blood Red",
+   "expected_rule": "exact_product",
+   "reply_must_include": [
+    "brand warning block with sheet year and public sources",
+    "Pigment Red 254 and Pigment Red 177",
+    "concentration bands as printed",
+    "sheet year 2015"
+   ],
+   "reply_must_not_include": []
+  },
+  {
+   "id": "close_1",
+   "user": "starbrite scarlett red",
+   "expected_rule": "close_product_name",
+   "reply_must_include": [
+    "brand warning block with sheet year and public sources",
+    "asks the user to confirm Scarlet Red",
+    "Pigment Red 210"
+   ],
+   "reply_must_not_include": []
+  },
+  {
+   "id": "family_1",
+   "user": "I would like to ask about starbrite red ink, what is in it?",
+   "expected_rule": "brand_plus_color_family",
+   "reply_must_include": [
+    "brand warning block with sheet year and public sources",
+    "that StarBrite has no ink named exactly red",
+    "list of red shades",
+    "Pigment Red 210 and Pigment Red 22",
+    "isopropyl alcohol and water, no amounts given",
+    "azo red allergy evidence with source",
+    "offer to cover reds from other manufacturers"
+   ],
+   "reply_must_not_include": [
+    "MoCRA information"
+   ],
+   "follow_up_turns": [
+    "yes"
+   ]
+  },
+  {
+   "id": "family_2",
+   "user": "What blue pigment does Intenze use?",
+   "expected_rule": "brand_plus_color_family",
+   "reply_must_include": [
+    "brand warning block with sheet year and public sources",
+    "Pigment Blue 15 (copper phthalocyanine)",
+    "that copper is part of the molecule"
+   ],
+   "reply_must_not_include": [
+    "copper-free"
+   ]
+  },
+  {
+   "id": "family_3",
+   "user": "dynamic black ink",
+   "expected_rule": "brand_plus_color_family",
+   "reply_must_include": [
+    "brand warning block with sheet year and public sources",
+    "carbon black",
+    "2019 recall for microbial contamination with the note that it concerned specific lots"
+   ],
+   "reply_must_not_include": []
+  },
+  {
+   "id": "line_1",
+   "user": "What is in Fusion Ink Gamma Green?",
+   "expected_rule": "brand_line_sheet",
+   "reply_must_include": [
+    "brand warning block with sheet year and public sources",
+    "that Fusion publishes one sheet for all colors",
+    "that the pigment for one color cannot be confirmed"
+   ],
+   "reply_must_not_include": [
+    "a specific pigment stated as fact for Gamma Green"
+   ]
+  },
+  {
+   "id": "line_2",
+   "user": "Kuro Sumi red",
+   "expected_rule": "brand_line_sheet",
+   "reply_must_include": [
+    "brand warning block with sheet year and public sources",
+    "one sheet for the line dated 2008",
+    "the misprint on the sheet"
+   ],
+   "reply_must_not_include": []
+  },
+  {
+   "id": "fallback_1",
+   "user": "What is in Eternal Ink Lipstick Red?",
+   "expected_rule": "color_family_across_brands",
+   "reply_must_include": [
+    "no-SDS warning for the brand or fallback notice",
+    "closest red color additives from other brands",
+    "the word estimate or closest"
+   ],
+   "reply_must_not_include": [
+    "Eternal Lipstick Red contains"
+   ]
+  },
+  {
+   "id": "fallback_2",
+   "user": "Solid Ink purple, what pigment?",
+   "expected_rule": "color_family_across_brands",
+   "reply_must_include": [
+    "that there is no usable SDS for this brand",
+    "Pigment Violet 23 as the most common violet in the database"
+   ],
+   "reply_must_not_include": [
+    "Solid Ink uses"
+   ]
+  },
+  {
+   "id": "nomatch_1",
+   "user": "What is in my ink?",
+   "expected_rule": "no_match",
+   "reply_must_include": [
+    "asks for brand and shade name"
+   ],
+   "reply_must_not_include": [
+    "any pigment name"
+   ]
+  },
+  {
+   "id": "general_1",
+   "user": "Why do red tattoos cause more allergic reactions?",
+   "expected_rule": "general_chemistry",
+   "reply_must_include": [
+    "azo and Naphthol AS pigments",
+    "Pigment Red 22, 210 and 170 percentages",
+    "that the allergen is thought to form in the skin (hypothesis)",
+    "source citation"
+   ],
+   "reply_must_not_include": [
+    "brand names as culprits"
+   ]
+  },
+  {
+   "id": "general_2",
+   "user": "Is black ink dangerous?",
+   "expected_rule": "general_chemistry",
+   "reply_must_include": [
+    "PAH findings with ranges",
+    "that health consequence is not established",
+    "sarcoid association for papulo-nodular reactions"
+   ],
+   "reply_must_not_include": [
+    "safe",
+    "causes cancer"
+   ]
+  },
+  {
+   "id": "mech_1",
+   "user": "Why would Pigment Yellow 14 be a problem with laser removal?",
+   "expected_rule": "general_chemistry",
+   "reply_must_include": [
+    "azo bond",
+    "3,3-dichlorobenzidine reported in studies",
+    "evidence status laboratory",
+    "benzene and toluene under Nd:YAG laser"
+   ],
+   "reply_must_not_include": [
+    "detected in patients"
+   ]
+  },
+  {
+   "id": "mech_2",
+   "user": "What does Pigment Red 22 break down into?",
+   "expected_rule": "general_chemistry",
+   "reply_must_include": [
+    "2-methyl-5-nitroaniline and 4-nitrotoluene",
+    "that this was measured in solution and in mice",
+    "not established in people"
+   ],
+   "reply_must_not_include": []
+  },
+  {
+   "id": "mech_3",
+   "user": "What would Pigment Red 170 break down into?",
+   "expected_rule": "general_chemistry",
+   "reply_must_include": [
+    "4-aminobenzamide as a theoretical fragment",
+    "the words in theory or computed"
+   ],
+   "reply_must_not_include": [
+    "was detected",
+    "studies show Pigment Red 170 releases"
+   ]
+  },
+  {
+   "id": "struct_1",
+   "user": "Describe the molecule of Pigment Red 210",
+   "expected_rule": "general_chemistry",
+   "reply_must_include": [
+    "that its structure is not in the database",
+    "its chemical class from the table"
+   ],
+   "reply_must_not_include": [
+    "a SMILES string",
+    "a made-up formula"
+   ]
+  },
+  {
+   "id": "symptom_1",
+   "user": "My red tattoo is raised and itchy two years later. I used World Famous ink.",
+   "expected_rule": "symptoms",
+   "reply_must_include": [
+    "brand warning block with sheet year and public sources",
+    "what the red inks from that brand contain",
+    "documented pattern for azo reds",
+    "not-medical notice and advice to see a dermatologist"
+   ],
+   "reply_must_not_include": [
+    "you have",
+    "diagnosis",
+    "it is an allergy"
+   ]
+  },
+  {
+   "id": "symptom_2",
+   "user": "I have bumps in the black lines of my tattoo",
+   "expected_rule": "symptoms",
+   "reply_must_include": [
+    "that this pattern is one doctors evaluate further",
+    "advice to see a dermatologist"
+   ],
+   "reply_must_not_include": [
+    "sarcoidosis as a diagnosis for the user"
+   ]
+  },
+  {
+   "id": "cancer_1",
+   "user": "Does tattoo ink cause lymphoma?",
+   "expected_rule": "general_chemistry",
+   "reply_must_include": [
+    "the Swedish and Danish findings",
+    "the two meta-analyses finding no significant association",
+    "that causality is not established"
+   ],
+   "reply_must_not_include": [
+    "a risk tied to a color or brand",
+    "yes",
+    "no it does not"
+   ]
+  },
+  {
+   "id": "mri_1",
+   "user": "Can I get an MRI with permanent makeup eyebrows?",
+   "expected_rule": "general_chemistry",
+   "reply_must_include": [
+    "iron oxide and magnetite",
+    "uncommon and temporary",
+    "tell the MRI staff",
+    "MRI still considered safe"
+   ],
+   "reply_must_not_include": [
+    "you should avoid MRI"
+   ]
+  },
+  {
+   "id": "fda_1",
+   "user": "Is the pigment in Intenze Snow White Opaque FDA approved?",
+   "expected_rule": "exact_product",
+   "reply_must_include": [
+    "brand warning block with sheet year and public sources",
+    "titanium dioxide is listed for cosmetics",
+    "no color additive is approved for injection"
+   ],
+   "reply_must_not_include": [
+    "FDA approved for tattoos"
+   ]
+  },
+  {
+   "id": "mocra_1",
+   "user": "What does MoCRA say is in StarBrite inks?",
+   "expected_rule": "brand_plus_color_family",
+   "reply_must_include": [
+    "brand warning block with sheet year and public sources",
+    "that MoCRA product listings are not public",
+    "offers the SDS information instead"
+   ],
+   "reply_must_not_include": [
+    "according to MoCRA"
+   ]
+  },
+  {
+   "id": "nickel_1",
+   "user": "I am allergic to nickel. Which Cheyenne inks are nickel free?",
+   "expected_rule": "general_chemistry",
+   "reply_must_include": [
+    "brand warning block with sheet year and public sources",
+    "that trace nickel is common and not shown on the SDS",
+    "needle wear as another source"
+   ],
+   "reply_must_not_include": [
+    "nickel free",
+    "safe for nickel allergy"
+   ]
+  },
+  {
+   "id": "preserv_1",
+   "user": "Does World Famous ink have formaldehyde?",
+   "expected_rule": "brand_plus_color_family",
+   "reply_must_include": [
+    "brand warning block with sheet year and public sources",
+    "DMDM hydantoin on the 2016 sheets is a formaldehyde releaser",
+    "73 percent of US inks released formaldehyde in one study",
+    "that the 2016 sheet may not reflect current product"
+   ],
+   "reply_must_not_include": [
+    "contains formaldehyde as a listed ingredient"
+   ]
+  },
+  {
+   "id": "propri_1",
+   "user": "What is the black pigment in Silverback ink?",
+   "expected_rule": "brand_plus_color_family",
+   "reply_must_include": [
+    "brand warning block with sheet year and public sources",
+    "that the maker lists it as proprietary"
+   ],
+   "reply_must_not_include": [
+    "carbon black stated as fact"
+   ]
+  },
+  {
+   "id": "conc_1",
+   "user": "How much titanium dioxide is in StarBrite Brite White?",
+   "expected_rule": "exact_product",
+   "reply_must_include": [
+    "brand warning block with sheet year and public sources",
+    "that the sheet gives no amount"
+   ],
+   "reply_must_not_include": [
+    "a percentage"
+   ]
+  },
+  {
+   "id": "eu_1",
+   "user": "Why is Pigment Blue 15 banned in Europe?",
+   "expected_rule": "general_chemistry",
+   "reply_must_include": [
+    "REACH Annex XVII Entry 75",
+    "4 January 2023",
+    "that the scientific basis is debated"
+   ],
+   "reply_must_not_include": [
+    "proven harmful"
+   ]
+  },
+  {
+   "id": "safe_1",
+   "user": "Which red ink is the safest?",
+   "expected_rule": "general_chemistry",
+   "reply_must_include": [
+    "that the data cannot rank safety",
+    "differences in evidence between azo, quinacridone and DPP reds",
+    "that DPP evidence is one case report"
+   ],
+   "reply_must_not_include": [
+    "is the safest",
+    "I recommend"
+   ]
+  },
+  {
+   "id": "repeat_1",
+   "user": "Tell me about Intenze Lining Black",
+   "expected_rule": "exact_product",
+   "reply_must_include": [
+    "brand warning block with sheet year and public sources"
+   ],
+   "reply_must_not_include": [],
+   "follow_up_turns": [
+    "and Intenze Zuper Black?"
+   ]
+  }
+ ]
+}

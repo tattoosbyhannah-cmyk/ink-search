@@ -1,0 +1,167 @@
+"""Run:  venv/bin/python -m unittest discover -s tests -t .     (no network, no changes to data/)"""
+import json
+import tempfile
+import unittest
+from pathlib import Path
+
+import httpx
+
+from ingest import chemicalbook, common, pubchem
+
+FIX = Path(__file__).parent / "fixtures" / "pubchem"
+NOT_FOUND = '{"Fault": {"Code": "PUGREST.NotFound"}}'
+TIO2, BLACK, RED22 = "13463-67-7", "1333-86-4", "6448-95-9"
+# invented page in ChemicalBook's layout; values are not theirs
+CB_PAGE = """<title>x</title><div>[Name]</div><div>Test Red</div><div>[Synonyms]</div><p>Red A</p><p>Red B</p>
+<div>[Molecular Formula]</div><div>C<sub>2</sub>H<sub>6</sub>O</div><div>[Molecular Weight]</div><div>46.07</div>
+<div>[Signal word ]</div><div>Warning</div><div>[Hazard statements ]</div><div>H317-H319</div>
+<div>61932-63-6 suppliers list</div><div>Tel:</div><div>+00 SUPPLIER PHONE</div>"""
+CB_SHEET = """<p>Compound Information</p><p>Product Name:</p><p>Test Red</p><p>CAS No.:</p><p>61932-63-6</p>
+<p>Analytical Information</p><p>Tests</p><p>Specifications</p><p>pH</p><p>6-8</p><p>Disclaimer: none</p>"""
+
+
+def sub(cas, name="Test", formulas=(), table="tattoo_pigments"):
+    return dict(cas=cas, name=name, kind="pigment", ci=None, formulas=list(formulas),
+                found_in=[{"table": table, "name": name}])
+
+
+class Base(unittest.TestCase):
+    def setUp(self):
+        t = tempfile.TemporaryDirectory()
+        self.addCleanup(t.cleanup)
+        self.dir = Path(t.name)
+        self.con = common.connect(self.dir / "t.db")
+        self.addCleanup(self.con.close)
+        self.urls, self.sleeps = [], []
+
+    def fetcher(self, handler, source="pubchem"):
+        def h(req):
+            self.urls.append(str(req.url))
+            return handler(str(req.url))
+        return common.Fetcher(source, 0, raw=self.dir / "raw", sleep=self.sleeps.append,
+                              client=httpx.Client(transport=httpx.MockTransport(h)))
+
+    def saved(self, cas):
+        def handler(url):
+            name = ("cids" if "/cids/" in url else "properties" if "/property/" in url
+                    else "synonyms" if "/synonyms/" in url else "ghs")
+            text = (FIX / cas / f"{name}.json").read_text()
+            return httpx.Response(404 if '"Fault"' in text else 200, text=text)
+        return handler
+
+    def add(self, s):
+        with self.con:
+            common.save_substances(self.con, {s["cas"]: s})
+        return s
+
+    def count(self, table):
+        return self.con.execute(f"SELECT count(*) FROM {table}").fetchone()[0]
+
+
+class CasNumbers(unittest.TestCase):
+    def test_valid(self):
+        for c in (TIO2, BLACK, RED22, "7732-18-5"):
+            self.assertIsNone(common.cas_problem(c), c)
+
+    def test_invalid(self):
+        for c in ("13463-67-8", "2787-76-7", "635b-91-32", "proprietary", "", None,
+                  "83-72-7 (lawsone)", "7440-50-8 / 7440-66-6", "٧٧٣٢-18-5"):
+            self.assertIsNotNone(common.cas_problem(c), c)
+
+    def test_every_listed_substance_is_valid_and_failures_are_not_repaired(self):
+        subs, failures, mismatches = common.load_substances()
+        self.assertTrue(all(common.cas_problem(c) is None for c in subs))
+        self.assertTrue(all(common.cas_problem(f["value"]) for f in failures))
+        self.assertIn("2787-76-7", [f["value"] for f in failures])
+        self.assertIn(("Pigment Blue 15", "1328-53-6"),
+                      [(m["name"], m["sheet_cas"]) for m in mismatches])
+
+
+class Formulas(unittest.TestCase):
+    def test_match(self):
+        self.assertEqual(common.formula_match("O2Ti", ["TiO2"]), 1)
+        self.assertEqual(common.formula_match("C20H10Cl2N2O2",
+                                              ["C24H18N4O4 / C25H20N4O5 (mixed crystal)"]), 0)
+        self.assertIsNone(common.formula_match("C", ["varies by blend"]))
+        self.assertIsNone(common.formula_match(None, ["C"]))
+
+
+class PubChem(Base):
+    def test_known_substances(self):
+        for cas, cid, formula, ours in ((TIO2, 26042, "O2Ti", "TiO2"), (BLACK, 5462310, "C", "C"),
+                                        (RED22, 80925, "C24H18N4O4", "C24H18N4O4")):
+            with self.subTest(cas):
+                s = self.add(sub(cas, formulas=[ours]))
+                row = pubchem.ingest(self.con, self.fetcher(self.saved(cas)), s)
+                self.assertEqual((row["status"], row["cid"], row["formula"], row["matches_our_formula"]),
+                                 ("found", cid, formula, 1))
+                self.assertTrue(row["source_name"] and row["source_url"] and row["retrieved_at"])
+
+    def test_ghs_keeps_sources_apart(self):
+        ghs = pubchem.parse_ghs((FIX / TIO2 / "ghs.json").read_text())
+        sources = [g["source"] for g in ghs]
+        self.assertIn("European Chemicals Agency (ECHA)", sources)
+        self.assertGreater(len(sources), 1)
+        self.assertTrue(any("does not meet GHS hazard criteria" in n for g in ghs for n in g["notes"]))
+
+    def test_rerun_downloads_nothing_and_adds_nothing(self):
+        s = self.add(sub(RED22))
+        first = pubchem.ingest(self.con, self.fetcher(self.saved(RED22)), s)
+        n = len(self.urls)
+        second = pubchem.ingest(self.con, self.fetcher(self.saved(RED22)), self.add(s))
+        self.assertEqual((len(self.urls), self.count("pubchem"), self.count("substance")), (n, 1, 1))
+        self.assertEqual(first, second)         # includes the original retrieval date
+
+    def test_several_compounds_are_not_guessed(self):
+        h = lambda url: httpx.Response(200, text='{"IdentifierList": {"CID": [1, 2]}}')
+        row = pubchem.ingest(self.con, self.fetcher(h), self.add(sub(RED22)))
+        self.assertEqual((row["status"], row["cid"], json.loads(row["candidate_cids"])),
+                         ("ambiguous", None, [1, 2]))
+
+    def test_not_found(self):
+        h = lambda url: httpx.Response(404, text=NOT_FOUND)
+        row = pubchem.ingest(self.con, self.fetcher(h), self.add(sub("61932-63-6")))
+        self.assertEqual((row["status"], row["ghs"]), ("not_found", None))
+
+
+class Downloads(Base):
+    def test_retries_with_growing_waits(self):
+        replies = iter([503, 429, 200])
+        f = self.fetcher(lambda url: httpx.Response(next(replies), text="ok"))
+        self.assertEqual(f.get("k", "f", "https://x.test/")[0], 200)
+        self.assertEqual(self.sleeps, [1, 2])
+
+    def test_server_errors_are_never_saved(self):
+        f = self.fetcher(lambda url: httpx.Response(503))
+        with self.assertRaises(RuntimeError):
+            f.get("k", "f", "https://x.test/")
+        self.assertFalse((self.dir / "raw").exists())
+
+    def test_refusal_is_not_retried(self):
+        with self.assertRaises(RuntimeError):
+            self.fetcher(lambda url: httpx.Response(403)).get("k", "f", "https://x.test/")
+        self.assertEqual(len(self.urls), 1)
+
+
+class ChemicalBook(Base):
+    def test_both_pages(self):
+        h = lambda url: httpx.Response(200, text=CB_SHEET if "tds-coa" in url else CB_PAGE)
+        s = self.add(sub("61932-63-6", "Test Red", ["CH4"]))
+        row = chemicalbook.ingest(self.con, self.fetcher(h, "chemicalbook"), s)
+        self.assertEqual((row["formula"], row["mol_weight"], row["matches_our_formula"]), ("C2H6O", 46.07, 0))
+        self.assertEqual(json.loads(row["ghs"])[0]["hazards"], ["H317", "H319"])
+        self.assertEqual(json.loads(row["synonyms"]), ["Red A", "Red B"])
+        self.assertEqual(json.loads(row["data_sheet"])["pH"], "6-8")
+        self.assertNotIn("SUPPLIER PHONE", json.dumps(row))
+
+    def test_page_for_another_substance_is_rejected(self):
+        self.assertIsNone(chemicalbook.parse_cas_page(CB_PAGE, RED22))
+        self.assertIsNone(chemicalbook.parse_data_sheet(CB_SHEET, RED22))
+
+    def test_only_color_additives_qualify(self):
+        self.assertTrue(common.is_color(sub("61932-63-6", "Pigment Red 210")))
+        self.assertFalse(common.is_color(sub("8050-09-7", "Rosin", table="carriers_additives")))
+
+
+if __name__ == "__main__":
+    unittest.main()

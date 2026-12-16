@@ -1,0 +1,9 @@
+venv/
+__pycache__/
+results/
+results-first.txt
+.env
+data/raw/
+data/ink.db*
+# may quote ChemicalBook, whose terms restrict copying
+data/review/source_conflicts.csv

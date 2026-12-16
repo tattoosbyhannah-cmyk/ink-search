@@ -1,0 +1,15 @@
+{
+ "PropertyTable": {
+  "Properties": [
+   {
+    "CID": 80925,
+    "MolecularFormula": "C24H18N4O4",
+    "MolecularWeight": "426.4",
+    "SMILES": "CC1=C(C=C(C=C1)[N+](=O)[O-])N=NC2=C(C(=CC3=CC=CC=C32)C(=O)NC4=CC=CC=C4)O",
+    "InChIKey": "XYZMEPHFXJHGIX-UHFFFAOYSA-N",
+    "IUPACName": "3-hydroxy-4-[(2-methyl-5-nitrophenyl)diazenyl]-N-phenylnaphthalene-2-carboxamide",
+    "Title": "2-Naphthalenecarboxamide, 3-hydroxy-4-[(2-methyl-5-nitrophenyl)azo]-N-phenyl-"
+   }
+  ]
+ }
+}
