@@ -44,13 +44,20 @@ under `data/raw/`, so re-runs download nothing and keep the original dates.
 | `pubchem.py` | PubChem | done: identity, formula, synonyms, GHS hazards |
 | `chemicalbook.py` | ChemicalBook | fallback for color additives PubChem does not have |
 | `ice.py` | NICEATM ICE | done: skin sensitization and irritation |
-| `openfda.py` | openFDA cosmetic events | planned |
+| `openfda.py` | openFDA cosmetic events | done: adverse event reports, by product |
 | `comptox.py` | EPA CompTox | planned, needs `EPA_COMPTOX_API_KEY` |
 
 ICE is asked about one substance at a time, and the skin assays are picked out locally: asking
 it to filter cannot tell a substance it does not hold from one it holds without skin data, since
 it answers the same way for both. Alongside a match it also returns named commercial products
 that contain the substance; those are stored apart and are never the substance's own result.
+
+openFDA reports name products and reactions, never ingredients, so nothing from them is tied to
+a substance: they are extra information about a product. A report is only what somebody told the
+FDA, and openFDA states its data is unvalidated, so a report never shows that a product caused a
+reaction. Reports about henna, jagua and stick-on tattoos, which are painted or pressed on the
+skin rather than injected, and about removal and numbing products, are kept out of the ink view.
+A report also lists the person's own medicines; those are never treated as the suspected product.
 
 A missing hazard rating is never treated as safety. Where a rating is "Not Classified" or
 the sources disagree, the database attaches a note saying so: these ratings describe the
@@ -69,6 +76,8 @@ Qwen3-14B (Q4_K_M).
 python3 -m venv venv && venv/bin/pip install httpx
 venv/bin/python chatbot.py                 # chat; 'new' starts over, 'quit' leaves
 venv/bin/python chatbot.py --no-model      # database replies only, no model needed
+venv/bin/python chatbot.py --no-log        # do not keep a record of this conversation
+venv/bin/python chat_report.py             # the record of saved chats; --reactions, --since
 venv/bin/python run_tests.py               # the 31 test questions
 venv/bin/python check_all_products.py      # ask about all 916 single-product sheets
 venv/bin/python -m unittest discover -s tests -t .
@@ -82,7 +91,26 @@ venv/bin/python -m ingest.validate_cas     # no network
 venv/bin/python -m ingest.apply_corrections
 venv/bin/python -m ingest.pubchem --all    # or pass single CAS numbers
 venv/bin/python -m ingest.ice --all
+venv/bin/python -m ingest.openfda          # set OPENFDA_API_KEY to raise the allowance
 ```
+
+## Keeping a record of chats
+
+Every conversation is saved to `chats/`, one file per conversation, as a record of the
+reactions and experiences people describe. Each file holds a `start` line, one `turn` per
+question with the brand, shade, pigments and reaction words found in it, and a `summary` line
+for the whole conversation. `chat_report.py` turns those summaries into a table and a
+`summary.csv` you can open in a spreadsheet.
+
+Switch it off with `log_chats = false` in `config.toml`, or keep only the summaries and none of
+the typed text with `log_full_text = false`. `--no-log` skips one conversation.
+
+**What people type here is health information about a real person.** The chatbot says at the
+start that the conversation is being saved and asks for no names. Nothing is ever sent
+anywhere: the files stay on this machine, and `chats/` is excluded from the repository. Before
+sharing anything from these records, or running this for the public, check what consent and
+data-protection law requires of you, since in the UK and EU health data has extra protection.
+A reaction somebody describes is not a diagnosis and does not show that any ink caused it.
 
 ## Reviewer notes
 

@@ -14,7 +14,7 @@ ROOT = Path(__file__).resolve().parent.parent
 DATA = ROOT / "data"
 USER_AGENT = "ink-ingest/0.1"          # generic on purpose: no personal details
 
-SCHEMA_VERSION = 7
+SCHEMA_VERSION = 10
 NOT_CLASSIFIED_NOTE = (
     "\"Not Classified\" is not a finding that a substance is safe in a tattoo. These ratings describe the "
     "chemical as supplied, may reflect missing data, and do not assess injection into skin.")
@@ -72,6 +72,40 @@ CREATE TABLE IF NOT EXISTS ice (
 CREATE UNIQUE INDEX IF NOT EXISTS ice_one_result ON ice (
   cas, assay, endpoint, COALESCE(tested_id, ''), COALESCE(value, ''), COALESCE(unit, ''),
   COALESCE(species, ''), COALESCE(strain, ''), COALESCE(route, ''), COALESCE(reference, ''));
+-- openFDA cosmetic adverse event reports. These name products and reactions, never
+-- ingredients or CAS numbers, so nothing here is linked to a substance. A report is what
+-- someone told the FDA: it does not show that the product caused the reaction, and openFDA
+-- states the data is unvalidated.
+CREATE TABLE IF NOT EXISTS openfda_report (
+  report_number TEXT PRIMARY KEY,
+  report_type TEXT, report_version TEXT, legacy_report_id TEXT, meddra_version TEXT,
+  event_date TEXT, initial_received_date TEXT, latest_received_date TEXT,
+  outcomes TEXT, patient_gender TEXT, patient_age TEXT, patient_age_unit TEXT,
+  tattoo_product TEXT,                  -- the suspected product this report was kept for
+  product_kind TEXT,                    -- ink / temporary / other; see ingest/openfda.py
+  source_name TEXT NOT NULL, source_url TEXT NOT NULL, retrieved_at TEXT NOT NULL);
+CREATE TABLE IF NOT EXISTS openfda_product (
+  report_number TEXT NOT NULL REFERENCES openfda_report(report_number),
+  product_name TEXT NOT NULL,
+  role TEXT,                            -- Suspect, or Concomitant: something else the person used
+  product_kind TEXT,                    -- set only for a suspected tattoo or makeup product
+  PRIMARY KEY (report_number, product_name, role));
+CREATE TABLE IF NOT EXISTS openfda_reaction (
+  report_number TEXT NOT NULL REFERENCES openfda_report(report_number),
+  reaction TEXT NOT NULL,
+  PRIMARY KEY (report_number, reaction));
+CREATE TABLE IF NOT EXISTS openfda_brand (
+  report_number TEXT NOT NULL REFERENCES openfda_report(report_number),
+  brand TEXT NOT NULL,                  -- a brand in our own files
+  matched_product TEXT NOT NULL,
+  -- "name starts with the brand" is reliable. "brand named inside the name" can be another
+  -- firm's product that happens to use the word, so it is kept out of the ink_reports view.
+  basis TEXT NOT NULL,
+  PRIMARY KEY (report_number, brand, matched_product));
+CREATE TABLE IF NOT EXISTS openfda_query (
+  query TEXT PRIMARY KEY, total INTEGER NOT NULL, kept INTEGER NOT NULL,
+  data_updated TEXT, disclaimer TEXT,
+  source_name TEXT NOT NULL, source_url TEXT NOT NULL, retrieved_at TEXT NOT NULL);
 CREATE TABLE IF NOT EXISTS cas_correction (
   ingredient TEXT, printed_cas TEXT, status TEXT NOT NULL,
   verified_cas TEXT REFERENCES substance(cas),
@@ -81,6 +115,20 @@ CREATE VIEW IF NOT EXISTS skin_findings AS
   SELECT s.name, i.* FROM substance s JOIN ice i USING (cas) WHERE i.about_substance = 1;
 CREATE VIEW IF NOT EXISTS skin_findings_products AS
   SELECT s.name, i.* FROM substance s JOIN ice i USING (cas) WHERE i.about_substance = 0;
+-- One line per report about a tattoo or permanent-makeup ink: the suspected product, the
+-- reactions as reported, and the brand if it is one of ours. Reports are not evidence of cause.
+CREATE VIEW IF NOT EXISTS ink_reports AS
+  SELECT DISTINCT r.report_number, r.tattoo_product, b.brand, r.event_date, r.initial_received_date,
+         r.outcomes, r.patient_gender, r.patient_age, r.patient_age_unit, r.report_type,
+         (SELECT group_concat(reaction, '; ') FROM openfda_reaction x
+           WHERE x.report_number = r.report_number) AS reactions,
+         (SELECT group_concat(product_name, '; ') FROM openfda_product p
+           WHERE p.report_number = r.report_number AND p.role = 'Suspect') AS suspect_products,
+         r.source_url, r.retrieved_at
+    FROM openfda_report r
+    LEFT JOIN openfda_brand b ON b.report_number = r.report_number
+                             AND b.basis = 'name starts with the brand'
+   WHERE r.product_kind = 'ink';       -- henna, jagua and other kinds are in openfda_report
 CREATE VIEW IF NOT EXISTS substance_data AS
   SELECT s.cas, s.name, s.kind, p.status, p.formula, p.mol_weight, p.synonyms, p.ghs,
          p.ghs_status, CASE WHEN p.ghs_status IN ('not_classified','sources_disagree') THEN '@NOTE@' END AS ghs_note, 
@@ -98,24 +146,27 @@ def connect(path=DATA / "ink.db"):
     Path(path).parent.mkdir(parents=True, exist_ok=True)
     con = sqlite3.connect(path)
     con.row_factory = sqlite3.Row
-    con.execute("PRAGMA foreign_keys = ON")
     if con.execute("PRAGMA user_version").fetchone()[0] != SCHEMA_VERSION:
-        # every row can be rebuilt from the saved responses, so an old layout is replaced
-        con.executescript("""DROP VIEW IF EXISTS substance_data; DROP TABLE IF EXISTS cas_correction;
-            DROP TABLE IF EXISTS nite; DROP TABLE IF EXISTS chemicalbook;
-            DROP TABLE IF EXISTS pubchem; DROP TABLE IF EXISTS substance;""")
+        # every row can be rebuilt from the saved responses, so an old layout is replaced.
+        # Foreign keys are off here, so the tables can be dropped in any order.
+        for kind, name in con.execute(
+                "SELECT type, name FROM sqlite_master WHERE type IN ('view', 'table') "
+                "AND name NOT LIKE 'sqlite_%'").fetchall():
+            con.execute(f"DROP {kind} IF EXISTS \"{name}\"")
         con.execute(f"PRAGMA user_version = {SCHEMA_VERSION}")
-    con.execute("DROP VIEW IF EXISTS substance_data")       # holds no data; always use the current one
+    for (name,) in con.execute("SELECT name FROM sqlite_master WHERE type = 'view'").fetchall():
+        con.execute(f"DROP VIEW IF EXISTS \"{name}\"")     # views hold no data; always rebuild them
     con.executescript(SCHEMA)
+    con.execute("PRAGMA foreign_keys = ON")
     return con
 
 
-def upsert(con, table, row):
-    """Insert a row, or update it in place if that CAS number is already there."""
+def upsert(con, table, row, key="cas"):
+    """Insert a row, or update it in place if that key is already there."""
     cols = list(row)
-    sets = ", ".join(f"{c}=excluded.{c}" for c in cols if c != "cas")
+    sets = ", ".join(f"{c}=excluded.{c}" for c in cols if c != key)
     con.execute(f"INSERT INTO {table} ({', '.join(cols)}) VALUES ({', '.join('?' * len(cols))}) "
-                f"ON CONFLICT(cas) DO UPDATE SET {sets}", [row[c] for c in cols])
+                f"ON CONFLICT({key}) DO UPDATE SET {sets}", [row[c] for c in cols])
 
 
 # ---------- CAS numbers ----------

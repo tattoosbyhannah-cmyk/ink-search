@@ -7,3 +7,5 @@ data/raw/
 data/ink.db*
 # may quote ChemicalBook, whose terms restrict copying
 data/review/source_conflicts.csv
+# chats can hold health information about real people
+chats/

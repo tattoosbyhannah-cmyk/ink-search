@@ -6,7 +6,7 @@ from pathlib import Path
 
 import httpx
 
-from ingest import apply_corrections, chemicalbook, common, ice, pubchem
+from ingest import apply_corrections, chemicalbook, common, ice, openfda, pubchem
 
 FIX = Path(__file__).parent / "fixtures" / "pubchem"
 NOT_FOUND = '{"Fault": {"Code": "PUGREST.NotFound"}}'
@@ -270,6 +270,90 @@ class Ice(Base):
     def test_only_real_skin_assays_are_asked_for(self):
         listed = set((FIX.parent / "ice_assays.txt").read_text().split("\n"))
         self.assertTrue(set(ice.ASSAYS) <= listed, set(ice.ASSAYS) - listed)
+
+
+class OpenFda(Base):
+    # invented reports in openFDA's layout; the values are not openFDA's
+    def reply(self, *reports):
+        return json.dumps({"meta": {"last_updated": "2025-08-31", "disclaimer": "unvalidated",
+                                    "results": {"skip": 0, "limit": 1000, "total": len(reports)}},
+                           "results": [dict({"report_number": f"r{i}", "reactions": ["Swelling"],
+                                             "outcomes": ["Hospitalization"],
+                                             "patient": {"gender": "Female"},
+                                             "initial_received_date": "20240101"}, **r)
+                                       for i, r in enumerate(reports)]})
+
+    ALIASES = [("Dynamic Color", "Dynamic Color"), ("Dynamic", "Dynamic Color"),
+               ("Virgin", "Virgin"), ("Intenze", "Intenze")]
+
+    def ingest_reply(self, text):
+        f = self.fetcher(lambda url: httpx.Response(200, text=text), "openfda")
+        return openfda.ingest(self.con, f, 'products.product_name:("tattoo")', "q", self.ALIASES)
+
+    def products(self, *names_and_roles):
+        return {"products": [{"product_name": n, "role": r} for n, r in names_and_roles]}
+
+    def test_a_tattoo_ink_report(self):
+        total, kept = self.ingest_reply(self.reply(self.products(("Dynamic Black Tattoo Ink", "Suspect"))))
+        self.assertEqual((total, kept), (1, 1))
+        r = dict(self.con.execute("SELECT * FROM ink_reports").fetchone())
+        self.assertEqual((r["tattoo_product"], r["brand"], r["reactions"], r["patient_gender"]),
+                         ("Dynamic Black Tattoo Ink", "Dynamic Color", "Swelling", "Female"))
+        self.assertIn("Hospitalization", r["outcomes"])
+        self.assertTrue(r["source_url"] and r["retrieved_at"])
+
+    def test_henna_is_not_counted_as_ink(self):
+        self.ingest_reply(self.reply(self.products(("Black Henna Tattoo Ink", "Suspect"))))
+        self.assertEqual(self.count("ink_reports"), 0)      # painted on, not injected
+        self.assertEqual(self.con.execute("SELECT product_kind FROM openfda_report").fetchone()[0],
+                         "temporary")
+
+    def test_removal_and_numbing_products_are_not_ink(self):
+        for name in ("123 Tattoo Free Tattoo Removal", "Painless Tatoo Cream Numbing", "Tattoo Kit"):
+            self.assertNotEqual(openfda.product_kind(name), "ink", name)
+        self.assertEqual(openfda.product_kind("Premier Pigments Dark Brown Cream Tattoo"), "ink")
+
+    def test_the_persons_own_medicines_are_never_the_suspected_product(self):
+        self.ingest_reply(self.reply(self.products(("Tattoo Ink", "Suspect"), ("Benadryl", "Concomitant"))))
+        r = dict(self.con.execute("SELECT * FROM ink_reports").fetchone())
+        self.assertEqual(r["tattoo_product"], "Tattoo Ink")
+        self.assertEqual(r["suspect_products"], "Tattoo Ink")        # Benadryl is not in there
+        kinds = dict(self.con.execute("SELECT product_name, product_kind FROM openfda_product"))
+        self.assertEqual(kinds, {"Tattoo Ink": "ink", "Benadryl": None})
+
+    def test_a_report_about_another_kind_of_product_is_skipped(self):
+        total, kept = self.ingest_reply(self.reply(self.products(("Fusion Glow Self Tanner", "Suspect"))))
+        self.assertEqual((total, kept, self.count("openfda_report")), (1, 0, 0))
+
+    def test_brand_word_inside_another_firms_name_is_held_back(self):
+        self.ingest_reply(self.reply(self.products(("Thousand Virgin Grey Ink", "Suspect"))))
+        self.assertEqual(self.count("openfda_report"), 1)
+        self.assertEqual(self.con.execute("SELECT basis FROM openfda_brand").fetchone()[0],
+                         "brand named inside the name")
+        self.assertIsNone(self.con.execute("SELECT brand FROM ink_reports").fetchone()["brand"])
+
+    def test_one_row_per_report_and_brand(self):
+        self.ingest_reply(self.reply(self.products(("Dynamic Tattoo Ink", "Suspect"),
+                                                   ("Dynamic Color Tattoo Ink", "Suspect"))))
+        self.assertEqual(self.count("ink_reports"), 1)
+
+    def test_rerun_downloads_nothing_and_adds_nothing(self):
+        text = self.reply(self.products(("Tattoo Ink", "Suspect")))
+        self.ingest_reply(text)
+        n = len(self.urls)
+        self.ingest_reply(text)
+        self.assertEqual((len(self.urls), self.count("openfda_report"), self.count("openfda_reaction")),
+                         (n, 1, 1))
+
+    def test_an_api_key_is_never_written_down(self):
+        url = openfda.search_url("x", 0)
+        self.assertNotIn("api_key", url)                     # none set in this environment
+        self.assertEqual(openfda.hidden(url + "&api_key=SECRET"), url + "&api_key=HIDDEN")
+
+    def test_the_disclaimer_and_data_date_are_kept(self):
+        self.ingest_reply(self.reply(self.products(("Tattoo Ink", "Suspect"))))
+        q = dict(self.con.execute("SELECT * FROM openfda_query").fetchone())
+        self.assertEqual((q["data_updated"], q["disclaimer"], q["total"]), ("2025-08-31", "unvalidated", 1))
 
 
 class Downloads(Base):
