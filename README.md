@@ -96,21 +96,46 @@ venv/bin/python -m ingest.openfda          # set OPENFDA_API_KEY to raise the al
 
 ## Keeping a record of chats
 
-Every conversation is saved to `chats/`, one file per conversation, as a record of the
+Every conversation is kept in `chats/`, one file per conversation, as a record of the
 reactions and experiences people describe. Each file holds a `start` line, one `turn` per
-question with the brand, shade, pigments and reaction words found in it, and a `summary` line
-for the whole conversation. `chat_report.py` turns those summaries into a table and a
-`summary.csv` you can open in a spreadsheet.
+question with the brand, shade, pigments and reaction words found in it, an optional `details`
+line, and a `summary` line for the whole conversation. `chat_report.py` turns those summaries
+into a table and a `summary.csv` you can open in a spreadsheet.
 
-Switch it off with `log_chats = false` in `config.toml`, or keep only the summaries and none of
-the typed text with `log_full_text = false`. `--no-log` skips one conversation.
+### Anonymous
 
-**What people type here is health information about a real person.** The chatbot says at the
-start that the conversation is being saved and asks for no names. Nothing is ever sent
-anywhere: the files stay on this machine, and `chats/` is excluded from the repository. Before
-sharing anything from these records, or running this for the public, check what consent and
-data-protection law requires of you, since in the UK and EU health data has extra protection.
-A reaction somebody describes is not a diagnosis and does not show that any ink caused it.
+No record is kept under a name. Before anything is written, every question and reply has its
+contact details taken out: phone numbers, email addresses, links and social handles, and names
+where they are announced ("my client name is ..."). Each turn lists what was removed, so you can
+see it happened. A chat is known only by its date and a random id, and nothing is ever sent
+anywhere — the files stay on this machine and `chats/` is excluded from this repository.
+
+A name typed with nothing to mark it as one cannot be found: "Dana came in on Tuesday" reads
+like any other sentence. That is why the chatbot still asks people not to type names, and why
+you should read what you are about to share. Removing contact details is not the same as
+anonymising a record: a date, a body area and an ink can still point to one person.
+
+### Optional
+
+| How | What it does |
+| --- | --- |
+| `forget` while chatting | deletes this conversation's file; nothing more is written |
+| `--no-log` | keeps no record of that run |
+| `log_chats = false` | keeps no record at all |
+| `log_full_text = false` | keeps the summaries and reaction words but none of the typed text |
+| `ask_for_details = false` | never asks the questions below |
+
+When somebody has described a reaction, the chatbot asks once, at the end, for four details a
+case report needs: when the tattoo was done, the body area, how long after it started, and
+whether a doctor has seen it. Each question can be passed over with Enter, or all of them
+refused with `skip`, and nobody is asked twice. Answers are kept in the person's own words, with
+a plain reading beside them (`started_after_days`, `saw_a_doctor`) — never instead of them.
+
+**What people type here is still health information about a real person.** The chatbot says so
+at the start. Before sharing anything from these records, or running this for the public, check
+what consent and data-protection law requires of you, since in the UK and EU health data has
+extra protection. A reaction somebody describes is not a diagnosis and does not show that any
+ink caused it.
 
 ## Reviewer notes
 

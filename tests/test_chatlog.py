@@ -6,7 +6,7 @@ import unittest
 from pathlib import Path
 
 import chat_report
-from chatlog import NOTICE, ChatLog
+from chatlog import NOTICE, ChatLog, scrub
 
 
 class Match:
@@ -115,3 +115,132 @@ class Log(unittest.TestCase):
         log.close()
         rows = chat_report.summaries(self.dir)
         self.assertEqual([(r["turns"], r["brands"]) for r in rows], [(1, ["Intenze"])])
+
+
+class Anonymous(unittest.TestCase):
+    """Nothing is kept under a name, and nothing useful is lost taking them out."""
+
+    def test_contact_details_are_taken_out(self):
+        text, taken = scrub("ring me on 07700 900123 or someone@example.com, see www.example.com/x "
+                            "and @inkedstudio")
+        self.assertEqual(text, "ring me on [phone number removed] or [email address removed], "
+                               "see [link removed] and [social handle removed]")
+        self.assertEqual(taken, ["email address", "link", "phone number", "social handle"])
+
+    def test_an_announced_name_is_taken_out(self):
+        for said in ("my client name is Dana Smith", "my name is Dana Smith",
+                     "the customer's name was Dana Smith", "name: Dana Smith"):
+            text, taken = scrub(said + " and it is swollen")
+            self.assertIn("[name removed] and it is swollen", text)
+            self.assertNotIn("Dana", text)
+            self.assertEqual(taken, ["name"])
+
+    def test_ordinary_words_and_numbers_are_kept(self):
+        for said in ("titanium dioxide 13463-67-7 is CI 77891",         # a CAS number, not a phone
+                     "what is the name of the pigment in Eternal Ink Black?",
+                     "Intenze Bright Red, done 2026-11-02, it itches",
+                     "my tattoo is 3 weeks old and the red is raised"):
+            self.assertEqual(scrub(said), (said, []))
+
+    def test_a_question_is_anonymous_before_it_is_written(self):
+        with tempfile.TemporaryDirectory() as d:
+            log = ChatLog({"log_folder": d})
+            log.turn("my name is Dana, email dana@example.com, my tattoo is swollen", "a reply",
+                     {"match": Match()})
+            written = log.path.read_text(encoding="utf-8")
+            turn = json.loads(written.splitlines()[1])
+            for secret in ("Dana", "dana@example.com"):
+                self.assertNotIn(secret, written)
+            self.assertEqual(turn["taken_out"], ["email address", "name"])
+            self.assertEqual(turn["reactions"], ["swollen"])     # the record itself is unharmed
+
+    def test_the_notice_says_what_happens(self):
+        for phrase in ("without anyone's name", "nothing is sent anywhere", "forget", "--no-log"):
+            self.assertIn(phrase, NOTICE)
+
+
+class Optional(unittest.TestCase):
+    """The questions at the end, and deleting a conversation. All of it refusable."""
+
+    def setUp(self):
+        t = tempfile.TemporaryDirectory()
+        self.addCleanup(t.cleanup)
+        self.dir = Path(t.name)
+        self.log = ChatLog({"log_folder": str(self.dir)})
+        self.said = []
+
+    def answers(self, *given):
+        it = iter(given)
+        return lambda prompt: next(it)
+
+    def reaction(self):
+        self.log.turn("my tattoo is swollen and itchy", "a reply", {"match": Match()})
+
+    def test_they_are_asked_only_after_a_reaction(self):
+        self.assertFalse(self.log.wants_details())
+        self.log.turn("what pigment is in Intenze Bright Red", "x", {"match": Match()})
+        self.assertFalse(self.log.wants_details())              # an ordinary question: not asked
+        self.reaction()
+        self.assertTrue(self.log.wants_details())
+
+    def test_the_answers_are_recorded_and_read(self):
+        self.reaction()
+        got = self.log.ask_for_the_record(
+            self.answers("2026-11-02", "left forearm", "about 3 days later", "yes, my GP"),
+            self.said.append)
+        self.assertEqual(got["answers"], {"tattooed_on": "2026-11-02", "body_area": "left forearm",
+                                          "started_after": "about 3 days later",
+                                          "saw_a_doctor": "yes, my GP"})
+        self.assertEqual(got["read_as"]["started_after_days"], 3.0)
+        self.assertEqual(got["read_as"]["tattooed_on_date"], "2026-11-02")
+        self.assertIs(got["read_as"]["saw_a_doctor"], True)
+        self.assertEqual(self.log.summary()["details"]["body_area"], "left forearm")
+
+    def test_any_one_question_can_be_passed_over(self):
+        self.reaction()
+        got = self.log.ask_for_the_record(self.answers("", "shoulder", "", "no"), self.said.append)
+        self.assertEqual(sorted(got["answers"]), ["body_area", "saw_a_doctor"])
+        self.assertEqual(got["skipped"], ["tattooed_on", "started_after"])
+        self.assertIs(got["read_as"]["saw_a_doctor"], False)    # 'no' is an answer, not a refusal
+
+    def test_they_can_all_be_refused_at_once(self):
+        self.reaction()
+        got = self.log.ask_for_the_record(self.answers("skip"), self.said.append)
+        self.assertEqual(got["answers"], {})
+        self.assertEqual(len(got["skipped"]), 4)
+        self.assertIn("nothing was noted", self.said[-1])
+
+    def test_nobody_is_asked_twice(self):
+        self.reaction()
+        self.log.ask_for_the_record(self.answers("skip"), self.said.append)
+        self.assertFalse(self.log.wants_details())
+        self.assertIsNone(self.log.ask_for_the_record(self.answers("hip"), self.said.append))
+
+    def test_the_questions_can_be_switched_off(self):
+        log = ChatLog({"log_folder": str(self.dir), "ask_for_details": False})
+        log.turn("my tattoo is swollen", "x", {"match": Match()})
+        self.assertFalse(log.wants_details())
+
+    def test_a_name_in_an_answer_is_taken_out(self):
+        self.reaction()
+        got = self.log.ask_for_the_record(
+            self.answers("my name is Dana", "arm", "skip"), self.said.append)
+        self.assertEqual(got["answers"]["tattooed_on"], "my name is [name removed]")
+
+    def test_forget_deletes_the_conversation(self):
+        self.reaction()
+        path = self.log.path
+        self.assertTrue(path.exists())
+        self.assertEqual(self.log.forget(), path)
+        self.assertFalse(path.exists())
+        self.log.turn("my tattoo is swollen", "x", {"match": Match()})
+        self.assertIsNone(self.log.close())                     # and nothing more is written
+        self.assertEqual(list(self.dir.glob("chat-*.jsonl")), [])
+
+    def test_a_new_conversation_after_forget_is_saved_again(self):
+        self.reaction()
+        self.log.forget()
+        self.log.start()
+        self.log.turn("Intenze Bright Red", "x", {"match": Match(brand="Intenze")})
+        self.log.close()
+        self.assertEqual(len(list(self.dir.glob("chat-*.jsonl"))), 1)

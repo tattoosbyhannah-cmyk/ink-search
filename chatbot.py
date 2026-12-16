@@ -38,10 +38,16 @@ def main():
             log.close()
             return 0
         if q.lower() in ("quit", "exit"):
+            log.ask_for_the_record(input)
             log.close()
             return 0
-        if q.lower() == "new":
+        if q.lower() == "forget":
+            gone = log.forget()
+            print("\nDeleted." if gone else "\nNothing was being saved.",
+                  "This conversation is not on record. Type 'new' to start again.\n")
+        elif q.lower() == "new":
             bot.reset()
+            log.ask_for_the_record(input)
             log.close()                 # each conversation is its own record
             log.start()
             print("\n" + bot.db.instr["opening_line"] + "\n")

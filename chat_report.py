@@ -5,7 +5,8 @@ Run:  venv/bin/python chat_report.py                  everything
       venv/bin/python chat_report.py --reactions      only chats where a reaction was described
       venv/bin/python chat_report.py --since 2026-12-01
 
-Writes chats/summary.csv. The files it reads can hold health information about real people:
+Writes chats/summary.csv. No name or contact detail is kept in these records, but what they
+hold is still health information about real people:
 keep them on this machine, and see the README before sharing anything from them.
 """
 import argparse
@@ -18,7 +19,9 @@ from chatlog import settings
 from llm import CONFIG
 
 COLUMNS = ["chat", "started", "turns", "who", "brands", "products", "shades", "colors",
-           "pigments", "reactions_described", "asked_about_symptoms", "topics", "errors"]
+           "pigments", "reactions_described", "asked_about_symptoms", "topics",
+           "tattooed_on", "body_area", "started_after", "saw_a_doctor", "errors"]
+DETAILS = ("tattooed_on", "body_area", "started_after", "saw_a_doctor")
 
 
 def summaries(folder):
@@ -73,7 +76,8 @@ def main():
         w = csv.writer(f)
         w.writerow(COLUMNS + ["file"])
         for r in rows:
-            w.writerow([cell(r.get(c)) for c in COLUMNS] + [r.get("file", "")])
+            w.writerow([cell(r.get("details", {}).get(c) if c in DETAILS else r.get(c))
+                        for c in COLUMNS] + [r.get("file", "")])
 
     width = {"started": 19, "turns": 5, "who": 13, "brands": 22, "reactions_described": 34}
     show = ["started", "turns", "who", "brands", "shades", "reactions_described"]
@@ -83,6 +87,9 @@ def main():
     print(f"\n{len(rows)} chats, {sum(r['turns'] for r in rows)} questions, "
           f"{sum(1 for r in rows if r['reactions_described'])} describing a reaction.")
     print(f"Written to {out}")
+    told = sum(1 for r in rows if r.get("details"))
+    print(f"{told} answered the optional questions. The columns tattooed_on, body_area, "
+          "started_after and saw_a_doctor in the CSV hold those answers.")
     print("What a person typed is not a diagnosis and does not show that an ink caused anything.")
     return 0
 

@@ -7,6 +7,7 @@ model_url = "http://127.0.0.1:8082"
 log_chats = true
 log_folder = "chats"
 log_full_text = true      # false keeps only the summary of each chat, not what was typed
+ask_for_details = true    # ask the optional questions after someone describes a reaction
 
 # Optional tuning
 temperature = 0.2
