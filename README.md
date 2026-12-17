@@ -117,7 +117,8 @@ venv/bin/python make_review_packet.py      # docs/medical_review.md, for the exp
 ```
 
 The web page keeps no record of conversations unless `[web] log_chats` is switched on and the
-visitor agrees. `DEPLOY.md` covers putting it on a server and the checklist to finish first;
+visitor agrees, and the chat does not start until the visitor ticks the legal disclaimer.
+`DEPLOY.md` covers putting it on the website's `/ink/` page and the checklist to finish first;
 `docs/TESTING.md` is a guide for the people who try it before then.
 
 Set the model address in `config.toml` (`model_url`); nothing else needs editing to change

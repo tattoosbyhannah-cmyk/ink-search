@@ -1,0 +1,15 @@
+# The ink chatbot's web service. Copy to ~/.config/systemd/user/ and see DEPLOY.md.
+[Unit]
+Description=Tattoo ink chatbot web service (port 8000, this machine only)
+After=network.target ink-model.service
+Wants=ink-model.service
+
+[Service]
+WorkingDirectory=/home/hannah/ink-chatbot
+ExecStart=/home/hannah/ink-chatbot/venv/bin/python web.py
+Restart=on-failure
+RestartSec=5
+NoNewPrivileges=true
+
+[Install]
+WantedBy=default.target

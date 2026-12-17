@@ -35,7 +35,7 @@ HERE = Path(__file__).parent
 log = logging.getLogger("ink.web")
 DEFAULTS = dict(host="127.0.0.1", port=8000, log_chats=False, trust_proxy=False, messages_per_minute=8,
                 messages_per_day=150, chats_per_hour=20, max_message_chars=800, max_sessions=500,
-                session_minutes=30, model_slots=2, max_waiting=8)
+                session_minutes=30, model_slots=2, max_waiting=8, allowed_origins=())
 MAX_BODY = 8192                         # bytes; a question is far smaller
 WEB_NOTICE = ("If you agree, this conversation is kept on record by The Science of Tattooing, without anyone's "
               "name: contact details and names are removed before it is saved, and it is not shared or sold. "
@@ -43,7 +43,7 @@ WEB_NOTICE = ("If you agree, this conversation is kept on record by The Science 
               "typing anyone's name. Type 'forget' at any point to delete this conversation.")
 NOT_SAVED = "This conversation is not being saved."
 SECURITY_HEADERS = {
-    "Content-Security-Policy": "default-src 'none'; script-src 'self'; style-src 'self'; connect-src 'self'; "
+    "Content-Security-Policy": "default-src 'none'; script-src 'self'; style-src 'self'; connect-src 'self'; font-src 'self'; "
                                "img-src 'self'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'",
     "X-Content-Type-Options": "nosniff", "X-Frame-Options": "DENY", "Referrer-Policy": "no-referrer",
     "Permissions-Policy": "geolocation=(), microphone=(), camera=()", "Cross-Origin-Opener-Policy": "same-origin",
@@ -51,7 +51,8 @@ SECURITY_HEADERS = {
 
 
 class Start(BaseModel):
-    consent: bool = False
+    agreed: bool = False                # the legal disclaimer: the chat does not start without it
+    consent: bool = False               # to a record being kept, where records are switched on
 
 
 class Message(BaseModel):
@@ -103,20 +104,39 @@ def create_app(use_model=True, clock=time.monotonic, **overrides):
     def problem(status, text):
         return JSONResponse({"error": text}, status_code=status)
 
+    allowed = {o.rstrip("/") for o in cfg["allowed_origins"]}
+
+    def cors(request, response):
+        """Let the pages named in allowed_origins, and no others, read the answer."""
+        origin = request.headers.get("origin")
+        if origin in allowed:
+            response.headers["Access-Control-Allow-Origin"] = origin
+            response.headers["Vary"] = "Origin"
+        return response
+
     @app.middleware("http")
     async def guard(request: Request, call_next):
+        if request.method == "OPTIONS":         # a browser asking whether another site's page may post here
+            from fastapi.responses import Response
+            ok = request.headers.get("origin") in allowed
+            r = Response(status_code=204 if ok else 403)
+            if ok:
+                r.headers["Access-Control-Allow-Methods"] = "GET, POST"
+                r.headers["Access-Control-Allow-Headers"] = "Content-Type"
+                r.headers["Access-Control-Max-Age"] = "600"
+            return cors(request, r)
         if request.method == "POST":
             size = request.headers.get("content-length", "")
-            if not size.isdigit():
-                return problem(411, "The request has no length.")
-            if int(size) > MAX_BODY:
-                return problem(413, "That message is too long.")
-            if "application/json" not in request.headers.get("content-type", ""):
-                return problem(415, "Send JSON.")
             origin = request.headers.get("origin")
-            if origin and origin.split("://")[-1] != request.headers.get("host"):
+            if origin and origin not in allowed and origin.split("://")[-1] != request.headers.get("host"):
                 return problem(403, "This page can only be used from its own address.")
-        response = await call_next(request)
+            if not size.isdigit():
+                return cors(request, problem(411, "The request has no length."))
+            if int(size) > MAX_BODY:
+                return cors(request, problem(413, "That message is too long."))
+            if "application/json" not in request.headers.get("content-type", ""):
+                return cors(request, problem(415, "Send JSON."))
+        response = cors(request, await call_next(request))
         for k, v in SECURITY_HEADERS.items():
             response.headers[k] = v
         if request.url.path.startswith("/api/"):
@@ -143,9 +163,11 @@ def create_app(use_model=True, clock=time.monotonic, **overrides):
         except Exception:               # a record that cannot be closed must not stop the site
             log.error("could not close a chat record")
 
+    disclaimer = base.db.notices["legal_disclaimer"]["text"]
+
     def new_log(consent):
-        on = bool(cfg["log_chats"] and consent)
-        return ChatLog(dict(CONFIG, log_chats=on, ask_for_details=False), on=on, notice=WEB_NOTICE)
+        on = bool(cfg["log_chats"] and consent)     # the record says what the visitor agreed to
+        return ChatLog(dict(CONFIG, log_chats=on, ask_for_details=False), on=on, notice=f"Agreed: {disclaimer} {WEB_NOTICE}")
 
     def opening(s):
         return [base.db.notices["medical_warning"]["text"], WEB_NOTICE.split(" Type 'forget'")[0] + " Type 'forget' at any point to delete it."
@@ -158,10 +180,17 @@ def create_app(use_model=True, clock=time.monotonic, **overrides):
     @app.get("/api/info")
     def info():
         return {"records": bool(cfg["log_chats"]), "notice": WEB_NOTICE, "max_chars": cfg["max_message_chars"],
-                "scope": base.db.notices["out_of_scope"]["text"]}
+                "disclaimer": disclaimer}
+
+    @app.get("/api/whoami")
+    def whoami(request: Request):
+        """The address this visitor is counted under, to check trust_proxy is set correctly."""
+        return {"address": visitor(request)}
 
     @app.post("/api/start")
     def start(body: Start, request: Request):
+        if not body.agreed:
+            return problem(403, "Please tick the box to agree before starting the chat.")
         if not limiter.allow(visitor(request), "start", cfg["chats_per_hour"], 3600):
             return problem(429, "Too many new conversations from this address. Please try again later.")
         now = clock()

@@ -1,0 +1,24 @@
+/* Tattoo ink chat. Colors, type and spacing all come from the site's design tokens in styles.css. */
+.ink-chat{margin-top:var(--s5)}
+.ink-chat [hidden]{display:none!important}
+.ink-points{padding-left:1.2em;margin:0 0 var(--s3);color:var(--ink-muted);font-size:15px}
+.ink-points li{margin-bottom:var(--s1)}
+.ink-check{display:flex;gap:var(--s2);align-items:flex-start;padding:var(--s3);margin:0 0 var(--s2);background:var(--paper);border:1px solid var(--rule);border-radius:var(--r-md);cursor:pointer}
+.ink-check input{flex:none;width:20px;height:20px;margin:3px 0 0;accent-color:var(--cinnabar)}
+.ink-small{font-size:14px;color:var(--ink-muted);margin:var(--s3) 0 0}
+.ink-chat .btn[disabled]{opacity:.45;cursor:not-allowed;filter:none}
+#ink-log{max-height:min(64vh,640px);min-height:180px;overflow-y:auto;border:1px solid var(--rule);border-radius:var(--r-md);background:var(--paper);padding:var(--s3)}
+.ink-msg{margin:0 0 var(--s3);white-space:pre-wrap;overflow-wrap:anywhere;font-size:16px;line-height:1.6}
+.ink-msg:last-child{margin-bottom:0}
+.ink-msg .label{margin:var(--s3) 0 var(--s1);white-space:normal}
+.ink-msg>.label:first-child{margin-top:0}
+.ink-you{background:var(--paper-sunken);border-radius:var(--r-md);padding:var(--s2) var(--s3);margin-left:14%}
+.ink-bot{border-left:3px solid var(--cinnabar);padding-left:var(--s3)}
+.ink-bot .label:not(:first-child){color:var(--cinnabar)}
+.ink-note{font-size:14px;color:var(--ink-muted);border:1px dashed var(--rule);border-radius:var(--r-md);padding:var(--s2) var(--s3)}
+.ink-error{font-size:15px;color:var(--cinnabar)}
+#ink-form{margin-top:var(--s3)}
+.ink-row{display:flex;gap:var(--s2);align-items:flex-end}
+#ink-box{flex:1;min-width:0;font:400 16px/1.5 var(--sans);color:var(--ink);background:var(--paper);border:1px solid var(--ink);border-radius:var(--r-md);padding:10px 12px;resize:vertical}
+#ink-box::placeholder{color:var(--ink-muted)}
+@media (max-width:519px){.ink-row{flex-direction:column;align-items:stretch}.ink-you{margin-left:6%}}

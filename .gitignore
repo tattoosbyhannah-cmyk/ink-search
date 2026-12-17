@@ -9,3 +9,5 @@ data/ink.db*
 data/review/source_conflicts.csv
 # chats can hold health information about real people
 chats/
+# made by make_site_bundle.py: holds this machine's public address and a copy of the live page
+site_bundle/

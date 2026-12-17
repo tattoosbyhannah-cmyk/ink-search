@@ -29,7 +29,7 @@ def main():
     w("**How to review:** mark each item OK, or write the correction beside it. Wording you change here is "
       "changed in one place in the data files and takes effect everywhere.\n")
     w("## 1. Fixed notices (shown word for word)\n")
-    for k in ("medical_warning", "not_medical", "fda", "out_of_scope"):
+    for k in ("legal_disclaimer", "medical_warning", "not_medical", "fda", "out_of_scope"):
         n = db.notices[k]
         w(f"### `{k}`\n\n> {n['text']}\n\n*Shown:* {n['when']}\n\n- [ ] OK\n")
     w(f"### `hazard_data_rules.not_classified_text`\n\n> {db.instr['hazard_data_rules']['not_classified_text']}\n\n- [ ] OK\n")

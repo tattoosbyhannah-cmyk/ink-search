@@ -6,6 +6,14 @@ Generated 2026-12-17 from the data files by `make_review_packet.py`. This is eve
 
 ## 1. Fixed notices (shown word for word)
 
+### `legal_disclaimer`
+
+> This chat is for entertainment and research purposes only. The chatbot does not give medical or legal advice.
+
+*Shown:* On the website, beside a box the visitor must tick before the chat starts. The server refuses to start a conversation without it.
+
+- [ ] OK
+
 ### `medical_warning`
 
 > Important: this is not medical advice, and I cannot tell you what a reaction is or how to treat it. In a medical emergency, call your local emergency number or go to an emergency department now. Any other concern about a tattoo or your health needs to be seen by a doctor or other medical professional.
@@ -565,12 +573,12 @@ COLOR ADDITIVES
 Pigment Yellow 14, Pigment Red 210, Pigment Red 269 and Pigment Red 170 are azo pigments: the molecule contains an azo bond (N=N), which light or laser energy can split. Titanium is part of the molecule in Pigment White 6. Copper is part of the molecule in Pigment Blue 15. Pigment Black 7 is carbon black, a form of soot; polycyclic aromatic hydrocarbons (PAHs) are the impurity of concern. Pigment Red 122 has no azo bond.
 
 CARRIER INGREDIENTS
-- Glycerin: carrier / humectant; no amount given.
 - DMDM hydantoin: preservative; no amount given. Note: Skin sensitizer; World Famous sheets flag it H317.
 - Rosin (colophony): binder / resin; no amount given. Note: Well-known contact allergen; World Famous sheets flag it H317.
+- Glycerin: carrier / humectant; no amount given.
+- Witch hazel (Hamamelis virginiana extract): carrier / astringent; no amount given.
 - Water (aqua): carrier; no amount given.
 - Isopropyl alcohol: carrier / solvent; no amount given.
-- Witch hazel (Hamamelis virginiana extract): carrier / astringent; no amount given.
 
 Flagged in the database as an allergen or skin sensitizer: Rosin (colophony) and DMDM hydantoin.
 
@@ -798,11 +806,11 @@ Chronic allergic reactions in red tattoos
 Documented in people. Red is the color most often linked to chronic allergic tattoo reactions. In 104 skin biopsies from such reactions the pigments found were mainly the azo pigments Pigment Red 22 (35%), Pigment Red 210 (24%) and Pigment Red 170 (12%), with Pigment Orange 13 in 11%. Reactions appear as lichenoid, eczematous or pseudolymphomatous patterns. Patch tests with the inks are usually negative, which suggests the allergen forms slowly in the skin, possibly from a breakdown product of the pigment. Naphthol AS pigments together accounted for more than 55% of the biopsies, so the authors treat that structural element as a contributing factor. Reviewers add that patch tests miss the allergen because pigments penetrate skin poorly, haptenization is slow, pigment test allergens are unavailable and the relevant epitopes are unknown.
 Not known: How often this happens per tattoo is not known; these studies describe patients who already had a reaction. In 22% of biopsies no red pigment could be identified. (Serup 2019; Serup 2014; Gaudron 2014; Kurz 2023; Schubert 2023)
 
-Proposed explanation: Nickel or chromium allergy
-Status: shown in people and shown in the laboratory. Nickel and chromium are present as impurities in inks, especially iron oxide pigments, and are also shed from steel needles. Needle wear increased when tattooing with abrasive titanium dioxide white. Part of the molecule or ink involved: Nickel and chromium impurities; stainless-steel needle wear particles. (Wang 2021; Schreiver 2019; Serup 2019; Schubert 2023)
-
 Proposed explanation: Chronic allergic reaction in a red tattoo
 Status: shown in people and a hypothesis. The allergen is usually not present in the bottled ink. It is thought to form slowly in the skin (haptenization), possibly from a breakdown product of the pigment that binds to skin proteins. This is why patch tests with the ink are usually negative. Part of the molecule or ink involved: Azo pigments built on a Naphthol AS coupling component (3-hydroxy-2-naphthanilide). (Serup 2019; Serup 2014; Schubert 2023)
+
+Proposed explanation: Nickel or chromium allergy
+Status: shown in people and shown in the laboratory. Nickel and chromium are present as impurities in inks, especially iron oxide pigments, and are also shed from steel needles. Needle wear increased when tattooing with abrasive titanium dioxide white. Part of the molecule or ink involved: Nickel and chromium impurities; stainless-steel needle wear particles. (Wang 2021; Schreiver 2019; Serup 2019; Schubert 2023)
 
 Sources:
 - Wang 2021, Analytical survey of tattoo inks: a chemical and legal perspective with focus on sensitizing substances: https://doi.org/10.1111/cod.13913

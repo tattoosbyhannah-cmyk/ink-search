@@ -28,4 +28,7 @@ max_message_chars = 800
 max_sessions = 500        # conversations held in memory at once; the oldest idle one makes room
 session_minutes = 30      # an idle conversation is forgotten after this
 model_slots = 2           # answers being written by the model at the same time
+# Other addresses whose pages may use this chatbot. The chat box on the main website talks to
+# this machine from there. Leave empty if the page is served from the same address as web.py.
+allowed_origins = ["https://www.thescienceoftattooing.com", "https://thescienceoftattooing.com"]
 max_waiting = 8           # more than this many waiting for the model: visitors are asked to try again

@@ -24,7 +24,7 @@ class Site(unittest.TestCase):
         return TestClient(app)
 
     def start(self, c, consent=False):
-        return c.post("/api/start", json={"consent": consent}).json()
+        return c.post("/api/start", json={"agreed": True, "consent": consent}).json()
 
     def ask(self, c, s, text):
         return c.post("/api/chat", json={"session": s, "message": text})
@@ -85,6 +85,7 @@ class Site(unittest.TestCase):
                 text = files[0].read_text()
                 self.assertNotIn("Dana", text)
                 self.assertIn("kept on record by The Science of Tattooing", text)
+                self.assertIn("Agreed: This chat is for entertainment and research purposes only", text)
                 r = self.ask(c, yes["session"], "forget").json()
                 self.assertIn("Deleted", r["reply"])
                 self.assertEqual(list(Path(d).glob("chat-*.jsonl")), [])
@@ -101,7 +102,7 @@ class Site(unittest.TestCase):
 
     def test_new_conversations_are_limited(self):
         c = self.site(chats_per_hour=2)
-        self.assertEqual([c.post("/api/start", json={}).status_code for _ in range(3)], [200, 200, 429])
+        self.assertEqual([c.post("/api/start", json={"agreed": True}).status_code for _ in range(3)], [200, 200, 429])
 
     def test_long_and_empty_and_odd_messages(self):
         c = self.site(max_message_chars=50)
@@ -134,12 +135,38 @@ class Site(unittest.TestCase):
 
     def test_another_site_cannot_use_it(self):
         c = self.site()
-        r = c.post("/api/start", json={}, headers={"origin": "https://elsewhere.example"})
+        r = c.post("/api/start", json={"agreed": True}, headers={"origin": "https://elsewhere.example"})
         self.assertEqual(r.status_code, 403)
+        self.assertNotIn("access-control-allow-origin", r.headers)
+        self.assertEqual(c.options("/api/start", headers={"origin": "https://elsewhere.example"}).status_code, 403)
+
+    def test_the_main_website_can_use_it(self):
+        site = "https://www.thescienceoftattooing.com"
+        c = self.site(allowed_origins=[site])
+        pre = c.options("/api/start", headers={"origin": site, "access-control-request-method": "POST"})
+        self.assertEqual((pre.status_code, pre.headers["access-control-allow-origin"]), (204, site))
+        r = c.post("/api/start", json={"agreed": True}, headers={"origin": site})
+        self.assertEqual((r.status_code, r.headers["access-control-allow-origin"]), (200, site))
+        r = self.ask(c, "nope", "hello")                                           # errors can be read by the page too
+        self.assertEqual(c.post("/api/chat", json={"session": "x", "message": "hi"}, headers={"origin": site}).headers["access-control-allow-origin"], site)
+
+    def test_the_chat_does_not_start_until_the_disclaimer_is_agreed(self):
+        c = self.site()
+        for body in ({}, {"agreed": False}, {"consent": True}):
+            r = c.post("/api/start", json=body)
+            self.assertEqual(r.status_code, 403, body)
+            self.assertNotIn("session", r.json())
+        self.assertEqual(len(self.app.state.sessions), 0)
+        info = c.get("/api/info").json()
+        self.assertIn("entertainment and research purposes only", info["disclaimer"])
+        self.assertIn("medical or legal advice", info["disclaimer"])
+        page = (web.HERE / "static" / "index.html").read_text()
+        self.assertRegex(page, r'<input type="checkbox" id="ink-agree"')
+        self.assertRegex(page, r'<button[^>]*id="ink-begin"[^>]*disabled')
 
     def test_every_page_carries_the_protective_headers(self):
         c = self.site()
-        for path in ("/", "/static/app.js", "/api/info", "/healthz"):
+        for path in ("/", "/static/chat.js", "/static/chat.css", "/api/info", "/healthz"):
             r = c.get(path)
             self.assertEqual(r.status_code, 200, path)
             self.assertIn("default-src 'none'", r.headers["content-security-policy"])
@@ -152,7 +179,7 @@ class Site(unittest.TestCase):
         page = (web.HERE / "static" / "index.html").read_text()
         self.assertNotRegex(page, r"<script(?![^>]*\bsrc=)")
         self.assertNotRegex(page, r"(src|href)=\"https?://")
-        self.assertNotIn("innerHTML", (web.HERE / "static" / "app.js").read_text())
+        self.assertNotIn("innerHTML", (web.HERE / "static" / "chat.js").read_text())
 
     def test_a_failure_inside_the_program_is_not_shown(self):
         c = self.site()

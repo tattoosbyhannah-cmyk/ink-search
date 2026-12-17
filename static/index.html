@@ -4,40 +4,48 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
-<title>Tattoo ink chemistry | The Science of Tattooing</title>
-<link rel="stylesheet" href="/static/style.css">
+<title>Tattoo ink chat (preview) | The Science of Tattooing</title>
+<link rel="stylesheet" href="static/local.css">
 </head>
 <body>
-<header>
-  <p class="org">The Science of Tattooing</p>
-  <h1>What is in tattoo ink?</h1>
-  <p class="lede">An educational tool that answers questions about the chemistry of tattoo and permanent-makeup inks, from published safety data sheets and studies. It is not a medical service and gives no medical advice.</p>
-</header>
-<main>
-  <section id="welcome" aria-labelledby="before">
-    <h2 id="before">Before you start</h2>
-    <ul>
-      <li>This is not medical advice. In a medical emergency, call your local emergency number or go to an emergency department now.</li>
-      <li>Safety data sheets can be outdated or incomplete, and describe a published sheet, not the bottle in your hand.</li>
-      <li>Please do not type anyone's name or contact details.</li>
-    </ul>
-    <div id="consent-box" hidden>
-      <label><input type="checkbox" id="consent"> <span id="consent-text"></span></label>
-      <p class="small">Leave the box empty and nothing you type is saved.</p>
-    </div>
-    <button id="begin" type="button">Start</button>
-  </section>
-  <section id="chat" hidden aria-label="Conversation">
-    <div id="log" role="log" aria-live="polite"></div>
-    <form id="form" autocomplete="off">
-      <label for="box" class="sr">Your question</label>
-      <textarea id="box" rows="2" placeholder="For example: What is in Intenze Bright Red?" required></textarea>
-      <button id="send" type="submit">Ask</button>
-    </form>
-    <p class="small"><span id="saved"></span> Type <b>new</b> to start over<span id="forget-hint"> or <b>forget</b> to delete this conversation</span>.</p>
-  </section>
+<header class="site-header"><div class="wrap">
+<span class="brand"><span>The Science of Tattooing</span></span>
+<nav class="nav" aria-label="Main"><span>Preview of the chat as it appears on the Ink ingredients page</span></nav>
+</div></header>
+<main id="main">
+<section class="hero"><div class="wrap prose">
+<span class="label">Ink ingredients</span><h1>What's in tattoo ink?</h1>
+<p class="lead">Every tattoo ink is a mix of pigment particles suspended in a carrier, plus additives that keep it stable.</p>
+<!-- Tattoo ink chat. Uses the site's own styles.css; chat.css adds only what the chat needs. -->
+<link rel="stylesheet" href="static/chat.css">
+<div class="card ink-chat" id="ink-chat" data-api="">
+<span class="label">Ink ingredient chat</span><h3>Ask what's in a tattoo ink</h3>
+<p>Name a brand and shade, a pigment or an ingredient, and the chat looks it up in our database of published safety data sheets and studies.</p>
+<div id="ink-welcome">
+<ul class="ink-points">
+<li>A safety data sheet can be outdated or incomplete. It describes a published sheet, not the bottle in your hand.</li>
+<li>In a medical emergency, call your local emergency number or go to an emergency department now.</li>
+<li>Please do not type anyone's name or contact details.</li>
+</ul>
+<label class="ink-check"><input type="checkbox" id="ink-agree"> <span id="ink-agree-text">This chat is for entertainment and research purposes only. The chatbot does not give medical or legal advice.</span></label>
+<label class="ink-check" id="ink-consent-box" hidden><input type="checkbox" id="ink-consent"> <span id="ink-consent-text"></span></label>
+<div class="actions"><button class="btn btn-primary" id="ink-begin" type="button" disabled>Start the chat</button></div>
+<p class="ink-small" id="ink-status" role="status">Tick the box to start.</p>
+</div>
+<div id="ink-panel" hidden>
+<div id="ink-log" role="log" aria-live="polite" aria-label="Conversation" tabindex="0"></div>
+<form id="ink-form" autocomplete="off">
+<label class="label" for="ink-box">Your question</label>
+<div class="ink-row"><textarea id="ink-box" rows="2" placeholder="For example: What is in Intenze Bright Red?" required></textarea>
+<button class="btn btn-primary" id="ink-send" type="submit">Ask</button></div>
+</form>
+<p class="ink-small"><span id="ink-saved"></span> Type <b>new</b> to start over<span id="ink-forget-hint" hidden> or <b>forget</b> to delete this conversation</span>. Not medical or legal advice.</p>
+</div>
+<noscript><p class="ink-small">The chat needs JavaScript.</p></noscript>
+</div>
+<script src="static/chat.js" defer></script>
+</div></section>
 </main>
-<noscript><p class="lede">This page needs JavaScript to talk to the chatbot.</p></noscript>
-<script src="/static/app.js"></script>
+<footer class="site-footer"><div class="wrap"><p class="fine">Educational content only — not medical or legal advice.</p></div></footer>
 </body>
 </html>
