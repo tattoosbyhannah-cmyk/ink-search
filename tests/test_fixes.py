@@ -172,3 +172,48 @@ class UnclearNumbers(unittest.TestCase):
             self.assertNotIn("One more thing", self.bot.reply("World Famous red 07700900123"))
         finally:
             self.bot.ask_about_numbers = True
+
+
+class WeakSpots(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        from reply import Bot
+        cls.bot = Bot(use_model=False)
+
+    def setUp(self):
+        self.bot.reset()
+
+    def test_an_introduced_name_is_taken_out(self):
+        for said, name in (("I'm Dana Smith and my tattoo is swollen", "Dana"), ("I am Dana, my tattoo itches", "Dana"),
+                           ("my client Sarah has a rash on her tattoo", "Sarah"), ("call me Dana", "Dana"),
+                           ("Dr. Patel looked at it", "Patel"), ("my dermatologist Dr Amy Wong saw it", "Wong")):
+            text, taken = scrub(said)
+            self.assertEqual(taken, ["name"], said)
+            self.assertNotIn(name, text, said)
+
+    def test_ordinary_sentences_are_not_mistaken_for_names(self):
+        for said in ("I'm allergic to nickel", "I'm Allergic to nickel", "my client has a rash", "My Client Has A Rash",
+                     "I am worried about my Intenze tattoo", "my artist used World Famous Scarlet Red",
+                     "I'm not sure which Eternal Ink shade it was"):
+            self.assertEqual(scrub(said), (said, []), said)
+
+    def test_a_new_subject_after_an_ink_question_is_refused(self):
+        notice = self.bot.db.notices["out_of_scope"]["text"]
+        self.bot.reply("Why do red tattoos cause more allergic reactions?")
+        for q in ("is it safe to eat sushi?", "what is the weather like in France?", "is bitcoin a risky investment?"):
+            self.assertTrue(self.bot.reply(q).startswith(notice), q)
+        for q in ("is that proven?", "why does that happen?", "can you explain what that means?", "is it more common with laser removal?"):
+            self.assertNotIn(notice, self.bot.reply(q), q)
+
+    def test_white_ink_that_turns_yellow_is_a_question_about_white_ink(self):
+        out = self.bot.reply("Why does white tattoo ink turn yellow?")
+        m = self.bot.last["match"]
+        self.assertEqual((m.rule, m.family), ("general_chemistry", "white"))
+        self.assertIn("Titanium dioxide", out)
+        self.assertNotIn("Pigment Yellow 14", out.split("WHAT THE DATABASE SAYS")[0])
+
+    def test_sources_link_to_the_paper(self):
+        out = self.bot.reply("Why do red tattoos cause more allergic reactions?")
+        self.assertIn("https://doi.org/10.1111/cod.12317", out)
+        self.assertNotIn("consensus.app", out)
+        self.assertNotIn("utm_", out)

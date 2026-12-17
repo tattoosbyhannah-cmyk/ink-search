@@ -41,9 +41,18 @@ PHONE = r"(?<![\d-])\+?\d[\d\s().-]{7,}\d(?![\d-])"
 NAMED = (r"\b(?i:(?:my|his|her|their|the)\s+(?:(?:client|customer|artist|apprentice)'?s?\s+)?"
          r"name\s+(?:is|was)|names?:)\s+"
          r"(?P<name>[a-z][\w'-]*(?:\s+[A-Za-z][\w'-]*)?|[A-Z][\w'-]*\.?(?:\s+[A-Z][\w'-]*\.?){0,2})")
+# Names that are introduced: "I'm Dana", "my client Sarah", "Dr. Patel". These need the capital
+# letter, since "I'm allergic" and "my client has" are ordinary sentences.
+_PERSON = r"(?P<name>[A-Z][a-z'’-]+(?:\s+[A-Z][a-z'’-]+)?)"
+INTRODUCED = (r"\b(?:Dr|Mr|Mrs|Ms|Miss|Mx|Prof)\.?\s+" + _PERSON,        # first, so "Dr" is not read as the name
+              r"\b(?i:i['’]?m|i am|call me|my name['’]?s)\s+" + _PERSON,
+              r"\b(?i:my\s+(?:client|customer|artist|apprentice|tattooist|tattooer|friend|wife|husband|partner|daughter|son|"
+              r"mother|father|mom|mum|dad|sister|brother|girlfriend|boyfriend|doctor|dermatologist|gp|nurse))\s+" + _PERSON)
 # words that follow "name is" without being a name, and words that end a lowercase name
 NOT_A_NAME = set("not unknown private withheld secret irrelevant none nobody a an the on in of for it that this "
                  "what which printed listed written shown given important".split())
+NOT_INTRODUCED = set("dr mr mrs ms miss mx prof allergic sorry sure worried concerned itchy fine good okay ok here back new just really very so "
+                     "still also now going getting having looking asking wondering trying thinking not used wants says".split())
 AFTER_A_NAME = set("and but or so i my me we he she they it is was has had have who with from at on in to the a "
                    "an got came says said email phone call text tattoo ink".split())
 # A lot or batch number is kept, never taken for a phone number. It has to be announced
@@ -117,7 +126,7 @@ def _scrub(text):
         def f(m):
             if kind == "name":
                 words = m.group("name").split()
-                if words[0].lower() in NOT_A_NAME:
+                if words[0].lower() in NOT_A_NAME or (m.re.pattern != NAMED and words[0].lower() in AFTER_A_NAME | NOT_INTRODUCED):
                     return m.group(0)
                 if words[0][0].islower() and len(words) > 1 and words[1].lower() in AFTER_A_NAME | NOT_A_NAME:
                     removed.append(kind)        # "my name is dana and ...": only the first word is the name
@@ -137,7 +146,7 @@ def _scrub(text):
         return f
     for kind, pattern, group in (("link", LINK, 0), ("email address", EMAIL, 0),
                                  ("social handle", HANDLE, 0), ("phone number", PHONE, 0),
-                                 ("name", NAMED, "name")):
+                                 ("name", NAMED, "name"), *(("name", p, "name") for p in INTRODUCED)):
         out = re.sub(pattern, swap(kind, group), out)
     out = re.sub(r"\x00(\d+)\x00", lambda m: kept[int(m.group(1))], out)
     return out, sorted(set(removed)), unclear

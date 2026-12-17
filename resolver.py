@@ -47,6 +47,7 @@ TOPICS = {
     "infection": r"infections?|bacteria\w*|steril\w+|contaminat\w+|mold|recall\w*",
     "lymph": r"lymph nodes?|immune|vaccines?",
     "labels": r"accura\w+|mislabel\w*|unlisted|undeclared|labels?|labell?ing",
+    "discolor": r"turn\w* (?:yellow|gr[ae]y|green|blue|brown|black|pink|dark\w*)|discolou?r\w*|yellowing|yellowed|darken\w*|chang\w+ colou?rs?",
     "safety": r"safe|safer|safest|safety|danger\w*|harm\w*|toxic\w*|risks?|risky|hazard\w*|bad for",
 }
 # A data sheet cannot answer these, even when a brand is named.
@@ -59,6 +60,7 @@ CLASSES = {
 COMMON_NAMES = {"titanium dioxide": ["Pigment White 6"], "carbon black": ["Pigment Black 7"],
                 "iron oxides?": ["Pigment Red 101", "Pigment Yellow 42", "Pigment Black 11"],
                 "ultramarine": ["Pigment Blue 29"]}
+CHANGE = set("turn turns turned turning go goes went gone going become becomes became becoming looks looking".split())
 # Aliases that are also ordinary words: accept only when the context is clearly an ink.
 RISKY = {"world", "raw", "custom", "bio", "virgin", "ami", "dynamic", "empire", "eternal", "fusion", "perma", "electrum", "cosmo"}
 
@@ -199,6 +201,8 @@ class Resolver:
         for seq, fam in self.db.color_words.items():
             for i in range(len(words) - len(seq) + 1):
                 got = words[i:i + len(seq)]
+                if i and words[i - 1] in CHANGE:   # "white ink that turned yellow" is about white ink
+                    continue
                 if tuple(got) == seq or (len(seq) == 1 and got[0] == seq[0] + "s"):
                     key = (i + len(seq), len(seq))   # the last color word wins
                     if best is None or key > best[0]:

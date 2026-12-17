@@ -25,6 +25,13 @@ BARE_WHEN = re.compile(rf"{_ROUGH}(?:{_NUM}\s+{_UNIT}|{_MONTH}(?:\s+(?:19|20)\d\
 NOT_THE_TATTOO = re.compile(rf"\b(?:start\w*|began|begun|appear\w*|showed up|flar\w+|notic\w+|{TOPICS['symptoms']})\b", re.I)
 RETRIEVED = ("entry", "mechanism", "pigment", "carrier", "fda_additive", "breakdown")
 HAZARD_WORDS = re.compile(r"\b(hazard\w*|ghs|classif\w+|toxic\w*|irritat\w+|irritant|sensiti\w+|corrosi\w+|skin tests?|patch tests?)\b", re.I)
+# words a follow-up question is made of, which the database itself may not contain
+FOLLOW_UP = set("""why explain explained mean means meaning more detail details sure certain really happen happens happened so then
+ok okay thanks thank true false right wrong again else tell say said says give example examples simple simply words term terms
+understand understood clear clearer exactly actually still though too either both each every often usually always never
+likely unlikely possible possibly probably maybe much many little bit lot kind sort type types thing things stuff matter matters
+worry worried concern concerned bad good worse better same different difference differences compare compared happen long short
+sorry please hi hello hey question questions answer answers think thought believe heard read someone people person anyone told""".split())
 DONT_KNOW = re.compile(r"\b(do ?n[o']?t know|dunno|not sure|no idea|unsure|can ?n?[o']?t (remember|recall)|forgot|forget)\b", re.I)
 
 STATUS = {"shown_in_people": "shown in people", "shown_in_animals": "shown in animals",
@@ -370,7 +377,12 @@ class Bot:
     def source_list(self, used, symptoms=False):
         # paper titles can name a disease, so they are left out when the user describes symptoms
         title = lambda i: "" if symptoms else f", {self.db.refs[i]['title']}"
-        return "Sources:\n" + "\n".join(f"- {self.short(i)}{title(i)}: {self.db.refs[i]['url']}" for i in used)
+        return "Sources:\n" + "\n".join(f"- {self.short(i)}{title(i)}: {self.link(i)}" for i in used)
+
+    def link(self, i):
+        """The paper itself, by its DOI, in place of the search page it was read on."""
+        r = self.db.refs[i]
+        return f"https://doi.org/{r['doi']}" if r.get("doi") else re.sub(r"[?&]utm_[^&]*", "", r["url"]).rstrip("?&")
 
     # ---------------------------------------------------------------- replies
     def reply(self, msg):
@@ -500,8 +512,13 @@ class Bot:
     def in_scope(self, m, msg):
         """Ink chemistry only: the message names an ink, a pigment, an ingredient or a color, uses an ink word,
         or follows an ink question already answered in this chat."""
-        return bool(m.pigments or m.carriers or m.brand or m.unknown_brand or m.family or "class" in m.topics
-                    or rag.INK_WORDS.search(msg) or self.state.on_topic or self.state.complaint)
+        if (m.pigments or m.carriers or m.brand or m.unknown_brand or m.family or "class" in m.topics
+                or rag.INK_WORDS.search(msg) or self.state.complaint):
+            return True
+        if not self.state.on_topic:
+            return False
+        # a follow-up ("is that proven?") stays in scope; a new subject ("is it safe to eat sushi?") does not.
+        return not [w for w in rag.words(msg) if w not in self.rag.idf and w not in FOLLOW_UP and not self.resolver.topics(w)]
 
     def out_of_scope(self, m):
         parts = [self.db.notices["out_of_scope"]["text"]]
