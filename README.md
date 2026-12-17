@@ -104,7 +104,7 @@ Needs Python 3.12 and an OpenAI-compatible model server, such as
 Qwen3-14B (Q4_K_M).
 
 ```sh
-python3 -m venv venv && venv/bin/pip install httpx
+python3 -m venv venv && venv/bin/pip install -r requirements.txt
 venv/bin/python chatbot.py                 # chat; 'new' starts over, 'quit' leaves
 venv/bin/python chatbot.py --no-model      # database replies only, no model needed
 venv/bin/python chatbot.py --no-log        # do not keep a record of this conversation
@@ -112,7 +112,13 @@ venv/bin/python chat_report.py             # the record of saved chats; --reacti
 venv/bin/python run_tests.py               # the 31 test questions
 venv/bin/python check_all_products.py      # ask about all 916 single-product sheets
 venv/bin/python -m unittest discover -s tests -t .
+venv/bin/python web.py                     # the web page, at http://127.0.0.1:8000
+venv/bin/python make_review_packet.py      # docs/medical_review.md, for the expert review
 ```
+
+The web page keeps no record of conversations unless `[web] log_chats` is switched on and the
+visitor agrees. `DEPLOY.md` covers putting it on a server and the checklist to finish first;
+`docs/TESTING.md` is a guide for the people who try it before then.
 
 Set the model address in `config.toml` (`model_url`); nothing else needs editing to change
 models. API keys are read from environment variables, never hard-coded; see `.env.example`.
@@ -141,7 +147,8 @@ where they are announced ("my client name is ..."). Each turn lists what was rem
 see it happened. A chat is known only by its date and a random id, and nothing is ever sent
 anywhere — the files stay on this machine and `chats/` is excluded from this repository.
 
-An announced name is removed however it is typed: "My name is Dana Smith", "my name is dana
+A name that is introduced with a capital letter ("I'm Dana", "my client Sarah", "Dr. Patel") is
+removed as well. An announced name is removed however it is typed: "My name is Dana Smith", "my name is dana
 smith" and "NAME: DANA" are all caught. A lot or batch number that is announced ("lot
 20190412-0031-77", "batch # BK-5521") is never taken for a phone number: it is kept as typed and
 listed under `lot_numbers` on the turn, in the summary and in `summary.csv`.

@@ -13,3 +13,19 @@ ask_for_details = true    # ask the optional questions after someone describes a
 temperature = 0.2
 max_tokens = 500
 timeout_seconds = 240
+
+# The website (web.py). It listens on this machine only; a web server in front of it (Caddy or
+# nginx) provides the https address. See DEPLOY.md.
+[web]
+host = "127.0.0.1"
+port = 8000
+log_chats = false         # the website keeps no record unless this is true AND the visitor ticks the box
+trust_proxy = false       # true only behind your own web server, so visitors are told apart by X-Forwarded-For
+messages_per_minute = 8   # for each visitor
+messages_per_day = 150
+chats_per_hour = 20       # new conversations for each visitor
+max_message_chars = 800
+max_sessions = 500        # conversations held in memory at once; the oldest idle one makes room
+session_minutes = 30      # an idle conversation is forgotten after this
+model_slots = 2           # answers being written by the model at the same time
+max_waiting = 8           # more than this many waiting for the model: visitors are asked to try again

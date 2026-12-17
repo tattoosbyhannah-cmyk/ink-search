@@ -244,3 +244,14 @@ class Optional(unittest.TestCase):
         self.log.turn("Intenze Bright Red", "x", {"match": Match(brand="Intenze")})
         self.log.close()
         self.assertEqual(len(list(self.dir.glob("chat-*.jsonl"))), 1)
+
+
+class ModelText(unittest.TestCase):
+    def test_a_reply_the_model_helped_write_is_recorded(self):
+        """Bot.last carries the model's text as a dict of fields; writing the record must not fail on it."""
+        with tempfile.TemporaryDirectory() as d:
+            log = ChatLog({"log_folder": d})
+            turn = log.turn("why do red tattoos itch", "a reply",
+                            {"match": Match(), "drafts": 1, "guard": [], "fallback": False,
+                             "model_text": {"direct_answer": "Red azo pigments are documented. Write to x@example.com"}})
+            self.assertEqual(turn["model"]["text"], "Red azo pigments are documented. Write to [email address removed]")

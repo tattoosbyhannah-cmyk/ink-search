@@ -79,10 +79,13 @@ Rules:
 
 
 class Bot:
-    def __init__(self, use_model=True, today=None):
-        self.db, self.state = Database(), State()
-        self.resolver, self.use_model = Resolver(self.db), use_model
-        self.rag = rag.Index(self.db)      # every record as a passage, for questions the fixed topics do not cover
+    def __init__(self, use_model=True, today=None, shared=None):
+        """shared: another Bot whose database and index this one reads, so a website can give every visitor
+        their own conversation without loading the files again. Nothing in them is changed while chatting."""
+        self.state, self.use_model = State(), use_model
+        self.db = shared.db if shared else Database()
+        self.resolver = shared.resolver if shared else Resolver(self.db)
+        self.rag = shared.rag if shared else rag.Index(self.db)   # every record as a passage, for questions the fixed topics do not cover
         self.year = (today or datetime.date.today()).year
         self.last = {}
         self.ask_about_numbers = True      # chatbot.py switches this off when no record is kept
@@ -310,6 +313,8 @@ class Bot:
                 bad.append('do not write "nickel free"')
             if re.search(r"(?<!not )\bcauses? cancer|proven (harmful|dangerous)|\bI recommend\b|(according to|based on) MoCRA", text, re.I):
                 bad.append("a sentence states something the rules forbid (cause of cancer, proven harm, a recommendation, or MoCRA as a source)")
+            if re.search(r"https?:|www\.|\b[\w-]+\.(com|org|net|io|gov|edu)\b", text, re.I):
+                bad.append("do not write web addresses; the sources are printed below your text")
             if re.search(r"C1=|=C\(|\(=O\)", text):
                 bad.append("do not write chemical line notation")
             if m.rule == "symptoms" and re.search(r"diagnos|\byou (may |might |could |likely |probably )?have (an?|sarcoid|developed)\b|it is an allergy|sarcoid", text, re.I):

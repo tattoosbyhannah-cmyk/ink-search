@@ -155,8 +155,9 @@ def _scrub(text):
 class ChatLog:
     """Writes one file per conversation. Does nothing at all when switched off."""
 
-    def __init__(self, config, on=True, now=None):
+    def __init__(self, config, on=True, now=None, notice=NOTICE):
         s = settings(config)
+        self.notice = notice            # what the person was told about the record, kept with it
         self.on = bool(s["on"]) and on
         self.folder, self.keep_text = Path(s["folder"]), bool(s["keep_text"])
         self.ask_for_details = bool(s["ask_for_details"])
@@ -186,7 +187,7 @@ class ChatLog:
         self.id = f"{stamp}-{uuid.uuid4().hex[:6]}"
         self.path = self.folder / f"chat-{self.id}.jsonl"
         self._write(dict(record="start", chat=self.id, at=self.started.isoformat(timespec="seconds"),
-                         full_text=self.keep_text, notice=NOTICE))
+                         full_text=self.keep_text, notice=self.notice))
 
     def turn(self, question, reply, last=None, seconds=None, error=None, state=None):
         """Record one question and reply.
@@ -197,6 +198,9 @@ class ChatLog:
         question, taken_out = scrub(question)
         reply, _ = scrub(reply)
         m = (last or {}).get("match")
+        written = (last or {}).get("model_text")        # the model's fields, such as {"direct_answer": "..."}
+        if isinstance(written, dict):
+            written = " ".join(str(v) for v in written.values())
         given = {k: scrub(v)[0] for k, v in ((last or {}).get("given") or {}).items()}
         self.given.update(given)
         found = dict(rule=getattr(m, "rule", ""), basis=getattr(m, "basis", ""),
@@ -215,7 +219,7 @@ class ChatLog:
                                            re.findall(REACTION, question or "", re.I))),
                       who=self.who(question or ""),
                       model=dict(drafts=(last or {}).get("drafts"),
-                                 text=scrub((last or {}).get("model_text"))[0] if self.keep_text else None,
+                                 text=scrub(written)[0] if self.keep_text else None,
                                  guard=[g["broke"] for g in (last or {}).get("guard", [])],
                                  fallback=(last or {}).get("fallback")))
         if self.keep_text:

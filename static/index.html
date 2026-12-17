@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Tattoo ink chemistry | The Science of Tattooing</title>
+<link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+<header>
+  <p class="org">The Science of Tattooing</p>
+  <h1>What is in tattoo ink?</h1>
+  <p class="lede">An educational tool that answers questions about the chemistry of tattoo and permanent-makeup inks, from published safety data sheets and studies. It is not a medical service and gives no medical advice.</p>
+</header>
+<main>
+  <section id="welcome" aria-labelledby="before">
+    <h2 id="before">Before you start</h2>
+    <ul>
+      <li>This is not medical advice. In a medical emergency, call your local emergency number or go to an emergency department now.</li>
+      <li>Safety data sheets can be outdated or incomplete, and describe a published sheet, not the bottle in your hand.</li>
+      <li>Please do not type anyone's name or contact details.</li>
+    </ul>
+    <div id="consent-box" hidden>
+      <label><input type="checkbox" id="consent"> <span id="consent-text"></span></label>
+      <p class="small">Leave the box empty and nothing you type is saved.</p>
+    </div>
+    <button id="begin" type="button">Start</button>
+  </section>
+  <section id="chat" hidden aria-label="Conversation">
+    <div id="log" role="log" aria-live="polite"></div>
+    <form id="form" autocomplete="off">
+      <label for="box" class="sr">Your question</label>
+      <textarea id="box" rows="2" placeholder="For example: What is in Intenze Bright Red?" required></textarea>
+      <button id="send" type="submit">Ask</button>
+    </form>
+    <p class="small"><span id="saved"></span> Type <b>new</b> to start over<span id="forget-hint"> or <b>forget</b> to delete this conversation</span>.</p>
+  </section>
+</main>
+<noscript><p class="lede">This page needs JavaScript to talk to the chatbot.</p></noscript>
+<script src="/static/app.js"></script>
+</body>
+</html>
