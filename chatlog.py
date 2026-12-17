@@ -36,8 +36,20 @@ LINK = r"https?://\S+|\bwww\.[\w.-]+\.\w+\S*"
 HANDLE = r"(?<![\w.@])@[A-Za-z][\w.]{2,}"
 EMAIL = r"[\w.+-]+@[\w-]+\.[\w.-]+"
 PHONE = r"(?<![\d-])\+?\d[\d\s().-]{7,}\d(?![\d-])"
-NAMED = (r"\b(?:(?:my|his|her|their|the)\s+(?:(?:client|customer|artist|apprentice)'?s?\s+)?"
-         r"name\s+(?:is|was)|names?:)\s+(?P<name>[A-Z][\w'-]*\.?(?:\s+[A-Z][\w'-]*\.?){0,2})")
+# A name is found where it is announced, however it is typed: "My name is Dana Smith",
+# "my name is dana smith", "NAME: DANA". A capital letter is not needed.
+NAMED = (r"\b(?i:(?:my|his|her|their|the)\s+(?:(?:client|customer|artist|apprentice)'?s?\s+)?"
+         r"name\s+(?:is|was)|names?:)\s+"
+         r"(?P<name>[a-z][\w'-]*(?:\s+[A-Za-z][\w'-]*)?|[A-Z][\w'-]*\.?(?:\s+[A-Z][\w'-]*\.?){0,2})")
+# words that follow "name is" without being a name, and words that end a lowercase name
+NOT_A_NAME = set("not unknown private withheld secret irrelevant none nobody a an the on in of for it that this "
+                 "what which printed listed written shown given important".split())
+AFTER_A_NAME = set("and but or so i my me we he she they it is was has had have who with from at on in to the a "
+                   "an got came says said email phone call text tattoo ink".split())
+# A lot or batch number is kept, never taken for a phone number. It has to be announced
+# ("lot 20190412-0031-77", "batch no. AB1234"), since a bare run of digits could be either.
+LOT = (r"\b(?:lot|batch)(?:\s*(?:numbers?|nos?\.?|num\.?|code|id))?\s*(?:is|was|:|#|=)?\s*#?\s*"
+       r"(?P<lot>(?=[A-Z0-9/.-]*\d)[A-Z0-9][A-Z0-9/.-]*[A-Z0-9])")
 CAS = r"\d{2,7}-\d{2}-\d"       # a CAS number is digits and dashes but is not a phone number
 
 # Who is asking, in their own words. The phrase that matched is kept so you can check it.
@@ -59,7 +71,8 @@ INTAKE = [("tattooed_on", "When was the tattoo done? (a date, or how long ago)")
 INTAKE_INTRO = ("Before you go: may I note a few details for the record? They are optional and "
                 "anonymous. Press Enter to skip any question, or type 'skip' to skip them all.")
 STOP = ("skip", "no thanks", "no thank you", "stop", "prefer not to say", "rather not", "n/a", "na")
-YES, NO = r"\b(yes|yeah|yep|yup|she did|he did|they did|seen|saw)\b", r"\b(no|nope|not yet|none|never|nobody)\b"
+YES = r"\b(yes|yeah|yep|yup|she did|he did|they did|seen|saw|went|visited|been)\b"
+NO = r"\b(no|nope|not|none|never|nobody|neither|without)\b|\b\w+n['’]t\b|\b(?:dont|didnt|hasnt|havent|isnt|wasnt|wont|cant)\b"
 UNITS = {"hour": 1 / 24, "day": 1, "week": 7, "fortnight": 14, "month": 30.44, "year": 365.25}
 
 
@@ -70,25 +83,64 @@ def settings(config):
                 ask_for_details=config.get("ask_for_details", True))
 
 
+# Words that mark a number as one to call. Without them, and without a leading "+" or brackets,
+# a long number could as well be a lot number, so the chatbot asks instead of deciding.
+PHONE_CUE = (r"\b(call|ring|phone|telephone|tel|text|sms|whats\s*app|mobile|cell|reach|contact|fax|"
+             r"(?:my|his|her|their|the)\s+(?:number|no\.?|digits))\b[^.?!\d]{0,25}$")
+
+
+def unclear_numbers(text):
+    """Long numbers with nothing to say what they are: not announced as a lot, not marked as a phone."""
+    return _scrub(text)[2]
+
+
+def lot_numbers(text):
+    """Every lot or batch number announced in the text, as typed, in order, once each."""
+    return list(dict.fromkeys(m.group("lot").rstrip(".") for m in re.finditer(LOT, text or "", re.I)))
+
+
 def scrub(text):
     """Take out contact details and announced names. Returns (text, what was taken out)."""
+    return _scrub(text)[:2]
+
+
+def _scrub(text):
     if not text:
-        return text, []
-    out, removed = text, []
+        return text, [], []
+    removed, kept, unclear = [], [], []
+    def hold(m):                        # set lot numbers aside so nothing below can touch them
+        kept.append(m.group("lot"))
+        start, end = m.span("lot")
+        return m.group(0)[:start - m.start()] + f"\x00{len(kept) - 1}\x00" + m.group(0)[end - m.start():]
+    out = re.sub(LOT, hold, text, flags=re.I)
     def swap(kind, group=0):
         def f(m):
+            if kind == "name":
+                words = m.group("name").split()
+                if words[0].lower() in NOT_A_NAME:
+                    return m.group(0)
+                if words[0][0].islower() and len(words) > 1 and words[1].lower() in AFTER_A_NAME | NOT_A_NAME:
+                    removed.append(kind)        # "my name is dana and ...": only the first word is the name
+                    start = m.start("name") - m.start()
+                    return m.group(0)[:start] + "[name removed] " + " ".join(words[1:])
             if kind == "phone number" and (re.fullmatch(CAS, m.group(0).strip())
                                            or len(re.sub(r"\D", "", m.group(0))) < 9):
                 return m.group(0)       # a CAS number, a year or a measurement, not a number to call
-            removed.append(kind)
+            label = kind
+            if kind == "phone number" and not (m.group(0).lstrip().startswith("+") or re.search(r"[()]", m.group(0))
+                                               or re.search(PHONE_CUE, m.string[:m.start()], re.I)):
+                label = "unidentified number"       # held back until the person says what it is
+                unclear.append(m.group(0).strip())
+            removed.append(label)
             start, end = m.span(group)
-            return m.group(0)[:start - m.start()] + f"[{kind} removed]" + m.group(0)[end - m.start():]
+            return m.group(0)[:start - m.start()] + f"[{label} removed]" + m.group(0)[end - m.start():]
         return f
     for kind, pattern, group in (("link", LINK, 0), ("email address", EMAIL, 0),
                                  ("social handle", HANDLE, 0), ("phone number", PHONE, 0),
                                  ("name", NAMED, "name")):
         out = re.sub(pattern, swap(kind, group), out)
-    return out, sorted(set(removed))
+    out = re.sub(r"\x00(\d+)\x00", lambda m: kept[int(m.group(1))], out)
+    return out, sorted(set(removed)), unclear
 
 
 class ChatLog:
@@ -118,6 +170,7 @@ class ChatLog:
         self.on = self.allowed
         self.started, self.turns = self.now(), []
         self.intake, self.asked_for_details = None, False
+        self.given = {}                 # details already given while chatting, such as when it was done
         if not self.on:
             return
         stamp = self.started.strftime("%Y%m%d-%H%M%S")
@@ -135,17 +188,20 @@ class ChatLog:
         question, taken_out = scrub(question)
         reply, _ = scrub(reply)
         m = (last or {}).get("match")
+        given = {k: scrub(v)[0] for k, v in ((last or {}).get("given") or {}).items()}
+        self.given.update(given)
         found = dict(rule=getattr(m, "rule", ""), basis=getattr(m, "basis", ""),
-                     brand=getattr(m, "brand", "") or getattr(m, "unknown_brand", ""),
+                     brand=getattr(m, "brand", "") or scrub(getattr(m, "unknown_brand", ""))[0],
                      brand_in_conversation=getattr(state, "brand", ""),
                      product=(getattr(m, "record", None) or {}).get("product", ""),
-                     shade=getattr(m, "shade", "") or getattr(m, "unmatched_shade", ""),
+                     shade=scrub(getattr(m, "shade", "") or getattr(m, "unmatched_shade", ""))[0],
                      family=getattr(m, "family", ""), topics=sorted(getattr(m, "topics", []) or []),
                      pigments=list(getattr(m, "pigments", []) or []),
                      carriers=list(getattr(m, "carriers", []) or []))
         record = dict(record="turn", chat=getattr(self, "id", ""), n=len(self.turns) + 1,
                       at=self.now().isoformat(timespec="seconds"), seconds=seconds, error=error,
-                      found=found, taken_out=taken_out,
+                      found=found, taken_out=taken_out, given=given,
+                      lot_numbers=list(dict.fromkeys(lot_numbers(question) + list((last or {}).get("lots") or []))),
                       reactions=sorted(set(w.lower() for w in
                                            re.findall(REACTION, question or "", re.I))),
                       who=self.who(question or ""),
@@ -174,8 +230,10 @@ class ChatLog:
             return None
         self.asked_for_details = True
         say("\n" + INTAKE_INTRO)
-        answers, skipped = {}, []
+        answers, skipped = dict(self.given), []
         for key, question in INTAKE:
+            if key in answers:          # already said while chatting: not asked again
+                continue
             try:
                 given = (ask(f"  {question} ") or "").strip()
             except (EOFError, KeyboardInterrupt):
@@ -207,16 +265,29 @@ class ChatLog:
                 return round(float(m.group(1)) * UNITS[m.group(2).lower()], 2)
             return 0.0 if re.search(r"\b(straight away|immediately|same day|that day|at once)\b",
                                     text or "", re.I) else None
-        doctor = answers.get("saw_a_doctor", "")
+        def seen(text):
+            """True / False / None. "not seen yet" and "nobody has seen it" are a no; a mixed
+            answer such as "no, but I saw a pharmacist" is left unread rather than guessed."""
+            text = (text or "").strip().lower()
+            first = re.match(r"\W*(\w+)", text)
+            first = first.group(1) if first else ""
+            yes = bool(re.search(r"\b(yes|yeah|yep|yup)\b", text))
+            no, did = bool(re.search(NO, text)), bool(re.search(YES, text))
+            if first in ("yes", "yeah", "yep", "yup"):
+                return True
+            if first in ("no", "nope"):
+                return None if re.search(r"\b(but|except|only|although|though)\b", text) else False
+            if no:
+                return None if yes else False
+            return True if did else None
         return dict(tattoo_days_ago=days(answers.get("tattooed_on")),
                     started_after_days=days(answers.get("started_after")),
                     tattooed_on_date=(m.group(0) if (m := re.search(r"\d{4}-\d{2}-\d{2}", answers.get("tattooed_on", ""))) else None),
-                    saw_a_doctor=True if re.search(YES, doctor, re.I) else
-                                 False if re.search(NO, doctor, re.I) else None)
+                    saw_a_doctor=seen(answers.get("saw_a_doctor")))
 
     def forget(self):
         """Delete this conversation's file at the person's request, and keep nothing in memory."""
-        path, self.turns, self.intake = self.path, [], None
+        path, self.turns, self.intake, self.given = self.path, [], None, {}
         if self.on and path and Path(path).exists():
             Path(path).unlink()
         self.on = False                 # nothing more is written unless a new chat is started
@@ -249,14 +320,17 @@ class ChatLog:
             colors=pick("family"), pigments=spread("pigments"), carriers=spread("carriers"),
             topics=spread("topics"),
             reactions_described=sorted({w for t in self.turns for w in t["reactions"]}),
+            lot_numbers=list(dict.fromkeys(
+                [x for t in self.turns for x in t.get("lot_numbers", [])]
+                + [x for a in ((self.intake or {}).get("answers") or {}).values() for x in lot_numbers(a)])),
             asked_about_symptoms=any("symptoms" in t["found"]["topics"] for t in self.turns),
             who=[w for t in self.turns for w in t["who"]],
             rules=sorted({t["found"]["rule"] for t in self.turns if t["found"]["rule"]}),
             model_drafts=sum(t["model"]["drafts"] or 0 for t in self.turns),
             model_openings_dropped=sum(1 for t in self.turns if t["model"]["fallback"]),
             errors=[t["error"] for t in self.turns if t["error"]],
-            details=(self.intake or {}).get("answers") or {},
-            details_read_as=(self.intake or {}).get("read_as") or {},
+            details=(self.intake or {}).get("answers") or dict(getattr(self, "given", {})),
+            details_read_as=(self.intake or {}).get("read_as") or self.read_details(getattr(self, "given", {})),
             asked_for_details=self.asked_for_details,
             taken_out=sorted({x for t in self.turns for x in t.get("taken_out", [])}),
             full_text=self.keep_text,

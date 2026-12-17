@@ -11,14 +11,45 @@ The Science of Tattooing. It is not a medical service and gives no medical advic
 
 The program, not the language model, does the lookup and writes every fact. It finds the
 ink, reads the ingredients, pulls the matching study findings and citations, and inserts
-the required notices word for word from `data/chatbot_instructions.json`. The model is
-given only the records found, and only writes a short opening to general questions; a
-guard checks that opening and drops it if it strays. If no ink matches, the program asks
-for the brand and shade instead of letting the model guess.
+the required notices word for word from `data/chatbot_instructions.json`. If no ink matches,
+the program asks for the brand and shade instead of letting the model guess.
 
 A safety data sheet lists only what the maker disclosed, and independent testing has found
 US tattoo ink labels to be frequently inaccurate. Many sheets here are years old. Every
 reply that names a brand says so, with the sheet dates and sources.
+
+### What the model does (retrieval, not training)
+
+The model is not trained or fine-tuned on the database. It is given the records that answer the
+question at the moment it is asked, which is called retrieval-augmented generation (RAG), so a
+change to the data files takes effect the next time the chatbot starts and nothing has to be
+retrained. `rag.py` turns every record into a short passage: pigments, carrier ingredients,
+FDA-listed color additives, complication entries, proposed mechanisms and breakdown products
+from the three data files, plus hazard ratings and skin-test results that the ingest scripts
+collected from PubChem and NICEATM ICE into `data/ink.db`, each with its source and the date it
+was retrieved. Passages are found by their words (BM25), with no second model.
+
+For a general question the fixed topics pick records first, as before; retrieval fills in what
+they did not pick, and answers questions no fixed topic covers. The model then writes a short
+opening in a professional, educational tone from those records only, and the program prints
+the records, studies and sources underneath. A guard checks the opening: a pigment, number or
+health effect that is not in the records, the words safe or approved, a diagnosis, a named
+brand, and the other rules in `reply.py` each send it back, and after three failed drafts it
+is dropped and the database text stands alone. Replies about a named ink are still written
+entirely by the program.
+
+Hazard ratings follow `hazard_data_rules`: they are shown only for a substance the question
+names, each source separately, never when the registries tie the PubChem compound to another
+CAS number, and always with the note that a missing or "Not Classified" rating is not a finding
+of safety. ChemicalBook data and the openFDA reports are not given to the model.
+
+**Ink chemistry only.** A question has to name an ink, a pigment, an ingredient or a color, use
+an ink word, or follow an ink question already answered. Anything else gets the fixed
+`out_of_scope` notice and the model is not asked at all.
+
+**Offline.** The chatbot uses the internet only through what the ingest scripts collected
+beforehand. While chatting it reads local files and talks to the local model; nothing a person
+types leaves the machine.
 
 ## The data
 
@@ -110,6 +141,14 @@ where they are announced ("my client name is ..."). Each turn lists what was rem
 see it happened. A chat is known only by its date and a random id, and nothing is ever sent
 anywhere — the files stay on this machine and `chats/` is excluded from this repository.
 
+An announced name is removed however it is typed: "My name is Dana Smith", "my name is dana
+smith" and "NAME: DANA" are all caught. A lot or batch number that is announced ("lot
+20190412-0031-77", "batch # BK-5521") is never taken for a phone number: it is kept as typed and
+listed under `lot_numbers` on the turn, in the summary and in `summary.csv`.
+A long number with nothing to say what it is, such as a bare "20190412-0031-77", is not guessed
+at: it is held out of the record as `[unidentified number removed]` and the chatbot asks whether
+it is a lot or batch number or a phone number. "lot" logs it; "phone", or no answer, leaves it out.
+
 A name typed with nothing to mark it as one cannot be found: "Dana came in on Tuesday" reads
 like any other sentence. That is why the chatbot still asks people not to type names, and why
 you should read what you are about to share. Removing contact details is not the same as
@@ -125,10 +164,20 @@ anonymising a record: a date, a body area and an ink can still point to one pers
 | `log_full_text = false` | keeps the summaries and reaction words but none of the typed text |
 | `ask_for_details = false` | never asks the questions below |
 
+### When somebody describes a reaction
+
+Every reply to a described reaction starts with the medical warning from
+`data/chatbot_instructions.json` (`medical_warning`): this is not medical advice, an emergency
+needs emergency care now, and any other concern needs a medical professional. The same warning is
+shown once when a chat starts. The reply then asks for whatever is still missing: the brand and
+color of ink used, and when the tattoo was done. The answers are looked up as part of the same
+complaint, and the date is kept in the record (`given` on the turn, `details` in the summary).
+"It started itching 2 days ago" is read as when the reaction began, not when the tattoo was done.
+
 When somebody has described a reaction, the chatbot asks once, at the end, for four details a
 case report needs: when the tattoo was done, the body area, how long after it started, and
 whether a doctor has seen it. Each question can be passed over with Enter, or all of them
-refused with `skip`, and nobody is asked twice. Answers are kept in the person's own words, with
+refused with `skip`, and nobody is asked twice. A detail already given while chatting is not asked for again. Answers are kept in the person's own words, with
 a plain reading beside them (`started_after_days`, `saw_a_doctor`) — never instead of them.
 
 **What people type here is still health information about a real person.** The chatbot says so
@@ -139,5 +188,5 @@ ink caused it.
 
 ## Reviewer notes
 
-The complication wording, and the symptom, cancer and MRI replies, should be read by a
+The complication wording, the medical warning, and the symptom, cancer and MRI replies, should be read by a
 dermatologist or toxicologist before this is shown to the public.

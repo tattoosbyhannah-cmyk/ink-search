@@ -118,6 +118,9 @@ class State:
     offer: tuple = None                              # ("other_brands", family)
     brands_seen: set = field(default_factory=set)
     testing_mentioned: set = field(default_factory=set)
+    pending_numbers: list = field(default_factory=list)   # typed numbers the bot has asked about
+    on_topic: bool = False                           # an ink question has been answered in this chat
+    complaint: dict = None                           # set once a reaction is described: when, brand, color
 
 
 def find_seq(seq, words):
@@ -272,6 +275,12 @@ class Resolver:
     # --- the six rules ---------------------------------------------------------
     def resolve(self, msg, state):
         m = self._resolve(msg, state)
+        # an answer to "which brand and color was used?" belongs to the reaction already described
+        if state.complaint and m.rule != "no_match" and not (m.topics or m.pigments or m.carriers) \
+                and (m.brand or m.unknown_brand or m.family):
+            m.topics.add("symptoms")
+            if not m.brand:
+                m.basis, m.rule = m.rule, "symptoms"
         if m.brand and "symptoms" in m.topics and m.rule != "no_match":
             m.basis, m.rule = m.rule, "symptoms"
         return m

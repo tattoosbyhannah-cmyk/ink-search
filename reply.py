@@ -3,7 +3,29 @@ Replies about an ink are written entirely by code. The model writes only the sho
 import datetime, re
 from collections import Counter, defaultdict
 import llm
-from resolver import Database, Resolver, State, toks
+import rag
+from chatlog import unclear_numbers
+from resolver import Database, Resolver, State, TOPICS, toks
+from resolver import STOP as RESOLVER_STOP
+
+# When a tattoo was done, as people write it. Used only for the record of a described reaction.
+_NUM = r"(?:\d+(?:\.\d+)?|an?|one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve|a few|(?:a )?couple(?: of)?|several)"
+_UNIT = r"(?:hours?|days?|weeks?|wks?|months?|years?|yrs?)"
+_MONTH = (r"(?:jan(?:uary)?|feb(?:ruary)?|mar(?:ch)?|apr(?:il)?|may|june?|july?|aug(?:ust)?|sep(?:t(?:ember)?)?|"
+          r"oct(?:ober)?|nov(?:ember)?|dec(?:ember)?)")
+_ROUGH = r"(?:(?:about|around|roughly|almost|nearly|maybe|just over|just under|over|under)\s+)?"
+WHEN = re.compile(rf"\b{_ROUGH}(?:{_NUM}\s+{_UNIT}\s+ago|yesterday|today|this morning|"
+                  rf"last\s+(?:night|week|weekend|month|year|spring|summer|autumn|fall|winter|{_MONTH})|"
+                  rf"\d{{4}}-\d{{2}}-\d{{2}}|\d{{1,2}}[/.]\d{{1,2}}[/.]\d{{2,4}}|"
+                  rf"(?:in|on|since)\s+(?:(?:early|late|mid)[ -])?(?:(?:the\s+)?\d{{1,2}}(?:st|nd|rd|th)?\s+(?:of\s+)?)?{_MONTH}"
+                  rf"(?:\s+\d{{1,2}}(?:st|nd|rd|th)?)?,?(?:\s+(?:19|20)\d\d)?|in\s+(?:19|20)\d\d)\b", re.I)
+# a whole message that is only a time, in answer to "when was the tattoo done?"
+BARE_WHEN = re.compile(rf"{_ROUGH}(?:{_NUM}\s+{_UNIT}|{_MONTH}(?:\s+(?:19|20)\d\d)?|(?:19|20)\d\d)", re.I)
+# "it started itching 2 days ago" is when the reaction began, not when the tattoo was done
+NOT_THE_TATTOO = re.compile(rf"\b(?:start\w*|began|begun|appear\w*|showed up|flar\w+|notic\w+|{TOPICS['symptoms']})\b", re.I)
+RETRIEVED = ("entry", "mechanism", "pigment", "carrier", "fda_additive", "breakdown")
+HAZARD_WORDS = re.compile(r"\b(hazard\w*|ghs|classif\w+|toxic\w*|irritat\w+|irritant|sensiti\w+|corrosi\w+|skin tests?|patch tests?)\b", re.I)
+DONT_KNOW = re.compile(r"\b(do ?n[o']?t know|dunno|not sure|no idea|unsure|can ?n?[o']?t (remember|recall)|forgot|forget)\b", re.I)
 
 STATUS = {"shown_in_people": "shown in people", "shown_in_animals": "shown in animals",
           "shown_in_laboratory": "shown in the laboratory", "hypothesis": "a hypothesis"}
@@ -33,7 +55,8 @@ PN = re.compile(r"\bPigment (?:Red|Yellow|Orange|Blue|Green|Violet|White|Black|B
 
 SYSTEM = """{role}
 
-You write only a few short sentences. The program itself prints the warnings, ingredient lists, study findings, sources and notices, so never repeat those.
+You answer only questions about the chemistry of tattoo and permanent-makeup inks. If the question is about anything else, say only that you can answer ink chemistry questions.
+You write in a professional, educational tone, as a careful teacher would: accurate, calm, and clear to a reader with no chemistry background. Keep to the length asked for. The program itself prints the warnings, ingredient lists, study findings, sources and notices, so never repeat those.
 RECORDS below is your only source of facts. If RECORDS does not cover something, say the database does not cover it. Never use your own knowledge and never add an explanation, cause or health effect that RECORDS does not state.
 
 Rules:
@@ -52,8 +75,10 @@ class Bot:
     def __init__(self, use_model=True, today=None):
         self.db, self.state = Database(), State()
         self.resolver, self.use_model = Resolver(self.db), use_model
+        self.rag = rag.Index(self.db)      # every record as a passage, for questions the fixed topics do not cover
         self.year = (today or datetime.date.today()).year
         self.last = {}
+        self.ask_about_numbers = True      # chatbot.py switches this off when no record is kept
 
     def reset(self):
         self.state = State()
@@ -349,17 +374,66 @@ class Bot:
 
     # ---------------------------------------------------------------- replies
     def reply(self, msg):
+        """One reply. A long number with nothing to say what it is gets a question, not a guess."""
+        st = self.state
+        asked, st.pending_numbers = st.pending_numbers, []
+        if asked:
+            not_lot = re.search(r"\b(not|no|isn['’]?t|neither)\b[^.]{0,20}\b(lot|batch)\b", msg, re.I)
+            if re.search(r"\b(lot|batch)\b", msg, re.I) and not not_lot:
+                self.last = {"rule": "number_classified", "drafts": 0, "fallback": False, "lots": asked}
+                out = f"Thank you. Noted as a lot or batch number: {', '.join(asked)}."
+                return out + (f"\n\n{self.complaint_questions()}" if st.complaint else "")
+            if not_lot or re.search(r"\b(phone|mobile|cell|telephone|contact|my number|neither|none|no|nope|ignore|nothing)\b", msg, re.I):
+                self.last = {"rule": "number_classified", "drafts": 0, "fallback": False}
+                return "Understood. That number has not been kept."
+        numbers = unclear_numbers(msg)
+        for n in numbers:                              # a number is not part of a shade name
+            msg = msg.replace(n, " ")
+        out = self._reply(msg)
+        if self.ask_about_numbers and numbers:
+            st.pending_numbers = numbers
+            one = len(numbers) == 1
+            out += (f"\n\nOne more thing: you typed the number{'' if one else 's'} {self.join(numbers)}. "
+                    f"{'Is that' if one else 'Are those'} a lot or batch number from the ink bottle, or a phone number? "
+                    'Answer "lot" or "phone". Until you say, it is left out of the record.')
+        return out
+
+    def _reply(self, msg):
         st, db = self.state, self.db
         self.last = {}
         if st.offer and re.fullmatch(r"\W*(yes|yep|yeah|sure|ok(ay)?|please|yes,? please|go ahead)\W*", msg.strip(), re.I):
             offer, st.offer = st.offer, None
             return self.other_brands(*offer)
+        given, c = {}, st.complaint
+        if c and not c["when"] and (when := self.when_done(msg, asked=True)):
+            c["when"], given = when, {"tattooed_on": when}
+            msg = msg.replace(when, " ")
+            if not self.names_something(msg):          # only the date: note it, do not start a new answer
+                st.offer = None
+                self.last = {"rule": "complaint_details", "drafts": 0, "fallback": False, "given": given}
+                return self.noted(f'Thank you. Noted: the tattoo was done "{when}".')
         m = self.resolver.resolve(msg, st)
         self.last["match"] = m
         st.offer = None
+        if m.rule == "no_match" and not m.brand and not m.unknown_brand:
+            if st.complaint and DONT_KNOW.search(msg):
+                return self.noted("That is fine. The studio that did the tattoo can often tell you which ink was used.")
+            # no fixed topic fits: look the question up in the whole database before giving up
+            # ("What is in my ink?" names nothing to look up, so it still gets the brand-and-shade question)
+            if rag.INK_WORDS.search(msg) and [w for w in toks(msg) if w not in RESOLVER_STOP] and self.rag.search(msg, kinds=RETRIEVED):
+                m.rule = "general_chemistry"
+        if not self.in_scope(m, msg):                  # the model is never asked about anything but ink chemistry
+            self.last["out_of_scope"] = True
+            return self.out_of_scope(m)
+        if m.rule == "symptoms":                       # only a reaction in a tattoo is noted as a complaint
+            given.update(self.note_complaint(m, msg))
+        if given:
+            self.last["given"] = given
         if m.rule == "no_match":
             return self.no_match(m)
-        if m.rule == "general_chemistry" or (m.rule == "symptoms" and not m.brand):
+        st.on_topic = True
+        # a symptom question that a data sheet cannot answer (allergy, metals, cancer) is a general one
+        if m.rule == "general_chemistry" or (m.rule == "symptoms" and (not m.brand or m.basis == "general_chemistry")):
             out = self.general(m, msg)
         else:
             out = self.ink_answer(m, msg)
@@ -368,6 +442,89 @@ class Bot:
         elif m.unknown_brand:
             st.brand, st.family, st.record = "", m.family, None
         return out
+
+    # ---------------------------------------------------------------- a described reaction
+    def when_done(self, msg, asked):
+        """The words that say when the tattoo was done, or "". `asked` = the bot has already asked for it."""
+        if asked and (b := BARE_WHEN.fullmatch(msg.strip(" .,!"))):
+            return b[0]
+        for w in WHEN.finditer(msg):
+            before = re.split(r"[.?!;]", msg[:w.start()])[-1][-45:]
+            done = list(re.finditer(r"\b(tattoo(?:ed)?|done|inked)\b", before, re.I))
+            if NOT_THE_TATTOO.search(before[done[-1].end():] if done else before):
+                continue
+            if asked or done:
+                return w[0]
+        return ""
+
+    def names_something(self, text):
+        r, words = self.resolver, toks(text)
+        return bool(r.find_pigments(text)[0] or r.find_carriers(text) or r.topics(text) or r.find_brand(words)[0]
+                    or r.find_family(words)[0] or r.find_unknown_brand(text, words))
+
+    def note_complaint(self, m, msg):
+        """Keep what is known about the reaction so far. Returns anything new for the record."""
+        st, given = self.state, {}
+        if st.complaint is None:
+            st.complaint = {"when": "", "brand": "", "color": ""}
+        c = st.complaint
+        if not c["when"] and (when := self.when_done(msg, asked=False)):
+            c["when"], given = when, {"tattooed_on": when}
+        c["brand"] = m.brand or m.unknown_brand or c["brand"]
+        c["color"] = (m.record or {}).get("product") or m.shade or m.color_word or c["color"]
+        return given
+
+    def medical_warning(self):
+        return self.db.notices["medical_warning"]["text"]
+
+    def complaint_questions(self):
+        """Ask for whatever is still missing: the product and color used, and when the tattoo was done."""
+        c, ask = self.state.complaint, []
+        if not c["brand"] and not c["color"]:
+            ask.append("Which brand of ink was used, and which color or shade? The name printed on the bottle is best.")
+        elif not c["brand"]:
+            ask.append("Which brand of ink was used?")
+        elif not c["color"]:
+            ask.append(f"Which color or shade of {c['brand']} ink was used?")
+        if not c["when"]:
+            ask.append('When was the tattoo done? A date or a rough guess, such as "3 weeks ago", is enough.')
+        if not ask:
+            return "Thank you, that is the brand, the color and when the tattoo was done. You can add anything else about the reaction here."
+        return "To look up the ink and keep the details together, could you tell me:\n" + "\n".join(f"- {q}" for q in ask) \
+               + "\nIf you do not know, just say so."
+
+    def noted(self, thanks):
+        return "\n\n".join([thanks, self.complaint_questions(), self.medical_warning()])
+
+    # ---------------------------------------------------------------- scope and retrieval
+    def in_scope(self, m, msg):
+        """Ink chemistry only: the message names an ink, a pigment, an ingredient or a color, uses an ink word,
+        or follows an ink question already answered in this chat."""
+        return bool(m.pigments or m.carriers or m.brand or m.unknown_brand or m.family or "class" in m.topics
+                    or rag.INK_WORDS.search(msg) or self.state.on_topic or self.state.complaint)
+
+    def out_of_scope(self, m):
+        parts = [self.db.notices["out_of_scope"]["text"]]
+        if "symptoms" in m.topics:
+            parts.append(self.medical_warning())
+        parts.append("If your question is about an ink, tell me the brand and the color or shade, or name the pigment or ingredient.")
+        return "\n\n".join(parts)
+
+    def retrieve(self, m, msg):
+        """Passages for the model beyond what the fixed topics picked. Hazard ratings and skin tests are
+        given only for a substance the question names, and only when it asks about hazards."""
+        db, out = self.db, []
+        cas = [db.pigments[p].get("cas") for p in m.pigments] + [db.carriers[c].get("cas") for c in m.carriers]
+        cas += [c for n, c in getattr(self.rag, "substances", {}).items()
+                if len(n) > 5 and re.search(rf"\b{re.escape(n)}\b", msg, re.I)]
+        cas = list(dict.fromkeys(c for c in cas if c))
+        if cas and (m.topics & {"safety", "allergy"} or HAZARD_WORDS.search(msg)):
+            seen = set()
+            for p in self.rag.about(cas):
+                if p.text not in seen and len(seen) < 4:
+                    seen.add(p.text)
+                    out.append(p)
+        return out + self.rag.search(msg, k=4, kinds=RETRIEVED)
 
     def no_match(self, m):
         ask = "Which brand is it, and what color or shade name is printed on the bottle? With both, I can look up its safety data sheet."
@@ -380,7 +537,8 @@ class Bot:
         if m.unknown_brand:
             return self.no_sds_warning(m.unknown_brand) + "\n\nWhat color is it? With the color, I can describe the closest color additives other brands use. " \
                    "If the brand name on the bottle is different, please give me that too."
-        return ask + " You can also ask a general ink chemistry question, such as one about a pigment, allergies, laser removal or preservatives."
+        return ask + " You can also ask a general ink chemistry question, such as one about a pigment, allergies, laser removal or preservatives. " \
+                     "Ink chemistry is the only subject I can answer."
 
     def notices(self, m, fda, medical, fallback, brands=()):
         N, out, st = self.db.notices, [], self.state
@@ -549,7 +707,8 @@ class Bot:
         col, car = self.pigment_notes(pigs), self.carrier_note(recs)
 
         # assemble in the order given by reply_structure
-        parts = [warning, " ".join(head) + (f"\n\n{ans}" if ans else "")]
+        parts = [warning] + ([self.medical_warning()] if symptoms else [])
+        parts.append(" ".join(head) + (f"\n\n{ans}" if ans else ""))
         parts.append("COLOR ADDITIVES\n" + "\n".join(facts) + (f"\n\n{col}" if col else ""))
         parts.append("CARRIER INGREDIENTS\n" + "\n".join(carr) + (f"\n\n{car}" if car else "") + ("\n\n" + "\n".join(notes) if notes else ""))
         parts.append("KNOWN OR LIKELY COMPLICATIONS\n" + comp_text + (f"\n\n{self.source_list(used, m.rule == 'symptoms')}" if used else ""))
@@ -557,7 +716,7 @@ class Bot:
         if hist:
             parts.append("ALSO ON RECORD FOR THIS BRAND\n" + "\n\n".join(hist))
         parts.append("NOTICES\n" + "\n\n".join(self.notices(m, True, True, fallback)))
-        parts.append(self.offer(m, how))
+        parts.append(self.complaint_questions() if symptoms else self.offer(m, how))
         return "\n\n".join(parts)
 
     # ---------------------------------------------------------------- ink answers in plain words (code only)
@@ -670,9 +829,26 @@ class Bot:
         extra = self.topic_records(m, m.pigments)
         symptoms = m.rule == "symptoms"
         mechs = self.pick_mechs(m, pigs, entries)[:2]
+        carriers = list(m.carriers[:4])
+        # retrieval fills in what the fixed topics did not pick; it never replaces them
+        found = [] if symptoms else self.retrieve(m, msg)
+        self.last["retrieved"] = [f"{p.kind}:{p.key}" for p in found]
+        for p in found:
+            if p.kind == "entry" and p.key not in entries and len(entries) < 3:
+                entries.append(p.key)
+            elif p.kind == "mechanism" and p.key not in mechs and len(mechs) < 2:
+                mechs.append(p.key)
+            elif p.kind == "pigment" and p.key not in pigs and len(pigs) < 4:
+                pigs.append(p.key)
+            elif p.kind == "carrier" and p.key not in carriers and len(carriers) < 3:
+                carriers.append(p.key)
+            elif p.kind == "breakdown" and not m.pigments and sum(x.startswith(("Measured breakdown", "In theory")) for x in extra) < 2:
+                extra += [x for x in self.breakdown_text(p.key) if x not in extra][:2]
+            elif p.kind in ("fda_additive", "hazard", "skin_test") and sum("(Source: " in x for x in extra) < 4:
+                extra.append(f"{p.text}\n(Source: {p.source})")
         pig_lines = [self.pigment_line(p) for p in pigs[:8]]
         pig_notes = [f"About {p}: {db.pigments[p]['notes']}; elements: {db.pigments[p]['elements'] or 'not stated'}" for p in pigs[:8]]
-        car_lines = [f"- {c}: {db.carriers[c]['function'].lower()}; {db.carriers[c]['what_it_is']}" + (f". Note: {db.carriers[c]['notes']}" if db.carriers[c]["notes"] else "") + "." for c in m.carriers[:4]]
+        car_lines = [f"- {c}: {db.carriers[c]['function'].lower()}; {db.carriers[c]['what_it_is']}" + (f". Note: {db.carriers[c]['notes']}" if db.carriers[c]["notes"] else "") + "." for c in carriers]
         if m.brand:
             count = self.resolver.family_pigments(m.brand, m.family)
             extra.insert(0, f"{m.brand} sheets list these pigments most often: {', '.join(p for p, _ in count.most_common(8)) or 'none identified'}. "
@@ -682,7 +858,9 @@ class Bot:
             extra.insert(0, "The data cannot rank inks or pigments by safety. What differs is the kind and amount of evidence for each group, described below.")
         records = "\n".join(pig_lines + pig_notes + car_lines + [self.cite_off(x) for x in extra] + [self.entry_text(db.entries[i], symptoms) for i in entries]
                             + [self.cite_off(self.mech_block(i)) for i in mechs])
-        ask = "2 to 3 short sentences that answer the question directly. Do not answer with only yes or no. Say plainly when something is unproven or not known. Details and studies are printed below your text."
+        ask = ("3 to 5 sentences in a professional, educational tone. Answer the question directly in the first sentence, then explain the most "
+               "relevant points from RECORDS in plain words. Do not answer with only yes or no. Say plainly when something is unproven or not known. "
+               "Details, studies and sources are printed below your text.")
         if symptoms:
             ask = "2 sentences: say this is a pattern doctors evaluate further, and suggest seeing a dermatologist. Do not name any disease and do not say what the reaction is."
         if "breakdown" in t and m.pigments and not symptoms:
@@ -710,6 +888,8 @@ class Bot:
         parts = []
         if m.brand:
             parts.append(self.brand_warning([m.brand]))
+        if symptoms:
+            parts.append(self.medical_warning())
         parts.append(text + (f"\n\n{self.source_list(used, m.rule == 'symptoms')}" if used else ""))
         medical = bool(entries) or m.rule == "symptoms"
         fda = "fda" in t or bool(re.search(r"\bFDA\b|listed for cosmetics", text))
@@ -717,7 +897,7 @@ class Bot:
         if n:
             parts.append("NOTICES\n" + "\n\n".join(n))
         if m.rule == "symptoms":
-            parts.append("If you know the ink's brand and color name, tell me and I can look up what its sheet lists.")
+            parts.append(self.complaint_questions())
         elif m.pigments:
             parts.append("Would you like to know about another pigment, or which ingredients a specific brand lists?")
         else:

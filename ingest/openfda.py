@@ -31,8 +31,10 @@ INK_WITH_BRAND = re.compile(r"\bink\b|pigment", re.I)
 # Many reports are about henna or stick-on tattoos, which are painted or pressed on the skin
 # rather than injected, and about removal and numbing products. They are stored, and kept out
 # of the ink_reports view, so they are never counted as reports about tattoo ink.
-TEMPORARY = re.compile(r"henna|jagua|temporar|sticker|press|patch|transfer|hair\s*dye|decal", re.I)
-OTHER = re.compile(r"remov|numb|laser|stencil|aftercare|soap|wipe|glue|cleans|\bkit\b", re.I)
+# Whole words only where a word can sit inside another: "press" is in "Expresso", a makeup shade.
+TEMPORARY = re.compile(r"henna|jagua|temporar|stickers?\b|\bpress(?:ed)?\b|\bpress[- ]?on|\bpatch(?:es)?\b|"
+                       r"\btransfers?\b|hair\s*dye|\bdecals?\b", re.I)
+OTHER = re.compile(r"\bremov|\bnumb|\blaser|\bstencil|aftercare|\bsoaps?\b|\bwipes?\b|\bglue|\bcleans|\bkits?\b", re.I)
 SEARCH_TERMS = ["tattoo", "tatoo", "microblading", "micropigmentation", "permanent makeup"]
 
 
@@ -48,7 +50,7 @@ def search_url(expression, skip=0):
 
 def hidden(url):
     """The same address with any key taken out, so a key is never written to disk."""
-    return re.sub(r"([?&])api_key=[^&]*", r"\1api_key=HIDDEN", url)
+    return common.hide_key(url)
 
 
 def fetch_reports(fetch, expression, key):

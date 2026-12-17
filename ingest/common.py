@@ -333,6 +333,11 @@ def write_review(name, rows, columns, folder=DATA / "review"):
 
 
 # ---------- downloads ----------
+def hide_key(url):
+    """The same address with any API key or token taken out. Only this form is ever saved or printed."""
+    return re.sub(r"([?&](?:api[_-]?key|apikey|key|token|access_token)=)[^&#]*", r"\1HIDDEN", url or "", flags=re.I)
+
+
 class Fetcher:
     """Downloads once and saves to disk. Later runs read the saved copy and keep its original date."""
 
@@ -356,10 +361,12 @@ class Fetcher:
         if saved.exists() and meta.exists():
             m = json.loads(meta.read_text())
             text = saved.read_text(encoding="utf-8")
-            if m["url"] == url and m.get("body") == body and self._usable(m["status"], text):
+            # compared without the key, so adding or changing a key does not download again
+            same = lambda u: re.sub(r"[?&]$", "", re.sub(r"(?<=[?&])[\w-]+=HIDDEN(&|$)", "", hide_key(u)))
+            if same(m["url"]) == same(url) and m.get("body") == body and self._usable(m["status"], text):
                 return m["status"], text, m
         r = self._download(url, body)
-        m = dict(url=url, body=body, status=r.status_code,
+        m = dict(url=hide_key(url), body=body, status=r.status_code,
                  retrieved_at=datetime.now(timezone.utc).isoformat(timespec="seconds"))
         saved.parent.mkdir(parents=True, exist_ok=True)
         # metadata is written last, so an interrupted run is never mistaken for a saved one
@@ -395,4 +402,4 @@ class Fetcher:
             if attempt < self.tries - 1:
                 delay = int(retry_after) if retry_after.isdigit() else 2 ** attempt
                 self.sleep(min(delay, 120))
-        raise RuntimeError(f"{problem} for {url}")
+        raise RuntimeError(f"{problem} for {hide_key(url)}")

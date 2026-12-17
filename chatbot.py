@@ -10,6 +10,7 @@ def main():
     args = sys.argv[1:]
     bot = Bot(use_model="--no-model" not in args)
     log = ChatLog(CONFIG, on="--no-log" not in args)
+    bot.ask_about_numbers = log.on      # a number is only asked about when a record is being kept
     question = " ".join(a for a in args if not a.startswith("--"))
     def answer(q):
         started = time.monotonic()
@@ -29,6 +30,7 @@ def main():
         return code
     print(f"Tattoo ink chatbot (model at {CONFIG['model_url']}). Type 'new' for a new conversation or 'quit' to leave.")
     print(NOTICE + "\n" if log.on else "This conversation is not being saved.\n")
+    print(bot.db.notices["medical_warning"]["text"] + "\n")
     print(bot.db.instr["opening_line"] + "\n")
     while True:
         try:

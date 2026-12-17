@@ -19,7 +19,7 @@ from chatlog import settings
 from llm import CONFIG
 
 COLUMNS = ["chat", "started", "turns", "who", "brands", "products", "shades", "colors",
-           "pigments", "reactions_described", "asked_about_symptoms", "topics",
+           "pigments", "lot_numbers", "reactions_described", "asked_about_symptoms", "topics",
            "tattooed_on", "body_area", "started_after", "saw_a_doctor", "errors"]
 DETAILS = ("tattooed_on", "body_area", "started_after", "saw_a_doctor")
 
